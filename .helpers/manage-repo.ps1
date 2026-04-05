@@ -1,20 +1,20 @@
-# Ecoride Repository Management Script
+# Paul Namalomba Website Repository Management Script
 # Manages git operations with version-based commits and tags
 # Usage:
 # # List available versions
-# .\manage-repo.ps1
+# .\.helpers\manage-repo.ps1
 
 # # Complete release (recommended)
-# .\manage-repo.ps1 -Action release -Version v0.1.0-alpha
+# .\.helpers\manage-repo.ps1 -Action release -Version v0.1.0-alpha
 
 # # Individual steps
-# .\manage-repo.ps1 -Action add
-# .\manage-repo.ps1 -Action commit -Version v0.1.0-alpha
-# .\manage-repo.ps1 -Action push
-# .\manage-repo.ps1 -Action tag -Version v0.1.0-alpha
+# .\.helpers\manage-repo.ps1 -Action add
+# .\.helpers\manage-repo.ps1 -Action commit -Version v0.1.0-alpha
+# .\.helpers\manage-repo.ps1 -Action push
+# .\.helpers\manage-repo.ps1 -Action tag -Version v0.1.0-alpha
 
 # # Custom remote/branch
-# .\manage-repo.ps1 -Action release -Version v0.1.0-alpha -Remote upstream -Branch develop
+# .\.helpers\manage-repo.ps1 -Action release -Version v0.1.0-alpha -Remote upstream -Branch develop
 
 param(
     [Parameter(Mandatory=$false)]
@@ -34,26 +34,30 @@ param(
 function Write-Success {
     param([string]$Message)
     Write-Host "✅ $Message" -ForegroundColor Green
+    Write-Host "----------------------------------------" -ForegroundColor Green
 }
 
 function Write-Info {
     param([string]$Message)
     Write-Host "ℹ️  $Message" -ForegroundColor Cyan
+    Write-Host "----------------------------------------" -ForegroundColor Cyan
 }
 
 function Write-Warning {
     param([string]$Message)
     Write-Host "⚠️  $Message" -ForegroundColor Yellow
+    Write-Host "----------------------------------------" -ForegroundColor Yellow
 }
 
 function Write-Error {
     param([string]$Message)
     Write-Host "❌ $Message" -ForegroundColor Red
+    Write-Host "----------------------------------------" -ForegroundColor Red
 }
 
 # Get available versions from .commits directory
 function Get-AvailableVersions {
-    $commitsDir = Join-Path $PSScriptRoot "..\.commits"
+    $commitsDir = Join-Path $PSScriptRoot "."
     $txtFiles = Get-ChildItem -Path $commitsDir -Filter "*.txt" | Where-Object { $_.Name -match '^v\d+\.\d+\.\d+.*\.txt$' }
     
     $versions = @()
@@ -79,7 +83,7 @@ function Show-AvailableVersions {
     }
     
     foreach ($version in $versions) {
-        $filePath = Join-Path $PSScriptRoot "..\.commits\$version.txt"
+        $filePath = Join-Path $PSScriptRoot "$version.txt"
         $fileInfo = Get-Item $filePath
         Write-Host "  📦 $version" -ForegroundColor Yellow
         Write-Host "     Created: $($fileInfo.CreationTime)" -ForegroundColor DarkGray
@@ -94,7 +98,7 @@ function Show-AvailableVersions {
 function Test-VersionExists {
     param([string]$VersionNumber)
     
-    $versionFile = Join-Path $PSScriptRoot "..\.commits\$VersionNumber.txt"
+    $versionFile = Join-Path $PSScriptRoot "$VersionNumber.txt"
     
     if (-not (Test-Path $versionFile)) {
         Write-Error "Version file not found: $versionFile"
@@ -147,7 +151,7 @@ function Invoke-GitAdd {
 function Invoke-GitCommit {
     param([string]$VersionNumber)
     
-    $commitMessageFile = Join-Path $PSScriptRoot "..\.commits\$VersionNumber.txt"
+    $commitMessageFile = Join-Path $PSScriptRoot "$VersionNumber.txt"
     
     Write-Info "Committing with message from: $commitMessageFile"
     
@@ -161,31 +165,13 @@ function Invoke-GitCommit {
     Write-Host "  ..." -ForegroundColor DarkGray
     Write-Host ""
     
-    # Ensure there are staged changes. If none, stage all changes automatically.
-    git diff --staged --quiet
+    git commit -F $commitMessageFile
+    
     if ($LASTEXITCODE -eq 0) {
-        Write-Warning "No staged changes detected. Staging all changes before commit."
-        if (-not (Invoke-GitAdd)) {
-            Write-Error "Failed to stage changes; aborting commit."
-            return $false
-        }
-    }
-
-    # Quote the commit message file path to handle spaces
-    $commitCmdOutput = & git commit -F "$commitMessageFile" 2>&1
-    $exit = $LASTEXITCODE
-
-    if ($exit -eq 0) {
         Write-Success "Commit created successfully"
         return $true
     } else {
         Write-Error "Failed to create commit"
-        Write-Host "--- git commit output ---" -ForegroundColor DarkGray
-        Write-Host $commitCmdOutput
-        Write-Host "--- git status ---" -ForegroundColor DarkGray
-        git status --short
-        Write-Host "--- staged diff ---" -ForegroundColor DarkGray
-        git diff --staged --name-only
         return $false
     }
 }
@@ -214,7 +200,7 @@ function Invoke-GitTag {
     }
     
     # Create annotated tag with message from file
-    $tagMessageFile = Join-Path $PSScriptRoot "..\.commits\$VersionNumber.txt"
+    $tagMessageFile = Join-Path $PSScriptRoot "$VersionNumber.txt"
     git tag -a $VersionNumber -F $tagMessageFile
     
     if ($LASTEXITCODE -eq 0) {
@@ -233,6 +219,54 @@ function Invoke-GitTag {
         }
     } else {
         Write-Error "Failed to create tag"
+        return $false
+    }
+}
+
+# Create and cement release using gh
+function Invoke-GitRelease {
+    param(
+        [string]$VersionNumber,
+        [string]$Remote
+    )
+    
+    Write-Info "Creating release: $VersionNumber"
+    
+    # Check if release already exists
+    $existingRelease = gh release list | Select-String "^$VersionNumber\s"
+    if ($existingRelease) {
+        Write-Warning "Release $VersionNumber already exists in remote"
+        return $false # Do not attempt to delete remote releases at all
+    }
+    
+    # Create annotated release with message from file, but check first if the corresponding tag exists locally, if not create it first
+    $existingTag = git tag -l $VersionNumber
+    if (-not $existingTag) {
+        Write-Info "Tag $VersionNumber does not exist locally, creating it first..."
+        if (-not (Invoke-GitTag -VersionNumber $VersionNumber -Remote $Remote)) {
+            Write-Error "Failed to create tag, cannot proceed with release"
+            return $false
+        }
+    }
+    $releaseMessageFile = Join-Path $PSScriptRoot "$VersionNumber.txt"
+    gh release create "$VersionNumber" --title "$VersionNumber" --notes-file $releaseMessageFile --target dev/paulnamalomba
+    
+    if ($LASTEXITCODE -eq 0) {
+        Write-Success "Release $VersionNumber created successfully"
+        
+        # Push tag to remote
+        # Write-Info "Pushing release to $Remote..."
+        # # git push $Remote $VersionNumber --force
+        
+        if ($LASTEXITCODE -eq 0) {
+            Write-Success "Release pushed to $Remote"
+            return $true
+        } else {
+            Write-Error "Failed to push release to $Remote"
+            return $false
+        }
+    } else {
+        Write-Error "Failed to create release"
         return $false
     }
 }
@@ -266,7 +300,7 @@ function Invoke-Release {
     
     Write-Host ""
     Write-Host "========================================" -ForegroundColor Cyan
-    Write-Host "  Ecoride Release: $VersionNumber" -ForegroundColor Yellow
+    Write-Host "  Paul Namalomba Website Release: $VersionNumber" -ForegroundColor Yellow
     Write-Host "========================================" -ForegroundColor Cyan
     Write-Host ""
     
@@ -299,11 +333,12 @@ function Invoke-Release {
     if (-not (Invoke-GitCommit -VersionNumber $VersionNumber)) { return }
     if (-not (Invoke-GitPush -Remote $Remote -Branch $Branch)) { return }
     if (-not (Invoke-GitTag -VersionNumber $VersionNumber -Remote $Remote)) { return }
+    if (-not (Invoke-GitRelease -VersionNumber $VersionNumber -Remote $Remote)) { return }
     
     Write-Host ""
-    # Write-Host "========================================" -ForegroundColor Green
+    Write-Host "========================================" -ForegroundColor Green
     Write-Success "Release $VersionNumber completed!"
-    # Write-Host "========================================" -ForegroundColor Green
+    Write-Host "========================================" -ForegroundColor Green
     Write-Host ""
     Write-Info "View release on GitHub:"
     Write-Host "  https://github.com/paulnamalomba/paulnamalomba.github.io/releases/tag/$VersionNumber" -ForegroundColor Cyan
@@ -369,7 +404,7 @@ switch ($Action.ToLower()) {
     
     "help" {
         Write-Host ""
-        Write-Host "Ecoride Repository Management Script" -ForegroundColor Cyan
+        Write-Host "Paul Namalomba Website Repository Management Script" -ForegroundColor Cyan
         Write-Host "====================================" -ForegroundColor Cyan
         Write-Host ""
         Write-Host "Usage:" -ForegroundColor Yellow
