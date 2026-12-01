@@ -496,7 +496,8 @@ nav {
   overflow-wrap: anywhere;
 }
 .docs-card {
-  max-width: 920px;
+  /* Same width as the header's .container, so the article lines up with it. */
+  max-width: none;
   margin-inline: auto;
 }
 .docs-breadcrumb {
@@ -523,7 +524,7 @@ nav {
   margin-top: 0;
   padding-bottom: 1.4rem;
   border-bottom: 4px solid var(--teal);
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-size: clamp(calc(2.4rem - 4pt), calc(5vw - 4pt), calc(4.5rem - 4pt));
   line-height: 1.15;
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -882,4 +883,106 @@ mjx-container[display="true"] {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* Guide pages: breadcrumb in the header in place of the logo. */
+.docs-header-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.55rem;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.docs-header-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+.docs-header-crumbs a:hover {
+  text-decoration: underline;
+}
+.docs-header-crumbs span {
+  color: var(--muted);
+}
+
+/* "Download PDF" sits with the guide's badges. */
+.docs-pdf-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0.25rem 0 0.25rem 0.35rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--teal-dark);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.docs-pdf-button:hover {
+  background: var(--teal);
+  color: var(--white);
+}
+.docs-pdf-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.docs-actions {
+  margin: 1rem 0;
+}
+
+/* Print / "Save as PDF": the guide only, full width, dark code blocks kept. */
+@page {
+  size: A4;
+  margin: 16mm 14mm;
+}
+@media print {
+  header,
+  footer,
+  .skip-link,
+  .docs-pdf-button,
+  .docs-breadcrumb {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .container {
+    width: auto;
+  }
+  .docs-container {
+    padding: 0;
+  }
+  .docs-content {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .docs-content pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .docs-content pre,
+  .docs-content .docs-diagram,
+  .docs-content table {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .docs-content :is(pre, figure, img, tr) {
+    break-inside: avoid;
+  }
+  .docs-content :is(h1, h2, h3, h4) {
+    break-after: avoid;
+  }
+  .docs-content .docs-diagram {
+    overflow: visible;
+  }
 }

@@ -55,12 +55,24 @@ def resolve_system_mgmt_repo(cli_arg: str | None) -> str:
 # HTML templates
 # ──────────────────────────────────────────────
 
+LOGO_HTML = '<div class="logo"><a href="/">Paul Namalomba</a></div>'
+
+# Guide pages put their breadcrumb in the header instead of the logo, so the
+# body holds only the guide itself.
+GUIDE_CRUMBS_HTML = (
+    '<div class="docs-header-crumbs">'
+    '<a href="index.html">&larr; Back to Guides</a>'
+    '<span aria-hidden="true">|</span>'
+    '<a href="/">Portfolio Home</a>'
+    "</div>"
+)
+
 NAV_HTML = """\
     <a class="skip-link" href="#main">Skip to content</a>
     <header>
         <div class="container">
             <nav>
-                <div class="logo"><a href="/">Paul Namalomba</a></div>
+                {header_left}
                 <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
                     <span></span>
                     <span></span>
@@ -86,9 +98,10 @@ FOOTER_HTML = """\
 """
 
 
-def page_shell(title: str, body: str, extra_css: str = "") -> str:
+def page_shell(title: str, body: str, extra_css: str = "", header_left: str = LOGO_HTML) -> str:
     """Wrap *body* in the full HTML page chrome."""
     style_block = f"\n    <style>{extra_css}</style>" if extra_css else ""
+    nav_html = NAV_HTML.replace("{header_left}", header_left)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -100,7 +113,7 @@ def page_shell(title: str, body: str, extra_css: str = "") -> str:
     <link rel="stylesheet" href="/docs-styles.css">{style_block}
 </head>
 <body class="docs-page">
-{NAV_HTML}
+{nav_html}
 
 {body}
 
@@ -214,6 +227,38 @@ def md_to_html(md_text: str) -> str:
     return re.sub(r"<h1\b[^>]*>.*?</h1>", normalize_h1, rendered, flags=re.IGNORECASE | re.DOTALL)
 
 
+BADGE_PARAGRAPH = re.compile(r"<p>(?:(?!</p>).)*?img\.shields\.io(?:(?!</p>).)*?</p>", re.DOTALL)
+
+
+def add_pdf_button(html_text: str, filename: str) -> str:
+    """Add a "Download PDF" button after the guide's badges (or before the first H2).
+
+    The button prints the guide with the print stylesheet in docs-styles.css;
+    scripts/guide-pdf.js sets the document title so "Save as PDF" suggests
+    <filename>.pdf.
+    """
+    button = (
+        '<button type="button" class="docs-pdf-button" data-guide-pdf '
+        f'data-filename="{html.escape(filename)}">Download PDF</button>'
+    )
+    first_h2 = html_text.find("<h2")
+    badges = [m for m in BADGE_PARAGRAPH.finditer(html_text) if first_h2 == -1 or m.start() < first_h2]
+    if badges:
+        # Insert straight after the last badge image (and its link), before any
+        # note that shares the paragraph.
+        last = badges[-1]
+        para = last.group(0)
+        img_end = para.index(">", para.rindex("img.shields.io")) + 1
+        tail = para[img_end:]
+        if tail.lstrip().startswith("</a>"):
+            img_end += len(tail) - len(tail.lstrip()) + len("</a>")
+        para = para[:img_end] + f" {button}" + para[img_end:]
+        return html_text[: last.start()] + para + html_text[last.end():]
+    if first_h2 != -1:
+        return html_text[:first_h2] + f'<p class="docs-actions">{button}</p>' + html_text[first_h2:]
+    return html_text + f'<p class="docs-actions">{button}</p>'
+
+
 def repair_internal_fragments(html_text: str) -> str:
     """Align hand-authored Markdown TOC fragments with generated heading IDs."""
     ids = set(re.findall(r'\sid="([^"]+)"', html_text))
@@ -278,23 +323,19 @@ def build_guides(guides_dir: str) -> None:
         content = content.replace(".md)", ".html)")
         content = re.sub(r"\]\((?![a-z]+:)([^)\s]+@[^)\s]+)\)", r"](mailto:\1)", content, flags=re.IGNORECASE)
 
-        html_content = repair_internal_fragments(md_to_html(content))
+        html_content = add_pdf_button(repair_internal_fragments(md_to_html(content)), md_file[:-3])
         title = metadata["title"]
 
         body = f"""\
     <main id="main" class="container docs-container">
         <div class="card docs-card">
-            <div class="docs-breadcrumb">
-                <a href="index.html">← Back to Guides</a>
-                <span>|</span>
-                <a href="/">Portfolio Home</a>
-            </div>
             <article class="docs-content">{html_content}</article>
         </div>
+        <script src="/scripts/guide-pdf.js" defer></script>
     </main>
 """
 
-        write_generated_html(html_path, page_shell(title, body))
+        write_generated_html(html_path, page_shell(title, body, header_left=GUIDE_CRUMBS_HTML))
 
     # ── Index page ──
     cards = ""
