@@ -1,4 +1,4 @@
-# Paul Namalomba - computational engineer, full-stack software developer & materials scientist
+# Paul Namalomba - Computational Engineer, Full-stack Software Developer & Materials Scientist
 
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/paul-namalomba)
 [![GitHub](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github)](https://github.com/paulnamalomba)
@@ -12,16 +12,60 @@
 
 ## Contents
 
-- [Contents](#contents)
-- [About me!](#about-me)
-- [Current focus!](#current-focus)
-- [Professional experience](#professional-experience)
-- [Technical skills](#technical-skills)
-- [Featured projects](#featured-projects)
-- [Personal projects](#personal-projects)
-- [GitHub statistics](#-github-statistics)
-- [Technical expertise areas](#technical-expertise-areas)
-- [Current learning & development](#current-learning--development)
+- [Paul Namalomba - Computational Engineer, Full-stack Software Developer \& Materials Scientist](#paul-namalomba---computational-engineer-full-stack-software-developer--materials-scientist)
+  - [Contents](#contents)
+  - [GitHub statistics](#github-statistics)
+  - [About me!](#about-me)
+  - [Current focus!](#current-focus)
+  - [Professional experience](#professional-experience)
+    - [Chief innovation officer \& lead backend engineer - ComputeMore Africa technologies](#chief-innovation-officer--lead-backend-engineer---computemore-africa-technologies)
+    - [SESKA computational engineer](#seska-computational-engineer)
+    - [SEAT backend developer | SEAT backend development consultant](#seat-backend-developer--seat-backend-development-consultant)
+  - [Technical skills](#technical-skills)
+    - [System architecture and operating systems](#system-architecture-and-operating-systems)
+    - [System scripting \& markup languages](#system-scripting--markup-languages)
+    - [Back-end programming languages](#back-end-programming-languages)
+    - [Front-end and web development languages](#front-end-and-web-development-languages)
+    - [Frameworks \& libraries](#frameworks--libraries)
+    - [APIs, protocols and endpoints](#apis-protocols-and-endpoints)
+    - [HPC, parallel computing \& scientific computing](#hpc-parallel-computing--scientific-computing)
+    - [Databases \& tools](#databases--tools)
+    - [Containerization, integration \& deployment](#containerization-integration--deployment)
+    - [Specializations](#specializations)
+  - [Featured projects](#featured-projects)
+    - [Ecoride Ride-Sharing app (android + iOS + admin dashboard + web services)](#ecoride-ride-sharing-app-android--ios--admin-dashboard--web-services)
+    - [SESKA finite element analysis software](#seska-finite-element-analysis-software)
+    - [SEAT enrollment management system](#seat-enrollment-management-system)
+  - [Personal projects](#personal-projects)
+    - [Smart Lame parameter Calculator](#smart-lame-parameter-calculator)
+    - [MSE AI agents - AI-Driven data collection and analysis for stock market Investment](#mse-ai-agents---ai-driven-data-collection-and-analysis-for-stock-market-investment)
+    - [Datashadric - data science Toolkit](#datashadric---data-science-toolkit)
+    - [IP Masquerade - privacy proxy Server](#ip-masquerade---privacy-proxy-server)
+    - [basketPredictor - stochastic and Regression-Based Predictor](#basketpredictor---stochastic-and-regression-based-predictor)
+    - [Sequential PDF Merger](#sequential-pdf-merger)
+    - [A3 to A4 Converter](#a3-to-a4-converter)
+    - [System management Scripts](#system-management-scripts)
+    - [Simultaneous equations Solver](#simultaneous-equations-solver)
+  - [Technical expertise areas](#technical-expertise-areas)
+    - [Computational science](#computational-science)
+    - [Data engineering](#data-engineering)
+    - [Software development](#software-development)
+    - [Machine learning \& AI](#machine-learning--ai)
+  - [Referees](#referees)
+  - [Current learning \& development](#current-learning--development)
+  - [Let's connect](#lets-connect)
+  - [Additional resources](#additional-resources)
+
+---
+
+<a id="-github-statistics"></a>
+
+## GitHub statistics
+
+[![GitHub Streak](https://streak-stats.demolab.com/?user=paulnamalomba&theme=dark&hide_border=true)](https://github.com/paulnamalomba)
+[![Paul's GitHub stats](https://github-readme-stats.vercel.app/api?username=paulnamalomba&show_icons=true&theme=dark&hide_border=true&count_private=true)](https://github.com/paulnamalomba)
+[![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=paulnamalomba&layout=compact&theme=dark&hide_border=true&langs_count=8)](https://github.com/paulnamalomba)
+[![GitHub Trophies](https://github-profile-trophy.vercel.app/?username=paulnamalomba&theme=darkhub&no-frame=true&row=1&column=7)](https://github.com/paulnamalomba)
 
 ---
 
@@ -479,17 +523,6 @@ Educational **mathematical tool** for solving systems of **simultaneous equation
 - Cross-platform **Mathematics tool** interactable through shell
 
 **Technologies**: Python Math, NumPy, Linear Algebra
-
----
-
-<a id="-github-statistics"></a>
-
-## GitHub statistics
-
-[![GitHub Streak](https://streak-stats.demolab.com/?user=paulnamalomba&theme=dark&hide_border=true)](https://github.com/paulnamalomba)
-[![Paul's GitHub stats](https://github-readme-stats.vercel.app/api?username=paulnamalomba&show_icons=true&theme=dark&hide_border=true&count_private=true)](https://github.com/paulnamalomba)
-[![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=paulnamalomba&layout=compact&theme=dark&hide_border=true&langs_count=8)](https://github.com/paulnamalomba)
-[![GitHub Trophies](https://github-profile-trophy.vercel.app/?username=paulnamalomba&theme=darkhub&no-frame=true&row=1&column=7)](https://github.com/paulnamalomba)
 
 ---
 
