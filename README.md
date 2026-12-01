@@ -479,7 +479,7 @@ Automated **document processing tool** for converting scanned A3 pages to A4 for
 
 ---
 
-### [System management Scripts](https://github.com/paulnamalomba/system-management_scripts)
+### [System management Scripts](https://github.com/paulnamalomba/system-management-scripts)
 
 ![PowerShell](https://img.shields.io/badge/-PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white)
 ![Bash](https://img.shields.io/badge/-Bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white)

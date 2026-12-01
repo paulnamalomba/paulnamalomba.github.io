@@ -97,29 +97,18 @@ Before dissecting folder structures, it is critical to establish precise definit
 
 Clean Architecture, as formalized by Robert C. Martin (Uncle Bob), is not a folder structure — it is a **dependency rule** enforced by project boundaries, package imports, or module references.
 
+```mermaid
+flowchart LR
+  P["PRESENTATION<br/>Controllers · Widgets<br/>CLI · gRPC handlers"]
+  I["INFRASTRUCTURE<br/>Database · External APIs<br/>File I/O · Cache"]
+  A["APPLICATION<br/>Use Cases · DTOs<br/>Validators"]
+  D["DOMAIN<br/>Entities · Interfaces<br/>Services"]
+  P -->|"depends on"| I
+  I -->|"depends on"| A
+  A -->|"depends on"| D
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     PRESENTATION                            │
-│  (Controllers, Widgets, CLI, gRPC handlers)                 │
-│                                                             │
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │                 INFRASTRUCTURE                      │    │
-│  │  (Database, External APIs, File I/O, Cache)         │    │
-│  │                                                     │    │
-│  │  ┌─────────────────────────────────────────────┐    │    │
-│  │  │              APPLICATION                    │    │    │
-│  │  │  (Use Cases, DTOs, Validators)              │    │    │
-│  │  │                                             │    │    │
-│  │  │  ┌─────────────────────────────────────┐    │    │    │
-│  │  │  │            DOMAIN                   │    │    │    │
-│  │  │  │  (Entities, Interfaces, Services)   │    │    │    │
-│  │  │  └─────────────────────────────────────┘    │    │    │
-│  │  └─────────────────────────────────────────────┘    │    │
-│  └─────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────┘
 
-Arrows point INWARD. Outer layers depend on inner layers. Never the reverse.
-```
+Arrows point inward. Outer layers depend on inner layers, never the reverse.
 
 The key constraint: **inner layers define interfaces; outer layers implement them.** This inversion is what makes the architecture "clean" — you can replace your entire database or swap your presentation framework without modifying a single line of business logic.
 
@@ -572,42 +561,28 @@ To make Clean Architecture concrete, this section traces a single operation — 
 
 ### Step-by-Step: from HTTP to database and back
 
-```
-Client (HTTP POST /api/users)
-    │
-    ▼
-┌──────────────────────────────────────────┐
-│ PRESENTATION: UserController.register()  │
-│  1. Parse request body into DTO          │
-│  2. Call RegisterUserUseCase.execute()    │
-│  3. Return formatted HTTP response       │
-└──────────────┬───────────────────────────┘
-               │
-               ▼
-┌──────────────────────────────────────────┐
-│ APPLICATION: RegisterUserUseCase         │
-│  1. Validate DTO (RegisterUserValidator) │
-│  2. Check IUserRepository.existsByEmail()│
-│  3. Hash password (IHashService)         │
-│  4. Create User entity                   │
-│  5. Call IUserRepository.save(user)      │
-│  6. Call IEmailService.sendWelcome()     │
-│  7. Map User entity → UserResponseDto    │
-│  8. Return UserResponseDto               │
-└──────────────┬───────────────────────────┘
-               │ (calls interfaces)
-               ▼
-┌──────────────────────────────────────────┐
-│ INFRASTRUCTURE: UserRepositoryImpl       │
-│  1. Map User entity → UserModel (ORM)    │
-│  2. INSERT INTO users ... (PostgreSQL)   │
-│  3. Map result back to User entity       │
-│  4. Return User entity                   │
-│                                          │
-│ INFRASTRUCTURE: SendGridEmailService     │
-│  1. Build email template                 │
-│  2. Call SendGrid API                    │
-└──────────────────────────────────────────┘
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant P as UserController
+  participant U as RegisterUserUseCase
+  participant R as UserRepositoryImpl
+  participant E as SendGridEmailService
+  C->>P: HTTP POST /api/users
+  Note over P: Presentation: parse body into DTO
+  P->>U: execute(dto)
+  Note over U: Application: validate DTO (RegisterUserValidator)
+  U->>R: IUserRepository.existsByEmail()
+  R-->>U: not found
+  Note over U: Hash password (IHashService), create User entity
+  U->>R: IUserRepository.save(user)
+  Note over R: Infrastructure: map User to UserModel (ORM), INSERT INTO users (PostgreSQL)
+  R-->>U: User entity
+  U->>E: IEmailService.sendWelcome()
+  Note over E: Infrastructure: build template, call SendGrid API
+  Note over U: Map User entity to UserResponseDto
+  U-->>P: UserResponseDto
+  P-->>C: formatted HTTP response
 ```
 
 **Key observation:** The Application layer calls `IUserRepository.save()` and `IEmailService.sendWelcome()`. It has no idea whether the repository is backed by PostgreSQL, MongoDB, or a file. It has no idea whether the email service uses SendGrid, Mailgun, or `console.log()`. That is the entire point.

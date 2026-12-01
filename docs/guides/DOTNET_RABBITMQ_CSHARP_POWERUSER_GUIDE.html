@@ -53,20 +53,25 @@
             <strong>Last updated</strong>: December 05, 2025<br />
             <strong>Author</strong>:
             <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
-            - SESKA Computational Engineer<br />
-            - SEAT Backend Developer<br />
-            - Software Developer<br />
-            - PhD Candidate (Civil Engineering Spec. Computational and Applied
-            Mechanics)<br />
-            <strong>Contact</strong>:
-            <a href="mailto:kabwenzenamalomba@gmail.com"
-              >kabwenzenamalomba@gmail.com</a
-            ><br />
-            <strong>Website</strong>:
-            <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
-            ><br />
-            <br />
           </p>
+          <ul>
+            <li>SESKA Computational Engineer<br /></li>
+            <li>SEAT Backend Developer<br /></li>
+            <li>Software Developer<br /></li>
+            <li>
+              PhD Candidate (Civil Engineering Spec. Computational and Applied
+              Mechanics)<br />
+              <strong>Contact</strong>:
+              <a href="mailto:kabwenzenamalomba@gmail.com"
+                >kabwenzenamalomba@gmail.com</a
+              ><br />
+              <strong>Website</strong>:
+              <a href="https://paulnamalomba.github.io"
+                >paulnamalomba.github.io</a
+              ><br />
+              <br />
+            </li>
+          </ul>
           <p>
             <a href="https://www.rabbitmq.com/dotnet.html"
               ><img
@@ -96,52 +101,55 @@
               <a href="#dotnet-rabbitmq-poweruser-guide-c"
                 >DOTNET RabbitMQ PowerUser guide (C#)</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li><a href="#quickstart">Quickstart</a></li>
-            <li><a href="#key-concepts">Key Concepts</a></li>
-            <li>
-              <a href="#configuration-and-best-practices"
-                >Configuration and Best Practices</a
-              >
-            </li>
-            <li>
-              <a href="#security-considerations">Security Considerations</a>
-            </li>
-            <li>
-              <a href="#examples">Examples</a>
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
+                <li><a href="#quickstart">Quickstart</a></li>
+                <li><a href="#key-concepts">Key concepts</a></li>
                 <li>
-                  <a href="#basic-message-publishing-and-consuming"
-                    >Basic message publishing and consuming</a
+                  <a href="#configuration-and-best-practices"
+                    >Configuration and best practices</a
                   >
                 </li>
                 <li>
-                  <a href="#exchange-routing-patterns"
-                    >Exchange routing patterns</a
-                  >
+                  <a href="#security-considerations">Security considerations</a>
                 </li>
                 <li>
-                  <a href="#aspnet-core-integration-with-dependency-injection"
-                    >ASP.NET Core integration with dependency injection</a
-                  >
+                  <a href="#examples">Examples</a>
+                  <ul>
+                    <li>
+                      <a href="#basic-message-publishing-and-consuming"
+                        >Basic message publishing and consuming</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#exchange-routing-patterns"
+                        >Exchange routing patterns</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#aspnet-core-integration-with-dependency-injection"
+                        >ASP.NET Core integration with dependency injection</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#dead-letter-exchange-and-retry-strategy"
+                        >Dead letter exchange and retry strategy</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li>
+                  <a href="#performance-and-tuning">Performance and tuning</a>
                 </li>
                 <li>
-                  <a href="#dead-letter-exchange-and-retry-strategy"
-                    >Dead letter exchange and retry strategy</a
+                  <a href="#references-and-further-reading"
+                    >References and further reading</a
                   >
                 </li>
               </ul>
-            </li>
-            <li><a href="#troubleshooting">Troubleshooting</a></li>
-            <li>
-              <a href="#performance-and-tuning">Performance and Tuning</a>
-            </li>
-            <li>
-              <a href="#references-and-further-reading"
-                >References and Further Reading</a
-              >
             </li>
           </ul>
           <hr />
@@ -234,18 +242,27 @@
 <span class="p">};</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Best Practices</strong>: - Create one connection per
-            application; share across threads - Use one channel per thread;
-            channels are not thread-safe - Always declare queues and exchanges
-            before publishing to ensure they exist - Set
-            <code>durable = true</code> for queues and
-            <code>persistent = true</code> for messages in production -
-            Implement manual acknowledgements with proper error handling - Use
-            prefetch (QoS) to limit unacknowledged messages per consumer -
-            Enable automatic recovery for connection failures - Set heartbeat
-            interval to detect network failures quickly
-          </p>
+          <p><strong>Best Practices</strong>:</p>
+          <ul>
+            <li>Create one connection per application; share across threads</li>
+            <li>Use one channel per thread; channels are not thread-safe</li>
+            <li>
+              Always declare queues and exchanges before publishing to ensure
+              they exist
+            </li>
+            <li>
+              Set <code>durable = true</code> for queues and
+              <code>persistent = true</code> for messages in production
+            </li>
+            <li>
+              Implement manual acknowledgements with proper error handling
+            </li>
+            <li>
+              Use prefetch (QoS) to limit unacknowledged messages per consumer
+            </li>
+            <li>Enable automatic recovery for connection failures</li>
+            <li>Set heartbeat interval to detect network failures quickly</li>
+          </ul>
           <h2 id="security-considerations">Security considerations</h2>
           <ol>
             <li>
@@ -1022,37 +1039,78 @@
 </code></pre>
           </div>
           <h2 id="troubleshooting">Troubleshooting</h2>
-          <p>
-            <strong>Connection Refused</strong>: - <strong>Error</strong>: "None
-            of the specified endpoints were reachable" -
-            <strong>Check service</strong>: Verify RabbitMQ is running:
-            <code>rabbitmqctl status</code> - <strong>Check firewall</strong>:
-            Ensure port 5672 (AMQP) or 5671 (AMQPS) is open -
-            <strong>Check hostname</strong>: Verify DNS resolution or use IP
-            address - <strong>Check credentials</strong>: Test with
-            <code>rabbitmqctl authenticate_user username password</code>
-          </p>
-          <p>
-            <strong>Channel Shutdown Errors</strong>: - <strong>Error</strong>:
-            "Channel shutdown: PRECONDITION_FAILED" -
-            <strong>Queue mismatch</strong>: Declaring queue with different
-            parameters than existing - <strong>Fix</strong>: Delete queue or use
-            matching parameters (durable, exclusive, autodelete) -
-            <strong>Check</strong>: Use RabbitMQ management UI to inspect queue
-            configuration
-          </p>
-          <p>
-            <strong>Memory/Disk Alarms</strong>: - <strong>Error</strong>:
-            "Connection blocked: LOW on memory/disk" -
-            <strong>Check status</strong>: <code>rabbitmqctl status</code> to
-            see alarm details - <strong>Clear disk</strong>: Free up disk space
-            (RabbitMQ needs 50MB minimum) - <strong>Increase memory</strong>:
-            Configure <code>vm_memory_high_watermark</code> in rabbitmq.conf -
-            <strong>Temporary fix</strong>: Clear alarms with
-            <code
-              >rabbitmqctl eval 'rabbit_alarm:clear_alarm(disk_limit).'</code
-            >
-          </p>
+          <p><strong>Connection Refused</strong>:</p>
+          <ul>
+            <li>
+              <strong>Error</strong>: "None of the specified endpoints were
+              reachable"
+              <ul>
+                <li>
+                  <strong>Check service</strong>: Verify RabbitMQ is running:
+                  <code>rabbitmqctl status</code>
+                </li>
+                <li>
+                  <strong>Check firewall</strong>: Ensure port 5672 (AMQP) or
+                  5671 (AMQPS) is open
+                </li>
+                <li>
+                  <strong>Check hostname</strong>: Verify DNS resolution or use
+                  IP address
+                </li>
+                <li>
+                  <strong>Check credentials</strong>: Test with
+                  <code>rabbitmqctl authenticate_user username password</code>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p><strong>Channel Shutdown Errors</strong>:</p>
+          <ul>
+            <li>
+              <strong>Error</strong>: "Channel shutdown: PRECONDITION_FAILED"
+              <ul>
+                <li>
+                  <strong>Queue mismatch</strong>: Declaring queue with
+                  different parameters than existing
+                </li>
+                <li>
+                  <strong>Fix</strong>: Delete queue or use matching parameters
+                  (durable, exclusive, autodelete)
+                </li>
+                <li>
+                  <strong>Check</strong>: Use RabbitMQ management UI to inspect
+                  queue configuration
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p><strong>Memory/Disk Alarms</strong>:</p>
+          <ul>
+            <li>
+              <strong>Error</strong>: "Connection blocked: LOW on memory/disk"
+              <ul>
+                <li>
+                  <strong>Check status</strong>:
+                  <code>rabbitmqctl status</code> to see alarm details
+                </li>
+                <li>
+                  <strong>Clear disk</strong>: Free up disk space (RabbitMQ
+                  needs 50MB minimum)
+                </li>
+                <li>
+                  <strong>Increase memory</strong>: Configure
+                  <code>vm_memory_high_watermark</code> in rabbitmq.conf
+                </li>
+                <li>
+                  <strong>Temporary fix</strong>: Clear alarms with
+                  <code
+                    >rabbitmqctl eval
+                    'rabbit_alarm:clear_alarm(disk_limit).'</code
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
           <p><strong>Message Loss</strong>:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="c1">// Ensure durability at all levels</span>
@@ -1082,12 +1140,17 @@
 <span class="p">};</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Common Logs</strong>: - RabbitMQ logs:
-            <code>/var/log/rabbitmq/rabbit@hostname.log</code> - Check with:
-            <code>rabbitmqctl log_tail</code> - Management UI:
-            <code>http://localhost:15672</code> (default guest/guest)
-          </p>
+          <p><strong>Common Logs</strong>:</p>
+          <ul>
+            <li>
+              RabbitMQ logs: <code>/var/log/rabbitmq/rabbit@hostname.log</code>
+            </li>
+            <li>Check with: <code>rabbitmqctl log_tail</code></li>
+            <li>
+              Management UI: <code>http://localhost:15672</code> (default
+              guest/guest)
+            </li>
+          </ul>
           <h2 id="performance-and-tuning">Performance and tuning</h2>
           <p><strong>Connection and Channel Pooling</strong>:</p>
           <div class="codehilite">
@@ -1180,26 +1243,41 @@
 
 <span class="c1">// Use RabbitMQ Management API for detailed metrics</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">httpClient</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HttpClient</span><span class="p">();</span>
-<span class="n">httpClient</span><span class="p">.</span><span class="n">DefaultRequestHeaders</span><span class="p">.</span><span class="n">Authorization</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
-<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">AuthenticationHeaderValue</span><span class="p">(</span><span class="s">"Basic"</span><span class="p">,</span><span class="w"> </span>
+<span class="n">httpClient</span><span class="p">.</span><span class="n">DefaultRequestHeaders</span><span class="p">.</span><span class="n">Authorization</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">AuthenticationHeaderValue</span><span class="p">(</span><span class="s">"Basic"</span><span class="p">,</span>
 <span class="w">        </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToBase64String</span><span class="p">(</span><span class="n">Encoding</span><span class="p">.</span><span class="n">ASCII</span><span class="p">.</span><span class="n">GetBytes</span><span class="p">(</span><span class="s">"guest:guest"</span><span class="p">)));</span>
 
 <span class="kt">var</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">httpClient</span><span class="p">.</span><span class="n">GetStringAsync</span><span class="p">(</span><span class="s">"http://localhost:15672/api/queues"</span><span class="p">);</span>
 <span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">response</span><span class="p">);</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Performance Recommendations</strong>: -
-            <strong>Connections</strong>: 1 per application (shared,
-            thread-safe) - <strong>Channels</strong>: 1 per thread or use
-            pooling (not thread-safe) - <strong>Prefetch</strong>: Start with
-            10-30, tune based on consumer performance -
-            <strong>Message size</strong>: Keep &lt;128KB; use external storage
-            for large payloads - <strong>Durability</strong>: Trade-off with
-            throughput; use transient queues for non-critical data -
-            <strong>Clustering</strong>: Use mirrored queues for HA; avoid
-            clustering across WANs
-          </p>
+          <p><strong>Performance Recommendations</strong>:</p>
+          <ul>
+            <li>
+              <strong>Connections</strong>: 1 per application (shared,
+              thread-safe)
+            </li>
+            <li>
+              <strong>Channels</strong>: 1 per thread or use pooling (not
+              thread-safe)
+            </li>
+            <li>
+              <strong>Prefetch</strong>: Start with 10-30, tune based on
+              consumer performance
+            </li>
+            <li>
+              <strong>Message size</strong>: Keep &lt;128KB; use external
+              storage for large payloads
+            </li>
+            <li>
+              <strong>Durability</strong>: Trade-off with throughput; use
+              transient queues for non-critical data
+            </li>
+            <li>
+              <strong>Clustering</strong>: Use mirrored queues for HA; avoid
+              clustering across WANs
+            </li>
+          </ul>
           <h2 id="references-and-further-reading">
             References and further reading
           </h2>

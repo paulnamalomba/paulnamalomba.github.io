@@ -1,6 +1,7 @@
 param(
-    # Path to the system-management_scripts repo root (the folder that contains 'guides/')
-    [string]$SourceRepoPath = (Join-Path $PSScriptRoot '..\..\system-management_scripts'),
+    # Path to the system-management-scripts repo root (the folder that contains 'guides/').
+    # Default: the git submodule at external/system-management-scripts.
+    [string]$SourceRepoPath = (Join-Path $PSScriptRoot '..\external\system-management-scripts'),
 
     # Destination folder to copy guides into (default: this repo's docs/guides)
     [string]$TargetDocsGuidesPath = (Join-Path $PSScriptRoot '..\docs\guides'),
@@ -50,7 +51,7 @@ if ($resolvedSourceGuides -eq $resolvedTargetGuides) {
         "Refusing to copy guides because source and destination are the same folder:`n" +
         "  Source: $resolvedSourceGuides`n" +
         "  Target: $resolvedTargetGuides`n" +
-        "Hint: pass -SourceRepoPath ..\\system-management_scripts (repo root), not a docs/guides path."
+        "Hint: pass -SourceRepoPath ..\\external\\system-management-scripts (repo root), not a docs/guides path."
     )
 }
 

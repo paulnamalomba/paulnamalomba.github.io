@@ -92,39 +92,39 @@
               <a href="#distributed-event-streaming-platform-components"
                 >Distributed event streaming platform components</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li>
-              <a href="#contents">Contents</a>
               <ul>
-                <li><a href="#1-prerequisites">1. Prerequisites</a></li>
+                <li><a href="#overview">Overview</a></li>
                 <li>
-                  <a href="#2-the-producer-fire-and-forget-or-acknowledge"
-                    >2. The producer: fire and forget (or acknowledge)</a
-                  >
-                </li>
-                <li>
-                  <a href="#3-the-consumer-the-infinite-polling-loop"
-                    >3. The consumer: the infinite polling loop</a
-                  >
-                </li>
-                <li>
-                  <a href="#architectural-considerations-for-the-pipeline"
-                    >Architectural considerations for the pipeline</a
-                  >
+                  <a href="#contents">Contents</a>
+                  <ul>
+                    <li><a href="#1-prerequisites">1. Prerequisites</a></li>
+                    <li>
+                      <a href="#2-the-producer-fire-and-forget-or-acknowledge"
+                        >2. The producer: fire and forget (or acknowledge)</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#3-the-consumer-the-infinite-polling-loop"
+                        >3. The consumer: the infinite polling loop</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#architectural-considerations-for-the-pipeline"
+                        >Architectural considerations for the pipeline</a
+                      >
+                    </li>
+                  </ul>
                 </li>
               </ul>
             </li>
           </ul>
           <hr />
           <h3 id="1-prerequisites">1. Prerequisites</h3>
-          <h2
-            id="implementing-a-robust-event-streaming-layer-in-c-relies-almost-exclusively-on-the-confluentkafka-library-it-is-a-highly-optimized-net-wrapper-around-the-native-c-librdkafka-library-meaning-it-delivers-the-raw-throughput-required-for-high-volume-backend-systems-while-exposing-a-clean-asynchronous-c-api"
-          >
+          <p>
             The C# examples use <code>Confluent.Kafka</code>, a .NET wrapper
             around the native C <code>librdkafka</code> library. It exposes an
             asynchronous C# API for high-throughput event streaming.
-          </h2>
+          </p>
           <p>First, you need the NuGet package.</p>
           <div class="codehilite">
             <pre><span></span><code>dotnet<span class="w"> </span>add<span class="w"> </span>package<span class="w"> </span>Confluent.Kafka
@@ -169,13 +169,13 @@
 <span class="w">            </span><span class="n">BootstrapServers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bootstrapServers</span><span class="p">,</span>
 <span class="w">            </span><span class="c1">// Acks.All ensures the leader AND all replicas acknowledge the message.</span>
 <span class="w">            </span><span class="c1">// Slower, but prevents data loss in a distributed cluster.</span>
-<span class="w">            </span><span class="n">Acks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Acks</span><span class="p">.</span><span class="n">All</span><span class="w"> </span>
+<span class="w">            </span><span class="n">Acks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Acks</span><span class="p">.</span><span class="n">All</span>
 <span class="w">        </span><span class="p">};</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">PublishEnrollmentAsync</span><span class="p">(</span><span class="n">EnrollmentEvent</span><span class="w"> </span><span class="n">evt</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// The producer handles unmanaged resources, so 'using' is mandatory </span>
+<span class="w">        </span><span class="c1">// The producer handles unmanaged resources, so 'using' is mandatory</span>
 <span class="w">        </span><span class="c1">// to prevent catastrophic memory leaks in a long-running service.</span>
 <span class="w">        </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">producer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ProducerBuilder</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">(</span><span class="n">_config</span><span class="p">).</span><span class="n">Build</span><span class="p">();</span>
 
@@ -232,7 +232,7 @@
 <span class="w">            </span><span class="n">BootstrapServers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bootstrapServers</span><span class="p">,</span>
 <span class="w">            </span><span class="n">GroupId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">groupId</span><span class="p">,</span>
 <span class="w">            </span><span class="c1">// If there is no previous offset, start reading from the earliest available message</span>
-<span class="w">            </span><span class="n">AutoOffsetReset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AutoOffsetReset</span><span class="p">.</span><span class="n">Earliest</span><span class="p">,</span><span class="w"> </span>
+<span class="w">            </span><span class="n">AutoOffsetReset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AutoOffsetReset</span><span class="p">.</span><span class="n">Earliest</span><span class="p">,</span>
 <span class="w">            </span><span class="n">EnableAutoCommit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="c1">// For absolute control, set to false and commit manually after processing</span>
 <span class="w">        </span><span class="p">};</span>
 <span class="w">    </span><span class="p">}</span>
@@ -263,7 +263,7 @@
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="c1">// This ensures the consumer leaves the group cleanly and partition locks are released.</span>
 <span class="w">            </span><span class="c1">// Without this, the broker waits for a timeout before reassigning partitions.</span>
-<span class="w">            </span><span class="n">consumer</span><span class="p">.</span><span class="n">Close</span><span class="p">();</span><span class="w"> </span>
+<span class="w">            </span><span class="n">consumer</span><span class="p">.</span><span class="n">Close</span><span class="p">();</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>

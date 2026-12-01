@@ -93,81 +93,90 @@
               <a href="#linux-bash-shell-automation-execution-and-daemons"
                 >Linux Bash shell: automation, execution, and daemons</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#1-configuration-windows-linux"
-                >1. Configuration (Windows \&amp; Linux)</a
-              >
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
                 <li>
-                  <a href="#unixlinux-environments">Unix/Linux environments</a>
+                  <a href="#1-configuration-windows-linux"
+                    >1. Configuration (Windows \&amp; Linux)</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#unixlinux-environments"
+                        >Unix/Linux environments</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#windows-wsl-convergence"
+                        >Windows (WSL convergence)</a
+                      >
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#windows-wsl-convergence"
-                    >Windows (WSL convergence)</a
+                  <a href="#2-writing-basic-scripts-piping-execution-logic"
+                    >2. Writing basic scripts (piping \&amp; execution logic)</a
                   >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#2-writing-basic-scripts-piping-execution-logic"
-                >2. Writing basic scripts (piping \&amp; execution logic)</a
-              >
-              <ul>
-                <li>
-                  <a href="#standard-streams-and-piping"
-                    >Standard streams and piping</a
-                  >
-                </li>
-                <li><a href="#strict-mode-scripts">Strict mode scripts</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#3-pre-execution-commands-permissions-validation"
-                >3. Pre-execution commands (permissions \&amp; validation)</a
-              >
-              <ul>
-                <li>
-                  <a href="#the-execution-bit-constraints"
-                    >The execution bit constraints</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#standard-streams-and-piping"
+                        >Standard streams and piping</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#strict-mode-scripts">Strict mode scripts</a>
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#carriage-return-translation"
-                    >Carriage return translation</a
+                  <a href="#3-pre-execution-commands-permissions-validation"
+                    >3. Pre-execution commands (permissions \&amp;
+                    validation)</a
                   >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#4-runtime-commands-cron-automation-daemons"
-                >4. Runtime commands (cron automation \&amp; daemons)</a
-              >
-              <ul>
-                <li>
-                  <a href="#daemon-execution-management"
-                    >Daemon execution management</a
-                  >
-                </li>
-                <li><a href="#the-cron-scheduler">The cron scheduler</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#5-debugging-trace-output-path-traps"
-                >5. Debugging (trace output \&amp; path traps)</a
-              >
-              <ul>
-                <li>
-                  <a href="#internal-environment-tracing"
-                    >Internal environment tracing</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#the-execution-bit-constraints"
+                        >The execution bit constraints</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#carriage-return-translation"
+                        >Carriage return translation</a
+                      >
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#path-variables-cron-failures"
-                    >Path variables \&amp; cron failures</a
+                  <a href="#4-runtime-commands-cron-automation-daemons"
+                    >4. Runtime commands (cron automation \&amp; daemons)</a
                   >
+                  <ul>
+                    <li>
+                      <a href="#daemon-execution-management"
+                        >Daemon execution management</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#the-cron-scheduler">The cron scheduler</a>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#5-debugging-trace-output-path-traps"
+                    >5. Debugging (trace output \&amp; path traps)</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#internal-environment-tracing"
+                        >Internal environment tracing</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#path-variables-cron-failures"
+                        >Path variables \&amp; cron failures</a
+                      >
+                    </li>
+                  </ul>
                 </li>
               </ul>
             </li>
@@ -212,12 +221,15 @@
             through standard streams.
           </p>
           <h3 id="standard-streams-and-piping">Standard streams and piping</h3>
-          <p>
-            Bash processes use three standard file descriptors: 1.
-            <code>stdin (0)</code>: Input stream via keyboard or incoming pipe
-            logic. 2. <code>stdout (1)</code>: Successful execution output text.
-            3. <code>stderr (2)</code>: Error messages and diagnostics.
-          </p>
+          <p>Bash processes use three standard file descriptors:</p>
+          <ol>
+            <li>
+              <code>stdin (0)</code>: Input stream via keyboard or incoming pipe
+              logic.
+            </li>
+            <li><code>stdout (1)</code>: Successful execution output text.</li>
+            <li><code>stderr (2)</code>: Error messages and diagnostics.</li>
+          </ol>
           <p>
             The Pipe operator (<code>|</code>) routes the <code>stdout</code> of
             the left process identically into the <code>stdin</code> of the
@@ -227,14 +239,14 @@
             <pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="c1"># Shebang line enforces interpreter targeting regardless of terminal state</span>
 
-<span class="c1"># Example: Read a 5GB log, pipe it to grep filtering strictly for "ERROR", </span>
+<span class="c1"># Example: Read a 5GB log, pipe it to grep filtering strictly for "ERROR",</span>
 <span class="c1"># then pipe to wc to count the absolute numerical volume of failures.</span>
 cat<span class="w"> </span>/var/log/syslog<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"ERROR"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
 
 <span class="c1"># Appending logic onto the end of a physical file</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"Automation process concluded at </span><span class="k">$(</span>date<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/opt/scripts/status.log
 
-<span class="c1"># Rerouting catastrophic errors (stderr descriptor 2) silently into the void (/dev/null) </span>
+<span class="c1"># Rerouting catastrophic errors (stderr descriptor 2) silently into the void (/dev/null)</span>
 <span class="c1"># to ensure cleaner explicit terminal interfaces.</span>
 rm<span class="w"> </span>-rf<span class="w"> </span>/tmp/orphaned_cache<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null
 </code></pre>
@@ -269,7 +281,7 @@ rm<span class="w"> </span>-rf<span class="w"> </span>/tmp/orphaned_cache<span cl
           <div class="codehilite">
             <pre><span></span><code><span class="c1"># Verify absolute permissions</span>
 ls<span class="w"> </span>-la<span class="w"> </span>script.sh
-<span class="c1"># Requires +x execution bindings logically </span>
+<span class="c1"># Requires +x execution bindings logically</span>
 chmod<span class="w"> </span>+x<span class="w"> </span>script.sh
 </code></pre>
           </div>
@@ -364,17 +376,21 @@ bash<span class="w"> </span>-x<span class="w"> </span>script.sh
             Path variables &amp; cron failures
           </h3>
           <p>
-            The absolute classic pitfall associated exclusively with automation
-            natively involves executing flawlessly from the SSH console, yet
-            strictly failing when queued locally by <code>cron</code>. *
-            <strong>The Root Cause:</strong> The interactive shell dynamically
-            maps <code>/usr/local/bin</code> via <code>.bashrc</code>. The
-            isolated local <code>cron</code> daemon natively executes explicitly
-            mapping a heavily stripped <code>$PATH</code>, completely omitting
-            locally installed tools (like Node, Python packages, etc.). *
-            <strong>The Resolution:</strong> Use absolute paths for commands and
-            files in the script.
+            A script may work in an interactive SSH session but fail under
+            <code>cron</code> because the environments differ.
           </p>
+          <ul>
+            <li>
+              <strong>The Root Cause:</strong> The interactive shell may add
+              <code>/usr/local/bin</code> through <code>.bashrc</code>. Jobs run
+              by <code>cron</code> use a smaller <code>$PATH</code> that may
+              omit locally installed tools such as Node or Python packages.
+            </li>
+            <li>
+              <strong>The Resolution:</strong> Use absolute paths for commands
+              and files in the script.
+            </li>
+          </ul>
           <div class="codehilite">
             <pre><span></span><code><span class="c1"># FAILURE PRONE (Assumes 'python3' and 'docker' map cleanly to PATH)</span>
 python3<span class="w"> </span>manage.py

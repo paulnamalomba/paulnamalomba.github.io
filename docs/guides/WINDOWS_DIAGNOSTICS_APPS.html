@@ -55,19 +55,26 @@
             <strong>Last updated</strong>: March 30, 2026<br />
             <strong>Author</strong>:
             <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
-            - SESKA Computational Engineer<br />
-            - SEAT Backend Developer<br />
-            - Software Developer<br />
-            - PhD Candidate (Civil Engineering Spec. Computational and Applied
-            Mechanics)<br />
-            <strong>Contact</strong>:
-            <a href="mailto:kabwenzenamalomba@gmail.com"
-              >kabwenzenamalomba@gmail.com</a
-            ><br />
-            <strong>Website</strong>:
-            <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
-            ><br />
-            <br />
+          </p>
+          <ul>
+            <li>SESKA Computational Engineer<br /></li>
+            <li>SEAT Backend Developer<br /></li>
+            <li>Software Developer<br /></li>
+            <li>
+              PhD Candidate (Civil Engineering Spec. Computational and Applied
+              Mechanics)<br />
+              <strong>Contact</strong>:
+              <a href="mailto:kabwenzenamalomba@gmail.com"
+                >kabwenzenamalomba@gmail.com</a
+              ><br />
+              <strong>Website</strong>:
+              <a href="https://paulnamalomba.github.io"
+                >paulnamalomba.github.io</a
+              ><br />
+              <br />
+            </li>
+          </ul>
+          <p>
             <a href="https://learn.microsoft.com/en-us/windows/"
               ><img
                 alt="Framework"
@@ -96,62 +103,67 @@
               <a href="#windows-application-diagnostics-poweruser-guide"
                 >Windows application diagnostics PowerUser guide</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#phase-1-graphical-user-interface-gui-methods"
-                >Phase 1: graphical user interface (GUI) methods</a
-              >
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
                 <li>
-                  <a href="#1-the-event-viewer-eventvwrmsc"
-                    >1. The event viewer (<code>eventvwr.msc</code>)</a
+                  <a href="#phase-1-graphical-user-interface-gui-methods"
+                    >Phase 1: graphical user interface (GUI) methods</a
                   >
+                  <ul>
+                    <li>
+                      <a href="#1-the-event-viewer-eventvwrmsc"
+                        >1. The event viewer (<code>eventvwr.msc</code>)</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#2-reliability-monitor-perfmon-rel"
+                        >2. Reliability monitor (<code>perfmon /rel</code>)</a
+                      >
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#2-reliability-monitor-perfmon-rel"
-                    >2. Reliability monitor (<code>perfmon /rel</code>)</a
+                  <a href="#phase-2-command-line-methods-powershell-cmd"
+                    >Phase 2: Command-Line methods (PowerShell \&amp; CMD)</a
                   >
+                  <ul>
+                    <li>
+                      <a href="#1-powershell-versions-51-and-75"
+                        >1. PowerShell (versions 5.1 and 7.5+)</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#2-command-prompt-cmd"
+                        >2. Command prompt (CMD)</a
+                      >
+                    </li>
+                  </ul>
                 </li>
+                <li>
+                  <a href="#phase-3-system-level-diagnostics"
+                    >Phase 3: System-Level diagnostics</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#1-sysinternals-process-monitor-procmon"
+                        >1. Sysinternals process monitor (Procmon)</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#2-advanced-checking-for-silent-edrantivirus-kills"
+                        >2. Advanced: checking for silent EDR/antivirus kills</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#3-dependency-walking">3. Dependency walking</a>
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#lab-wide-outages">Lab-Wide outages</a></li>
               </ul>
             </li>
-            <li>
-              <a href="#phase-2-command-line-methods-powershell-cmd"
-                >Phase 2: Command-Line methods (PowerShell \&amp; CMD)</a
-              >
-              <ul>
-                <li>
-                  <a href="#1-powershell-versions-51-and-75"
-                    >1. PowerShell (versions 5.1 and 7.5+)</a
-                  >
-                </li>
-                <li>
-                  <a href="#2-command-prompt-cmd">2. Command prompt (CMD)</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#phase-3-system-level-diagnostics"
-                >Phase 3: System-Level diagnostics</a
-              >
-              <ul>
-                <li>
-                  <a href="#1-sysinternals-process-monitor-procmon"
-                    >1. Sysinternals process monitor (Procmon)</a
-                  >
-                </li>
-                <li>
-                  <a href="#2-advanced-checking-for-silent-edrantivirus-kills"
-                    >2. Advanced: checking for silent EDR/antivirus kills</a
-                  >
-                </li>
-                <li>
-                  <a href="#3-dependency-walking">3. Dependency walking</a>
-                </li>
-              </ul>
-            </li>
-            <li><a href="#lab-wide-outages">Lab-Wide Outages</a></li>
           </ul>
           <hr />
           <h2 id="phase-1-graphical-user-interface-gui-methods">
@@ -390,16 +402,26 @@
             you can safely deprioritize local corruption (like a bad sector on a
             hard drive) and focus your initial diagnostic time on shared
             variables. The most frequent culprits for synchronous lab failures
-            are: 1. <strong>Network/Licensing:</strong> The application requires
-            a handshake with a local license server that is currently down or
-            unreachable due to a VLAN change. 2.
-            <strong>Shared Resources:</strong> The app reads its initial
-            configuration from a network share
-            (<code>\\lab-server\app-configs\</code>) that has had its
-            permissions altered. 3. <strong>Group Policy Updates:</strong> A
-            newly pushed GPO has restricted execution policies or revoked read
-            access to a required registry key.
+            are:
           </p>
+          <ol>
+            <li>
+              <strong>Network/Licensing:</strong> The application requires a
+              handshake with a local license server that is currently down or
+              unreachable due to a VLAN change.
+            </li>
+            <li>
+              <strong>Shared Resources:</strong> The app reads its initial
+              configuration from a network share
+              (<code>\\lab-server\app-configs\</code>) that has had its
+              permissions altered.
+            </li>
+            <li>
+              <strong>Group Policy Updates:</strong> A newly pushed GPO has
+              restricted execution policies or revoked read access to a required
+              registry key.
+            </li>
+          </ol>
         </article>
       </div>
     </main>

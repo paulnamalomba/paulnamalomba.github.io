@@ -53,19 +53,26 @@
             <strong>Last updated</strong>: December 05, 2025<br />
             <strong>Author</strong>:
             <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
-            - SESKA Computational Engineer<br />
-            - SEAT Backend Developer<br />
-            - Software Developer<br />
-            - PhD Candidate (Civil Engineering Spec. Computational and Applied
-            Mechanics)<br />
-            <strong>Contact</strong>:
-            <a href="mailto:kabwenzenamalomba@gmail.com"
-              >kabwenzenamalomba@gmail.com</a
-            ><br />
-            <strong>Website</strong>:
-            <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
-            ><br />
-            <br />
+          </p>
+          <ul>
+            <li>SESKA Computational Engineer<br /></li>
+            <li>SEAT Backend Developer<br /></li>
+            <li>Software Developer<br /></li>
+            <li>
+              PhD Candidate (Civil Engineering Spec. Computational and Applied
+              Mechanics)<br />
+              <strong>Contact</strong>:
+              <a href="mailto:kabwenzenamalomba@gmail.com"
+                >kabwenzenamalomba@gmail.com</a
+              ><br />
+              <strong>Website</strong>:
+              <a href="https://paulnamalomba.github.io"
+                >paulnamalomba.github.io</a
+              ><br />
+              <br />
+            </li>
+          </ul>
+          <p>
             <a href="https://learn.microsoft.com/en-us/azure/active-directory/"
               ><img
                 alt="Framework"
@@ -97,55 +104,59 @@
               <a href="#auth_services-poweruser-guide-c"
                 >AUTH_SERVICES PowerUser Guide (C#)</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li><a href="#quickstarts">Quickstarts</a></li>
-            <li><a href="#key-concepts">Key Concepts</a></li>
-            <li>
-              <a href="#configuration-and-best-practices"
-                >Configuration and Best Practices</a
-              >
-            </li>
-            <li>
-              <a href="#security-considerations">Security Considerations</a>
-            </li>
-            <li>
-              <a href="#examples">Examples</a>
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
+                <li><a href="#quickstarts">Quickstarts</a></li>
+                <li><a href="#key-concepts">Key concepts</a></li>
                 <li>
-                  <a
-                    href="#example-1-oauth-20-authorization-code-flow-with-pkce"
-                    >Example 1: OAuth 2.0 authorization Code flow with PKCE</a
+                  <a href="#configuration-and-best-practices"
+                    >Configuration and best practices</a
                   >
                 </li>
                 <li>
-                  <a
-                    href="#example-2-custom-claims-transformation-and-policy-based-authorization"
-                    >Example 2: custom claims transformation and Policy-Based
-                    authorization</a
-                  >
+                  <a href="#security-considerations">Security considerations</a>
                 </li>
                 <li>
-                  <a href="#example-3-scim-20-user-provisioning-implementation"
-                    >Example 3: SCIM 2.0 user provisioning implementation</a
-                  >
+                  <a href="#examples">Examples</a>
+                  <ul>
+                    <li>
+                      <a
+                        href="#example-1-oauth-20-authorization-code-flow-with-pkce"
+                        >Example 1: OAuth 2.0 authorization Code flow with
+                        PKCE</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#example-2-custom-claims-transformation-and-policy-based-authorization"
+                        >Example 2: custom claims transformation and
+                        Policy-Based authorization</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#example-3-scim-20-user-provisioning-implementation"
+                        >Example 3: SCIM 2.0 user provisioning implementation</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#example-4-token-refresh-and-rotation-strategy"
+                        >Example 4: token refresh and rotation strategy</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li>
+                  <a href="#performance-and-tuning">Performance and tuning</a>
                 </li>
                 <li>
-                  <a href="#example-4-token-refresh-and-rotation-strategy"
-                    >Example 4: token refresh and rotation strategy</a
+                  <a href="#references-and-further-reading"
+                    >References and further reading</a
                   >
                 </li>
               </ul>
-            </li>
-            <li><a href="#troubleshooting">Troubleshooting</a></li>
-            <li>
-              <a href="#performance-and-tuning">Performance and Tuning</a>
-            </li>
-            <li>
-              <a href="#references-and-further-reading"
-                >References and Further Reading</a
-              >
             </li>
           </ul>
           <hr />
@@ -292,20 +303,42 @@
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Best Practices</strong>: - Use managed identities or
-            KeyVault for client secrets; never hardcode credentials - Implement
-            token caching to reduce IdP calls; use
-            <code>IDistributedCache</code> with Redis - Validate token
-            signature, issuer, audience, and expiration on every request - Use
-            short-lived access tokens (15-30 min) with refresh token rotation -
-            Implement proper CORS policies; avoid wildcard origins in production
-            - Log authentication failures with correlation IDs for security
-            auditing - Use HTTPS only; disable insecure protocols (TLS &lt; 1.2)
-            - Implement rate limiting to prevent token endpoint abuse - Store
-            refresh tokens encrypted in database; rotate on each use - Use PKCE
-            (Proof Key for Code Exchange) for public clients (SPAs, mobile)
-          </p>
+          <p><strong>Best Practices</strong>:</p>
+          <ul>
+            <li>
+              Use managed identities or KeyVault for client secrets; never
+              hardcode credentials
+            </li>
+            <li>
+              Implement token caching to reduce IdP calls; use
+              <code>IDistributedCache</code> with Redis
+            </li>
+            <li>
+              Validate token signature, issuer, audience, and expiration on
+              every request
+            </li>
+            <li>
+              Use short-lived access tokens (15-30 min) with refresh token
+              rotation
+            </li>
+            <li>
+              Implement proper CORS policies; avoid wildcard origins in
+              production
+            </li>
+            <li>
+              Log authentication failures with correlation IDs for security
+              auditing
+            </li>
+            <li>Use HTTPS only; disable insecure protocols (TLS &lt; 1.2)</li>
+            <li>Implement rate limiting to prevent token endpoint abuse</li>
+            <li>
+              Store refresh tokens encrypted in database; rotate on each use
+            </li>
+            <li>
+              Use PKCE (Proof Key for Code Exchange) for public clients (SPAs,
+              mobile)
+            </li>
+          </ul>
           <h2 id="security-considerations">Security considerations</h2>
           <p><strong>Token Security</strong>:</p>
           <div class="codehilite">
@@ -407,21 +440,44 @@
 <span class="p">});</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Key Security Measures</strong>: - Use Azure KeyVault or AWS
-            Secrets Manager for signing keys; rotate every 90 days - Implement
-            key versioning with graceful rollover period (accept both old and
-            new keys for 24 hours) - Store private keys in HSM (Hardware
-            Security Module) for production environments - Use separate signing
-            keys per environment (dev, staging, production) - Implement token
-            binding to prevent token replay attacks - Use nonce values in
-            authentication requests to prevent replay - Implement proper session
-            management with secure, httponly, samesite cookies - Use content
-            security policy (CSP) headers to prevent XSS attacks - Implement
-            account lockout after failed login attempts (5 attempts, 15 min
-            lockout) - Audit all authentication events with user context, IP,
-            user-agent, timestamp
-          </p>
+          <p><strong>Key Security Measures</strong>:</p>
+          <ul>
+            <li>
+              Use Azure KeyVault or AWS Secrets Manager for signing keys; rotate
+              every 90 days
+            </li>
+            <li>
+              Implement key versioning with graceful rollover period (accept
+              both old and new keys for 24 hours)
+            </li>
+            <li>
+              Store private keys in HSM (Hardware Security Module) for
+              production environments
+            </li>
+            <li>
+              Use separate signing keys per environment (dev, staging,
+              production)
+            </li>
+            <li>Implement token binding to prevent token replay attacks</li>
+            <li>
+              Use nonce values in authentication requests to prevent replay
+            </li>
+            <li>
+              Implement proper session management with secure, httponly,
+              samesite cookies
+            </li>
+            <li>
+              Use content security policy (CSP) headers to prevent XSS attacks
+            </li>
+            <li>
+              Implement account lockout after failed login attempts (5 attempts,
+              15 min lockout)
+            </li>
+            <li>
+              Audit all authentication events with user context, IP, user-agent,
+              timestamp
+            </li>
+          </ul>
           <h2 id="examples">Examples</h2>
           <h3 id="example-1-oauth-20-authorization-code-flow-with-pkce">
             Example 1: OAuth 2.0 authorization Code flow with PKCE
@@ -438,7 +494,7 @@
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IConfiguration</span><span class="w"> </span><span class="n">_config</span><span class="p">;</span>
 <span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">IDistributedCache</span><span class="w"> </span><span class="n">_cache</span><span class="p">;</span>
 
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">OAuth2Controller</span><span class="p">(</span><span class="n">IHttpClientFactory</span><span class="w"> </span><span class="n">httpClientFactory</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">OAuth2Controller</span><span class="p">(</span><span class="n">IHttpClientFactory</span><span class="w"> </span><span class="n">httpClientFactory</span><span class="p">,</span>
 <span class="w">        </span><span class="n">IConfiguration</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">IDistributedCache</span><span class="w"> </span><span class="n">cache</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">_httpClientFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">httpClientFactory</span><span class="p">;</span>
@@ -455,7 +511,7 @@
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Guid</span><span class="p">.</span><span class="n">NewGuid</span><span class="p">().</span><span class="n">ToString</span><span class="p">(</span><span class="s">"N"</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Store code verifier and state in cache</span>
-<span class="w">        </span><span class="n">_cache</span><span class="p">.</span><span class="n">SetString</span><span class="p">(</span><span class="s">$"verifier:{state}"</span><span class="p">,</span><span class="w"> </span><span class="n">codeVerifier</span><span class="p">,</span><span class="w"> </span>
+<span class="w">        </span><span class="n">_cache</span><span class="p">.</span><span class="n">SetString</span><span class="p">(</span><span class="s">$"verifier:{state}"</span><span class="p">,</span><span class="w"> </span><span class="n">codeVerifier</span><span class="p">,</span>
 <span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">DistributedCacheEntryOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">AbsoluteExpirationRelativeToNow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TimeSpan</span><span class="p">.</span><span class="n">FromMinutes</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
 
 <span class="w">        </span><span class="c1">// Build authorization URL</span>
@@ -612,7 +668,7 @@
 <span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PermissionAuthorizationHandler</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AuthorizationHandler</span><span class="o">&lt;</span><span class="n">PermissionRequirement</span><span class="o">&gt;</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="n">Task</span><span class="w"> </span><span class="nf">HandleRequirementAsync</span><span class="p">(</span>
-<span class="w">        </span><span class="n">AuthorizationHandlerContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span>
+<span class="w">        </span><span class="n">AuthorizationHandlerContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
 <span class="w">        </span><span class="n">PermissionRequirement</span><span class="w"> </span><span class="n">requirement</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">User</span><span class="p">.</span><span class="n">HasClaim</span><span class="p">(</span><span class="s">"permission"</span><span class="p">,</span><span class="w"> </span><span class="n">requirement</span><span class="p">.</span><span class="n">Permission</span><span class="p">))</span>
@@ -627,9 +683,9 @@
 <span class="c1">// Register authorization policies</span>
 <span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddSingleton</span><span class="o">&lt;</span><span class="n">IAuthorizationHandler</span><span class="p">,</span><span class="w"> </span><span class="n">PermissionAuthorizationHandler</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddAuthorizationBuilder</span><span class="p">()</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">"CanCreateUsers"</span><span class="p">,</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">"CanCreateUsers"</span><span class="p">,</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="n">policy</span><span class="p">.</span><span class="n">Requirements</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PermissionRequirement</span><span class="p">(</span><span class="s">"users.create"</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">"CanDeleteUsers"</span><span class="p">,</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddPolicy</span><span class="p">(</span><span class="s">"CanDeleteUsers"</span><span class="p">,</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="n">policy</span><span class="p">.</span><span class="n">Requirements</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PermissionRequirement</span><span class="p">(</span><span class="s">"users.delete"</span><span class="p">)));</span>
 
 <span class="c1">// Use in controllers</span>
@@ -663,8 +719,8 @@
 
 <span class="w">    </span><span class="na">[HttpGet("Users")]</span>
 <span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">Task</span><span class="o">&lt;</span><span class="n">IActionResult</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GetUsers</span><span class="p">(</span>
-<span class="w">        </span><span class="na">[FromQuery]</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">filter</span><span class="p">,</span><span class="w"> </span>
-<span class="w">        </span><span class="na">[FromQuery]</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">startIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span>
+<span class="w">        </span><span class="na">[FromQuery]</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">filter</span><span class="p">,</span>
+<span class="w">        </span><span class="na">[FromQuery]</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">startIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">        </span><span class="na">[FromQuery]</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_provisioningService</span><span class="p">.</span><span class="n">GetUsersAsync</span><span class="p">(</span><span class="n">filter</span><span class="p">,</span><span class="w"> </span><span class="n">startIndex</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
@@ -794,7 +850,7 @@
 <span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">SendAsync</span><span class="p">(</span><span class="n">request</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">response</span><span class="p">.</span><span class="n">IsSuccessStatusCode</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">_logger</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Token refresh failed for user {UserId}: {StatusCode}"</span><span class="p">,</span><span class="w"> </span>
+<span class="w">            </span><span class="n">_logger</span><span class="p">.</span><span class="n">LogError</span><span class="p">(</span><span class="s">"Token refresh failed for user {UserId}: {StatusCode}"</span><span class="p">,</span>
 <span class="w">                </span><span class="n">userId</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">StatusCode</span><span class="p">);</span>
 
 <span class="w">            </span><span class="c1">// If refresh token is invalid, revoke and force re-authentication</span>
@@ -899,7 +955,7 @@
 <span class="w">        </span><span class="n">OnMessageReceived</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">logger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">HttpContext</span><span class="p">.</span><span class="n">RequestServices</span><span class="p">.</span><span class="n">GetRequiredService</span><span class="o">&lt;</span><span class="n">ILogger</span><span class="o">&lt;</span><span class="n">Program</span><span class="o">&gt;&gt;</span><span class="p">();</span>
-<span class="w">            </span><span class="n">logger</span><span class="p">.</span><span class="n">LogDebug</span><span class="p">(</span><span class="s">"Token received from {Source}"</span><span class="p">,</span><span class="w"> </span>
+<span class="w">            </span><span class="n">logger</span><span class="p">.</span><span class="n">LogDebug</span><span class="p">(</span><span class="s">"Token received from {Source}"</span><span class="p">,</span>
 <span class="w">                </span><span class="n">context</span><span class="p">.</span><span class="n">Request</span><span class="p">.</span><span class="n">Headers</span><span class="p">.</span><span class="n">Authorization</span><span class="p">.</span><span class="n">FirstOrDefault</span><span class="p">()</span><span class="o">?.</span><span class="n">Substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s">"none"</span><span class="p">);</span>
 <span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Task</span><span class="p">.</span><span class="n">CompletedTask</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
@@ -907,22 +963,39 @@
 <span class="p">});</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Common Issues</strong>: - <strong>401 Unauthorized</strong>:
-            Check token expiration, signature validation, issuer/audience
-            mismatch - <strong>403 Forbidden</strong>: User lacks required
-            claims/roles; verify claims transformation pipeline -
-            <strong>Token refresh loop</strong>: Ensure refresh token rotation
-            logic doesn't create circular dependencies -
-            <strong>CORS errors</strong>: Configure proper CORS policy with
-            credentials support for cross-origin requests -
-            <strong>Clock skew</strong>: Adjust <code>ClockSkew</code> parameter
-            in token validation; default 5 minutes may be too large -
-            <strong>Missing claims</strong>: Ensure IdP is configured to include
-            required claims in tokens; check scope mappings -
-            <strong>Certificate validation failures</strong>: Verify certificate
-            chain, CRL/OCSP endpoints, and trust store configuration
-          </p>
+          <p><strong>Common Issues</strong>:</p>
+          <ul>
+            <li>
+              <strong>401 Unauthorized</strong>: Check token expiration,
+              signature validation, issuer/audience mismatch
+            </li>
+            <li>
+              <strong>403 Forbidden</strong>: User lacks required claims/roles;
+              verify claims transformation pipeline
+            </li>
+            <li>
+              <strong>Token refresh loop</strong>: Ensure refresh token rotation
+              logic doesn't create circular dependencies
+            </li>
+            <li>
+              <strong>CORS errors</strong>: Configure proper CORS policy with
+              credentials support for cross-origin requests
+            </li>
+            <li>
+              <strong>Clock skew</strong>: Adjust
+              <code>ClockSkew</code> parameter in token validation; default 5
+              minutes may be too large
+            </li>
+            <li>
+              <strong>Missing claims</strong>: Ensure IdP is configured to
+              include required claims in tokens; check scope mappings
+            </li>
+            <li>
+              <strong>Certificate validation failures</strong>: Verify
+              certificate chain, CRL/OCSP endpoints, and trust store
+              configuration
+            </li>
+          </ul>
           <p><strong>Diagnostic Commands</strong>:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="c1"># Decode JWT token (use jwt.io or jwt-cli)</span>
@@ -1001,23 +1074,48 @@ openssl<span class="w"> </span>verify<span class="w"> </span>-CAfile<span class=
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Performance Optimizations</strong>: - Cache validated tokens
-            in memory for duration of their lifetime; use
-            <code>MemoryCache</code> for single-instance apps - Use Redis or
-            another distributed cache for multi-instance deployments to share
-            token validation cache - Implement connection pooling for HTTP
-            clients calling IdP endpoints; use <code>IHttpClientFactory</code> -
-            Enable response compression for token endpoints returning large ID
-            tokens - Use async/await throughout authentication pipeline to
-            prevent thread pool starvation - Implement circuit breaker pattern
-            for IdP calls to handle temporary outages gracefully - Pre-fetch
-            signing keys from JWKS endpoint on startup and cache with background
-            refresh - Use bulk operations for SCIM provisioning instead of
-            individual API calls - Implement pagination for large user/group
-            queries (max 100-200 items per page) - Monitor authentication
-            latency and set alerts for p95 &gt; 500ms
-          </p>
+          <p><strong>Performance Optimizations</strong>:</p>
+          <ul>
+            <li>
+              Cache validated tokens in memory for duration of their lifetime;
+              use <code>MemoryCache</code> for single-instance apps
+            </li>
+            <li>
+              Use Redis or another distributed cache for multi-instance
+              deployments to share token validation cache
+            </li>
+            <li>
+              Implement connection pooling for HTTP clients calling IdP
+              endpoints; use <code>IHttpClientFactory</code>
+            </li>
+            <li>
+              Enable response compression for token endpoints returning large ID
+              tokens
+            </li>
+            <li>
+              Use async/await throughout authentication pipeline to prevent
+              thread pool starvation
+            </li>
+            <li>
+              Implement circuit breaker pattern for IdP calls to handle
+              temporary outages gracefully
+            </li>
+            <li>
+              Pre-fetch signing keys from JWKS endpoint on startup and cache
+              with background refresh
+            </li>
+            <li>
+              Use bulk operations for SCIM provisioning instead of individual
+              API calls
+            </li>
+            <li>
+              Implement pagination for large user/group queries (max 100-200
+              items per page)
+            </li>
+            <li>
+              Monitor authentication latency and set alerts for p95 &gt; 500ms
+            </li>
+          </ul>
           <p><strong>Monitoring Metrics</strong>:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="c1">// Custom metrics for authentication monitoring</span>
@@ -1040,124 +1138,170 @@ openssl<span class="w"> </span>verify<span class="w"> </span>-CAfile<span class=
 <span class="w">        </span><span class="n">_tokenRefreshDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_meter</span><span class="p">.</span><span class="n">CreateHistogram</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"auth.refresh.duration"</span><span class="p">,</span><span class="w"> </span><span class="s">"ms"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordAuthSuccess</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">provider</span><span class="p">)</span><span class="w"> </span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordAuthSuccess</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">provider</span><span class="p">)</span>
 <span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_authSuccessCounter</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">KeyValuePair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"provider"</span><span class="p">,</span><span class="w"> </span><span class="n">provider</span><span class="p">));</span>
 
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordAuthFailure</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">reason</span><span class="p">)</span><span class="w"> </span>
-<span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_authFailureCounter</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordAuthFailure</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">reason</span><span class="p">)</span>
+<span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_authFailureCounter</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span>
 <span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">KeyValuePair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"provider"</span><span class="p">,</span><span class="w"> </span><span class="n">provider</span><span class="p">),</span>
 <span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">KeyValuePair</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"reason"</span><span class="p">,</span><span class="w"> </span><span class="n">reason</span><span class="p">));</span>
 
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordTokenValidation</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">milliseconds</span><span class="p">)</span><span class="w"> </span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordTokenValidation</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">milliseconds</span><span class="p">)</span>
 <span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_tokenValidationDuration</span><span class="p">.</span><span class="n">Record</span><span class="p">(</span><span class="n">milliseconds</span><span class="p">);</span>
 
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordTokenRefresh</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">milliseconds</span><span class="p">)</span><span class="w"> </span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">RecordTokenRefresh</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">milliseconds</span><span class="p">)</span>
 <span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_tokenRefreshDuration</span><span class="p">.</span><span class="n">Record</span><span class="p">(</span><span class="n">milliseconds</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Scaling Considerations</strong>: - Deploy multiple instances
-            behind load balancer with sticky sessions if using in-memory cache -
-            Use Redis Cluster for distributed cache in high-throughput scenarios
-            (&gt;10K req/s) - Implement rate limiting per user/IP to prevent
-            abuse (use AspNetCoreRateLimit library) - Consider dedicated
-            authentication service/sidecar pattern for microservices
-            architecture - Use connection multiplexing for HTTP/2 to IdP
-            endpoints - Implement background token refresh for long-running
-            processes to avoid synchronous delays - Monitor IdP rate limits and
-            implement backoff/retry strategies
-          </p>
+          <p><strong>Scaling Considerations</strong>:</p>
+          <ul>
+            <li>
+              Deploy multiple instances behind load balancer with sticky
+              sessions if using in-memory cache
+            </li>
+            <li>
+              Use Redis Cluster for distributed cache in high-throughput
+              scenarios (&gt;10K req/s)
+            </li>
+            <li>
+              Implement rate limiting per user/IP to prevent abuse (use
+              AspNetCoreRateLimit library)
+            </li>
+            <li>
+              Consider dedicated authentication service/sidecar pattern for
+              microservices architecture
+            </li>
+            <li>Use connection multiplexing for HTTP/2 to IdP endpoints</li>
+            <li>
+              Implement background token refresh for long-running processes to
+              avoid synchronous delays
+            </li>
+            <li>
+              Monitor IdP rate limits and implement backoff/retry strategies
+            </li>
+          </ul>
           <h2 id="references-and-further-reading">
             References and further reading
           </h2>
-          <p>
-            <strong>Official Documentation</strong>: -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/develop/"
-              >Microsoft Identity Platform</a
-            >
-            -
-            <a href="https://datatracker.ietf.org/doc/html/rfc6749"
-              >OAuth 2.0 RFC 6749</a
-            >
-            -
-            <a href="https://openid.net/specs/openid-connect-core-1_0.html"
-              >OpenID Connect Core 1.0</a
-            >
-            -
-            <a
-              href="http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html"
-              >SAML 2.0 Technical Overview</a
-            >
-            -
-            <a href="https://datatracker.ietf.org/doc/html/rfc7643"
-              >SCIM 2.0 RFC 7643</a
-            >
-            -
-            <a href="https://datatracker.ietf.org/doc/html/rfc7519"
-              >JWT RFC 7519</a
-            >
-            -
-            <a href="https://datatracker.ietf.org/doc/html/rfc7636"
-              >PKCE RFC 7636</a
-            >
-          </p>
-          <p>
-            <strong>Libraries and Tools</strong>: -
-            <a href="https://github.com/AzureAD/microsoft-identity-web"
-              >Microsoft.Identity.Web</a
-            >
-            - Azure AD integration -
-            <a href="https://duendesoftware.com/products/identityserver"
-              >IdentityServer</a
-            >
-            - .NET OAuth/OIDC server -
-            <a href="https://github.com/auth0/auth0.net">Auth0 .NET SDK</a> -
-            Auth0 integration -
-            <a href="https://github.com/okta/okta-sdk-dotnet">Okta .NET SDK</a>
-            - Okta integration -
-            <a href="https://github.com/jwt-dotnet/jwt">JWT.NET</a> - JWT
-            encoding/decoding -
-            <a href="https://www.bouncycastle.org/csharp/">BouncyCastle</a> -
-            Cryptography library
-          </p>
-          <p>
-            <strong>Best Practices Guides</strong>: -
-            <a
-              href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-security-topics"
-              >OAuth 2.0 Security Best Current Practice</a
-            >
-            -
-            <a
-              href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-              >OWASP Authentication Cheat Sheet</a
-            >
-            -
-            <a href="https://pages.nist.gov/800-63-3/"
-              >NIST Digital Identity Guidelines</a
-            >
-            -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/develop/identity-platform-integration-checklist"
-              >Microsoft Identity Platform Best Practices</a
-            >
-          </p>
-          <p>
-            <strong>Community Resources</strong>: -
-            <a href="https://auth0.com/blog/"
-              >Auth0 Blog - Identity &amp; Security</a
-            >
-            -
-            <a href="https://docs.duendesoftware.com/"
-              >Identity Server Documentation</a
-            >
-            -
-            <a
-              href="https://github.com/dotnet/aspnetcore/tree/main/src/Security"
-              >.NET Security on GitHub</a
-            >
-          </p>
+          <p><strong>Official Documentation</strong>:</p>
+          <ul>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/develop/"
+                >Microsoft Identity Platform</a
+              >
+            </li>
+            <li>
+              <a href="https://datatracker.ietf.org/doc/html/rfc6749"
+                >OAuth 2.0 RFC 6749</a
+              >
+            </li>
+            <li>
+              <a href="https://openid.net/specs/openid-connect-core-1_0.html"
+                >OpenID Connect Core 1.0</a
+              >
+            </li>
+            <li>
+              <a
+                href="http://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html"
+                >SAML 2.0 Technical Overview</a
+              >
+            </li>
+            <li>
+              <a href="https://datatracker.ietf.org/doc/html/rfc7643"
+                >SCIM 2.0 RFC 7643</a
+              >
+            </li>
+            <li>
+              <a href="https://datatracker.ietf.org/doc/html/rfc7519"
+                >JWT RFC 7519</a
+              >
+            </li>
+            <li>
+              <a href="https://datatracker.ietf.org/doc/html/rfc7636"
+                >PKCE RFC 7636</a
+              >
+            </li>
+          </ul>
+          <p><strong>Libraries and Tools</strong>:</p>
+          <ul>
+            <li>
+              <a href="https://github.com/AzureAD/microsoft-identity-web"
+                >Microsoft.Identity.Web</a
+              >
+              - Azure AD integration
+            </li>
+            <li>
+              <a href="https://duendesoftware.com/products/identityserver"
+                >IdentityServer</a
+              >
+              - .NET OAuth/OIDC server
+            </li>
+            <li>
+              <a href="https://github.com/auth0/auth0.net">Auth0 .NET SDK</a> -
+              Auth0 integration
+            </li>
+            <li>
+              <a href="https://github.com/okta/okta-sdk-dotnet"
+                >Okta .NET SDK</a
+              >
+              - Okta integration
+            </li>
+            <li>
+              <a href="https://github.com/jwt-dotnet/jwt">JWT.NET</a> - JWT
+              encoding/decoding
+            </li>
+            <li>
+              <a href="https://www.bouncycastle.org/csharp/">BouncyCastle</a> -
+              Cryptography library
+            </li>
+          </ul>
+          <p><strong>Best Practices Guides</strong>:</p>
+          <ul>
+            <li>
+              <a
+                href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-security-topics"
+                >OAuth 2.0 Security Best Current Practice</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+                >OWASP Authentication Cheat Sheet</a
+              >
+            </li>
+            <li>
+              <a href="https://pages.nist.gov/800-63-3/"
+                >NIST Digital Identity Guidelines</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/develop/identity-platform-integration-checklist"
+                >Microsoft Identity Platform Best Practices</a
+              >
+            </li>
+          </ul>
+          <p><strong>Community Resources</strong>:</p>
+          <ul>
+            <li>
+              <a href="https://auth0.com/blog/"
+                >Auth0 Blog - Identity &amp; Security</a
+              >
+            </li>
+            <li>
+              <a href="https://docs.duendesoftware.com/"
+                >Identity Server Documentation</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/dotnet/aspnetcore/tree/main/src/Security"
+                >.NET Security on GitHub</a
+              >
+            </li>
+          </ul>
         </article>
       </div>
     </main>

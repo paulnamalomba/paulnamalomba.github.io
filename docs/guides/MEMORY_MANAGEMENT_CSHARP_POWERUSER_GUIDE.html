@@ -55,20 +55,25 @@
             <strong>Last updated</strong>: December 13, 2025<br />
             <strong>Author</strong>:
             <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
-            - SESKA Computational Engineer<br />
-            - SEAT Backend Developer<br />
-            - Software Developer<br />
-            - PhD Candidate (Civil Engineering Spec. Computational and Applied
-            Mechanics)<br />
-            <strong>Contact</strong>:
-            <a href="mailto:kabwenzenamalomba@gmail.com"
-              >kabwenzenamalomba@gmail.com</a
-            ><br />
-            <strong>Website</strong>:
-            <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
-            ><br />
-            <br />
           </p>
+          <ul>
+            <li>SESKA Computational Engineer<br /></li>
+            <li>SEAT Backend Developer<br /></li>
+            <li>Software Developer<br /></li>
+            <li>
+              PhD Candidate (Civil Engineering Spec. Computational and Applied
+              Mechanics)<br />
+              <strong>Contact</strong>:
+              <a href="mailto:kabwenzenamalomba@gmail.com"
+                >kabwenzenamalomba@gmail.com</a
+              ><br />
+              <strong>Website</strong>:
+              <a href="https://paulnamalomba.github.io"
+                >paulnamalomba.github.io</a
+              ><br />
+              <br />
+            </li>
+          </ul>
           <p>
             <a href="https://learn.microsoft.com/dotnet/csharp/"
               ><img
@@ -100,58 +105,62 @@
               <a href="#memory-management-and-execution-on-windows-c-net"
                 >Memory management and execution on Windows — C# (.NET)</a
               >
+              <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
+                <li>
+                  <a href="#windows-build-run-powershell-command-prompt"
+                    >Windows — build \&amp; Run (PowerShell / command prompt)</a
+                  >
+                </li>
+                <li><a href="#overview_1">Overview</a></li>
+                <li><a href="#contents_1">Contents</a></li>
+                <li>
+                  <a href="#1-data-structures-value-type-vs-reference-type"
+                    >1) Data structures — Value-Type vs Reference-Type</a
+                  >
+                </li>
+                <li>
+                  <a href="#2-storage-stack-vs-heap-garbage-collector"
+                    >2) Storage — stack vs heap \&amp; garbage collector</a
+                  >
+                </li>
+                <li>
+                  <a href="#3-copy-semantics-shallow-vs-deep"
+                    >3) Copy semantics — shallow vs deep</a
+                  >
+                </li>
+                <li><a href="#4-nullability">4) Nullability</a></li>
+                <li>
+                  <a href="#examples-runnable-snippets"
+                    >Examples — runnable snippets</a
+                  >
+                </li>
+                <li>
+                  <a href="#windowsnet-specific-notes"
+                    >Windows/.NET specific notes</a
+                  >
+                </li>
+                <li><a href="#references">References</a></li>
+              </ul>
             </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#windows-build-run-powershell-command-prompt"
-                >Windows — build \&amp; Run (PowerShell / command prompt)</a
-              >
-            </li>
-            <li><a href="#overview_1">Overview</a></li>
-            <li><a href="#contents_1">Contents</a></li>
-            <li>
-              <a href="#1-data-structures-value-type-vs-reference-type"
-                >1) Data Structures — Value-Type vs Reference-Type</a
-              >
-            </li>
-            <li>
-              <a href="#2-storage-stack-vs-heap-garbage-collector"
-                >2) Storage — stack vs heap \&amp; garbage collector</a
-              >
-            </li>
-            <li>
-              <a href="#3-copy-semantics-shallow-vs-deep"
-                >3) Copy Semantics — Shallow vs Deep</a
-              >
-            </li>
-            <li><a href="#4-nullability">4) Nullability</a></li>
-            <li>
-              <a href="#examples-runnable-snippets"
-                >Examples — Runnable Snippets</a
-              >
-            </li>
-            <li>
-              <a href="#windowsnet-specific-notes"
-                >Windows/.NET Specific Notes</a
-              >
-            </li>
-            <li><a href="#references">References</a></li>
           </ul>
           <hr />
           <h2 id="windows-build-run-powershell-command-prompt">
             Windows — build &amp; Run (PowerShell / command prompt)
           </h2>
           <ul>
-            <li>Create project and run (dotnet SDK required):</li>
+            <li>
+              <p>Create project and run (dotnet SDK required):</p>
+              <p>```powershell</p>
+              <h2 id="create-console-project">Create console project</h2>
+              <p>dotnet new console -n MemoryDemo cd MemoryDemo</p>
+              <h2 id="replace-programcs-with-maincs-if-needed-then-run">
+                Replace Program.cs with main.cs if needed, then run
+              </h2>
+              <p>dotnet run ```</p>
+            </li>
           </ul>
-          <p>
-            <code
-              >powershell # Create console project dotnet new console -n
-              MemoryDemo cd MemoryDemo # Replace Program.cs with main.cs if
-              needed, then run dotnet run</code
-            >
-          </p>
           <ul>
             <li>
               To build and run specific file you can create
@@ -254,10 +263,13 @@
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            Notes: - <code>string</code> is a reference type but immutable:
-            assignment yields reference copy; modifications produce new strings.
-          </p>
+          <p>Notes:</p>
+          <ul>
+            <li>
+              <code>string</code> is a reference type but immutable: assignment
+              yields reference copy; modifications produce new strings.
+            </li>
+          </ul>
           <hr />
           <h2 id="2-storage-stack-vs-heap-garbage-collector">
             2) Storage — stack vs heap &amp; garbage collector
@@ -274,12 +286,18 @@
               (<code>~Type()</code>) run on separate finalizer thread.
             </li>
           </ul>
-          <p>
-            Windows/.NET specifics: - The CLR uses the OS virtual memory and the
-            GC has options (Workstation vs Server) and settings in
-            <code>runtimeconfig.json</code>. - Use <code>GC.Collect</code> only
-            in rare cases; prefer letting runtime manage memory.
-          </p>
+          <p>Windows/.NET specifics:</p>
+          <ul>
+            <li>
+              The CLR uses the OS virtual memory and the GC has options
+              (Workstation vs Server) and settings in
+              <code>runtimeconfig.json</code>.
+            </li>
+            <li>
+              Use <code>GC.Collect</code> only in rare cases; prefer letting
+              runtime manage memory.
+            </li>
+          </ul>
           <p>Example demonstrating GC behavior:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Demo</span><span class="w"> </span><span class="p">{</span>
@@ -296,12 +314,17 @@
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            Tips: - Implement <code>IDisposable</code> and
-            <code>using</code> for deterministic unmanaged resource cleanup. -
-            Use <code>WeakReference&lt;T&gt;</code> for cache-like scenarios
-            where you don't want to keep objects alive.
-          </p>
+          <p>Tips:</p>
+          <ul>
+            <li>
+              Implement <code>IDisposable</code> and <code>using</code> for
+              deterministic unmanaged resource cleanup.
+            </li>
+            <li>
+              Use <code>WeakReference&lt;T&gt;</code> for cache-like scenarios
+              where you don't want to keep objects alive.
+            </li>
+          </ul>
           <hr />
           <h2 id="3-copy-semantics-shallow-vs-deep">
             3) Copy semantics — shallow vs deep
@@ -330,11 +353,14 @@
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            Best practices: - Prefer immutable types or make deep copies when
-            necessary. - Use <code>MemberwiseClone</code> carefully; implement
-            custom cloning when needed.
-          </p>
+          <p>Best practices:</p>
+          <ul>
+            <li>Prefer immutable types or make deep copies when necessary.</li>
+            <li>
+              Use <code>MemberwiseClone</code> carefully; implement custom
+              cloning when needed.
+            </li>
+          </ul>
           <hr />
           <h2 id="4-nullability">4) Nullability</h2>
           <ul>
@@ -358,12 +384,18 @@
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">maybeInt</span><span class="p">.</span><span class="n">HasValue</span><span class="p">)</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">maybeInt</span><span class="p">.</span><span class="n">Value</span><span class="p">);</span>
 </code></pre>
           </div>
-          <p>
-            Tips: - Enable nullable reference types in
-            <code>csproj</code>
-            (<code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code>). - Use
-            null-coalescing <code>??</code> and <code>?.</code> for safe access.
-          </p>
+          <p>Tips:</p>
+          <ul>
+            <li>
+              Enable nullable reference types in
+              <code>csproj</code>
+              (<code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code>).
+            </li>
+            <li>
+              Use null-coalescing <code>??</code> and <code>?.</code> for safe
+              access.
+            </li>
+          </ul>
           <hr />
           <h2 id="examples-runnable-snippets">Examples — runnable snippets</h2>
           <p><code>Program.cs</code>:</p>

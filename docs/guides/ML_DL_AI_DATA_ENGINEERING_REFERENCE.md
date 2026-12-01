@@ -2107,15 +2107,12 @@ public class PredictionService : Predictor.PredictorBase
 
 For teams maintaining both Python and C# backends:
 
-```
-┌──────────────┐    gRPC/REST    ┌─────────────────────┐
-│  Django App  │ ──────────────→ │  ASP.NET Core ML    │
-│  (Python)    │                 │  Microservice       │
-│              │ ←────────────── │  (ONNX/ML.NET)      │
-│  - Data ETL  │   predictions   │  - Model inference  │
-│  - Feature   │                 │  - Low latency      │
-│    eng.      │                 │  - GPU acceleration  │
-└──────────────┘                 └─────────────────────┘
+```mermaid
+flowchart LR
+  D["Django app (Python)<br/>Data ETL<br/>Feature engineering"]
+  M["ASP.NET Core ML microservice<br/>(ONNX / ML.NET)<br/>Model inference · low latency · GPU acceleration"]
+  D -->|"gRPC / REST request"| M
+  M -->|"predictions"| D
 ```
 
 This pattern is common in enterprises where data science teams operate in Python but serving infrastructure is .NET. The ONNX format is the lingua franca bridging the gap.
@@ -2136,21 +2133,25 @@ This pattern is common in enterprises where data science teams operate in Python
 
 **Model Format Interop**:
 
-```
-PyTorch (.pt) ──→ ONNX (.onnx) ──→ ONNX Runtime (C#/C++/Python)
-                                  ──→ TensorRT (.engine) for NVIDIA GPUs
-                                  ──→ Core ML (.mlmodel) for Apple
-                                  ──→ TF Lite (.tflite) for mobile
-
-TensorFlow (SavedModel) ──→ ONNX (.onnx) ──→ same targets
-                         ──→ TF Lite
-                         ──→ TF.js
-
-Scikit-Learn (.pkl) ──→ ONNX (via skl2onnx)
-                     ──→ PMML (legacy)
-
-XGBoost/LightGBM ──→ ONNX (via onnxmltools)
-                  ──→ Treelite (C compilation of tree models for ultra-low-latency)
+```mermaid
+flowchart TB
+  PT["PyTorch (.pt)"]
+  TF["TensorFlow (SavedModel)"]
+  SK["Scikit-Learn (.pkl)"]
+  XG["XGBoost / LightGBM"]
+  ONNX["ONNX (.onnx)<br/>universal serialization format"]
+  PT --> ONNX
+  TF --> ONNX
+  SK -->|"skl2onnx"| ONNX
+  XG -->|"onnxmltools"| ONNX
+  ONNX --> ORT["ONNX Runtime<br/>C# / C++ / Python"]
+  ONNX --> TRT["TensorRT (.engine)<br/>NVIDIA GPUs"]
+  ONNX --> CML["Core ML (.mlmodel)<br/>Apple"]
+  ONNX --> TFL["TF Lite (.tflite)<br/>mobile"]
+  TF -.->|"direct"| TFL
+  TF -.->|"direct"| TFJS["TF.js"]
+  SK -.->|"legacy"| PMML["PMML"]
+  XG -.->|"direct"| TL["Treelite<br/>compiled trees, ultra-low latency"]
 ```
 
 ONNX is the universal serialization format. If your model cannot be exported to ONNX, your architecture has a problem. If your serving infrastructure cannot load ONNX, your operations team has a problem.

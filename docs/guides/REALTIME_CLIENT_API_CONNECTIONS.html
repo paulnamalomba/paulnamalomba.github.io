@@ -120,213 +120,243 @@
                 >REALTIME CLIENT API connections - SignalR-Style Cross-Ecosystem
                 engineering notes</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li><a href="#executive-summary">Executive Summary</a></li>
-            <li>
-              <a href="#1-core-abstraction-model">1. Core abstraction model</a>
               <ul>
-                <li><a href="#aspnet-core-signalr">ASP.NET Core SignalR</a></li>
-                <li><a href="#socketio">Socket.IO</a></li>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
+                <li><a href="#executive-summary">Executive summary</a></li>
                 <li>
-                  <a href="#raw-websockets-with-ws">Raw WebSockets with ws</a>
+                  <a href="#1-core-abstraction-model"
+                    >1. Core abstraction model</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#aspnet-core-signalr">ASP.NET Core SignalR</a>
+                    </li>
+                    <li><a href="#socketio">Socket.IO</a></li>
+                    <li>
+                      <a href="#raw-websockets-with-ws"
+                        >Raw WebSockets with ws</a
+                      >
+                    </li>
+                    <li><a href="#python-socketio">python-socketio</a></li>
+                    <li><a href="#django-channels">Django channels</a></li>
+                    <li>
+                      <a href="#fastapi-and-starlette-websockets"
+                        >FastAPI and Starlette WebSockets</a
+                      >
+                    </li>
+                  </ul>
                 </li>
-                <li><a href="#python-socketio">python-socketio</a></li>
-                <li><a href="#django-channels">Django channels</a></li>
                 <li>
-                  <a href="#fastapi-and-starlette-websockets"
-                    >FastAPI and Starlette WebSockets</a
+                  <a href="#2-basic-architecture">2. Basic architecture</a>
+                  <ul>
+                    <li>
+                      <a href="#signalr-server-shape">SignalR server shape</a>
+                    </li>
+                    <li>
+                      <a href="#socketio-server-shape"
+                        >Socket.IO server shape</a
+                      >
+                    </li>
+                    <li><a href="#ws-server-shape">ws server shape</a></li>
+                    <li>
+                      <a href="#python-socketio-server-shape"
+                        >python-socketio server shape</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#django-channels-server-shape"
+                        >Django channels server shape</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#fastapi-and-starlette-server-shape"
+                        >FastAPI and Starlette server shape</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#3-equivalent-terminology-table"
+                    >3. Equivalent terminology table</a
+                  >
+                </li>
+                <li>
+                  <a href="#4-code-examples">4. Code examples</a>
+                  <ul>
+                    <li>
+                      <a href="#c-aspnet-core-signalr"
+                        >C# - ASP.NET Core SignalR</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#typescript-socketio">TypeScript - Socket.IO</a>
+                    </li>
+                    <li>
+                      <a href="#typescript-raw-websockets-with-ws"
+                        >TypeScript - raw WebSockets with ws</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#python-python-socketio"
+                        >Python - python-socketio</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#python-django-channels"
+                        >Python - Django channels</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#python-fastapi-websockets"
+                        >Python - FastAPI WebSockets</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#5-connection-management-and-the-misuse-of-pooling"
+                    >5. Connection management and the misuse of "pooling"</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#what-http-connection-pooling-actually-means"
+                        >What HTTP connection pooling actually means</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#what-realtime-systems-actually-manage"
+                        >What realtime systems actually manage</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#correct-terms-for-realtime-system-design"
+                        >Correct terms for realtime system design</a
+                      >
+                      <ul>
+                        <li>
+                          <a href="#http-connection-pooling"
+                            >HTTP connection pooling</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#tcp-connection-reuse"
+                            >TCP connection reuse</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#long-lived-websocket-connections"
+                            >Long-lived WebSocket connections</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#server-side-connection-registries"
+                            >Server-side connection registries</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#connection-fanout-and-scaling"
+                            >Connection fanout and scaling</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#connection-limits">Connection limits</a>
+                        </li>
+                        <li>
+                          <a href="#heartbeat-keepalive"
+                            >Heartbeat / keepalive</a
+                          >
+                        </li>
+                        <li><a href="#idle-timeout">Idle timeout</a></li>
+                        <li>
+                          <a href="#reconnect-strategies"
+                            >Reconnect strategies</a
+                          >
+                        </li>
+                        <li><a href="#backpressure">Backpressure</a></li>
+                        <li><a href="#load-balancing">Load balancing</a></li>
+                        <li><a href="#sticky-sessions">Sticky sessions</a></li>
+                        <li>
+                          <a href="#redis-backplane-or-broker-based-fanout"
+                            >Redis backplane or broker-based fanout</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#horizontal-scaling-across-multiple-server-instances"
+                            >Horizontal scaling across multiple server
+                            instances</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#6-production-concerns">6. Production concerns</a>
+                  <ul>
+                    <li>
+                      <a href="#authentication-tokens-for-websocket-upgrades"
+                        >Authentication tokens for WebSocket upgrades</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#authorization-for-rooms-and-groups"
+                        >Authorization for rooms and groups</a
+                      >
+                    </li>
+                    <li><a href="#presence-tracking">Presence tracking</a></li>
+                    <li>
+                      <a href="#memory-leaks-from-stale-connections"
+                        >Memory leaks from stale connections</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#cleanup-on-disconnect">Cleanup on disconnect</a>
+                    </li>
+                    <li>
+                      <a href="#retries-and-exponential-backoff"
+                        >Retries and exponential backoff</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#message-ordering-guarantees"
+                        >Message ordering guarantees</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#delivery-guarantees-and-acknowledgements"
+                        >Delivery guarantees and acknowledgements</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#observability-logging-and-metrics"
+                        >Observability, logging, and metrics</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#rate-limiting-and-abuse-protection"
+                        >Rate limiting and abuse protection</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#7-when-to-choose-which-tool"
+                    >7. When to choose which tool</a
+                  >
+                </li>
+                <li>
+                  <a href="#8-recommended-mental-model"
+                    >8. Recommended mental model</a
+                  >
+                </li>
+                <li>
+                  <a href="#references-and-further-reading"
+                    >References and further reading</a
                   >
                 </li>
               </ul>
-            </li>
-            <li>
-              <a href="#2-basic-architecture">2. Basic architecture</a>
-              <ul>
-                <li>
-                  <a href="#signalr-server-shape">SignalR server shape</a>
-                </li>
-                <li>
-                  <a href="#socketio-server-shape">Socket.IO server shape</a>
-                </li>
-                <li><a href="#ws-server-shape">ws server shape</a></li>
-                <li>
-                  <a href="#python-socketio-server-shape"
-                    >python-socketio server shape</a
-                  >
-                </li>
-                <li>
-                  <a href="#django-channels-server-shape"
-                    >Django channels server shape</a
-                  >
-                </li>
-                <li>
-                  <a href="#fastapi-and-starlette-server-shape"
-                    >FastAPI and Starlette server shape</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#3-equivalent-terminology-table"
-                >3. Equivalent Terminology Table</a
-              >
-            </li>
-            <li>
-              <a href="#4-code-examples">4. Code examples</a>
-              <ul>
-                <li>
-                  <a href="#c-aspnet-core-signalr">C# - ASP.NET Core SignalR</a>
-                </li>
-                <li>
-                  <a href="#typescript-socketio">TypeScript - Socket.IO</a>
-                </li>
-                <li>
-                  <a href="#typescript-raw-websockets-with-ws"
-                    >TypeScript - raw WebSockets with ws</a
-                  >
-                </li>
-                <li>
-                  <a href="#python-python-socketio">Python - python-socketio</a>
-                </li>
-                <li>
-                  <a href="#python-django-channels">Python - Django channels</a>
-                </li>
-                <li>
-                  <a href="#python-fastapi-websockets"
-                    >Python - FastAPI WebSockets</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#5-connection-management-and-the-misuse-of-pooling"
-                >5. Connection management and the misuse of "pooling"</a
-              >
-              <ul>
-                <li>
-                  <a href="#what-http-connection-pooling-actually-means"
-                    >What HTTP connection pooling actually means</a
-                  >
-                </li>
-                <li>
-                  <a href="#what-realtime-systems-actually-manage"
-                    >What realtime systems actually manage</a
-                  >
-                </li>
-                <li>
-                  <a href="#correct-terms-for-realtime-system-design"
-                    >Correct terms for realtime system design</a
-                  >
-                </li>
-                <li>
-                  <a href="#http-connection-pooling">HTTP connection pooling</a>
-                </li>
-                <li>
-                  <a href="#tcp-connection-reuse">TCP connection reuse</a>
-                </li>
-                <li>
-                  <a href="#long-lived-websocket-connections"
-                    >Long-lived WebSocket connections</a
-                  >
-                </li>
-                <li>
-                  <a href="#server-side-connection-registries"
-                    >Server-side connection registries</a
-                  >
-                </li>
-                <li>
-                  <a href="#connection-fanout-and-scaling"
-                    >Connection fanout and scaling</a
-                  >
-                </li>
-                <li><a href="#connection-limits">Connection limits</a></li>
-                <li>
-                  <a href="#heartbeat-keepalive">Heartbeat / keepalive</a>
-                </li>
-                <li><a href="#idle-timeout">Idle timeout</a></li>
-                <li>
-                  <a href="#reconnect-strategies">Reconnect strategies</a>
-                </li>
-                <li><a href="#backpressure">Backpressure</a></li>
-                <li><a href="#load-balancing">Load balancing</a></li>
-                <li><a href="#sticky-sessions">Sticky sessions</a></li>
-                <li>
-                  <a href="#redis-backplane-or-broker-based-fanout"
-                    >Redis backplane or broker-based fanout</a
-                  >
-                </li>
-                <li>
-                  <a href="#horizontal-scaling-across-multiple-server-instances"
-                    >Horizontal scaling across multiple server instances</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#6-production-concerns">6. Production concerns</a>
-              <ul>
-                <li>
-                  <a href="#authentication-tokens-for-websocket-upgrades"
-                    >Authentication tokens for WebSocket upgrades</a
-                  >
-                </li>
-                <li>
-                  <a href="#authorization-for-rooms-and-groups"
-                    >Authorization for rooms and groups</a
-                  >
-                </li>
-                <li><a href="#presence-tracking">Presence tracking</a></li>
-                <li>
-                  <a href="#memory-leaks-from-stale-connections"
-                    >Memory leaks from stale connections</a
-                  >
-                </li>
-                <li>
-                  <a href="#cleanup-on-disconnect">Cleanup on disconnect</a>
-                </li>
-                <li>
-                  <a href="#retries-and-exponential-backoff"
-                    >Retries and exponential backoff</a
-                  >
-                </li>
-                <li>
-                  <a href="#message-ordering-guarantees"
-                    >Message ordering guarantees</a
-                  >
-                </li>
-                <li>
-                  <a href="#delivery-guarantees-and-acknowledgements"
-                    >Delivery guarantees and acknowledgements</a
-                  >
-                </li>
-                <li>
-                  <a href="#observability-logging-and-metrics"
-                    >Observability, logging, and metrics</a
-                  >
-                </li>
-                <li>
-                  <a href="#rate-limiting-and-abuse-protection"
-                    >Rate limiting and abuse protection</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#7-when-to-choose-which-tool"
-                >7. When to Choose Which Tool</a
-              >
-            </li>
-            <li>
-              <a href="#8-recommended-mental-model"
-                >8. Recommended Mental Model</a
-              >
-            </li>
-            <li>
-              <a href="#references-and-further-reading"
-                >References and Further Reading</a
-              >
             </li>
           </ul>
           <hr />
@@ -1131,7 +1161,7 @@
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">connection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">signalR</span><span class="p">.</span><span class="nx">HubConnectionBuilder</span><span class="p">()</span>
 <span class="w">  </span><span class="p">.</span><span class="nx">withUrl</span><span class="p">(</span><span class="s2">"/hubs/chat"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">accessTokenFactory</span><span class="o">:</span><span class="w"> </span><span class="kt">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="s2">"access_token"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span>
+<span class="w">    </span><span class="nx">accessTokenFactory</span><span class="o">:</span><span class="w"> </span><span class="kt">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="s2">"access_token"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
 <span class="w">  </span><span class="p">})</span>
 <span class="w">  </span><span class="p">.</span><span class="nx">withAutomaticReconnect</span><span class="p">([</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">2000</span><span class="p">,</span><span class="w"> </span><span class="mf">5000</span><span class="p">,</span><span class="w"> </span><span class="mf">10000</span><span class="p">])</span>
 <span class="w">  </span><span class="p">.</span><span class="nx">build</span><span class="p">();</span>
@@ -1144,9 +1174,11 @@
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"private"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fromUserId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">});</span>
 <span class="p">});</span>
 
-<span class="nx">connection</span><span class="p">.</span><span class="nx">onreconnecting</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s2">"reconnecting"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
-<span class="nx">connection</span><span class="p">.</span><span class="nx">onreconnected</span><span class="p">(</span><span class="nx">connectionId</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="s2">"reconnected"</span><span class="p">,</span><span class="w"> </span><span class="nx">connectionId</span><span class="p">));</span>
-<span class="nx">connection</span><span class="p">.</span><span class="nx">onclose</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"closed"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
+<span class="nx">connection</span><span class="p">.</span><span class="nx">onreconnecting</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s2">"reconnecting"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
+<span class="nx">connection</span><span class="p">.</span><span class="nx">onreconnected</span><span class="p">((</span><span class="nx">connectionId</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">info</span><span class="p">(</span><span class="s2">"reconnected"</span><span class="p">,</span><span class="w"> </span><span class="nx">connectionId</span><span class="p">),</span>
+<span class="p">);</span>
+<span class="nx">connection</span><span class="p">.</span><span class="nx">onclose</span><span class="p">((</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"closed"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">));</span>
 
 <span class="k">await</span><span class="w"> </span><span class="nx">connection</span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
 <span class="k">await</span><span class="w"> </span><span class="nx">connection</span><span class="p">.</span><span class="nx">invoke</span><span class="p">(</span><span class="s2">"JoinRoom"</span><span class="p">,</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">);</span>
@@ -1163,13 +1195,15 @@
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">();</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">io</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Server</span><span class="p">(</span><span class="nx">server</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">cors</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">origin</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://app.example.com"</span><span class="p">,</span><span class="w"> </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">cors</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">origin</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://app.example.com"</span><span class="p">,</span><span class="w"> </span><span class="nx">credentials</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">},</span>
 <span class="p">});</span>
 
 <span class="nx">io</span><span class="p">.</span><span class="nx">use</span><span class="p">((</span><span class="nx">socket</span><span class="p">,</span><span class="w"> </span><span class="nx">next</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">socket</span><span class="p">.</span><span class="nx">handshake</span><span class="p">.</span><span class="nx">auth</span><span class="p">.</span><span class="nx">token</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">jwt</span><span class="p">.</span><span class="nx">verify</span><span class="p">(</span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">JWT_SECRET</span><span class="o">!</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sub</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">jwt</span><span class="p">.</span><span class="nx">verify</span><span class="p">(</span><span class="nx">token</span><span class="p">,</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">JWT_SECRET</span><span class="o">!</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">sub</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
 <span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">userId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">payload</span><span class="p">.</span><span class="nx">sub</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">next</span><span class="p">();</span>
 <span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
@@ -1177,25 +1211,33 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
 
-<span class="nx">io</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connection"</span><span class="p">,</span><span class="w"> </span><span class="nx">socket</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">io</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connection"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">socket</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">userRoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`user:</span><span class="si">${</span><span class="nx">socket</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">userId</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="nx">userRoom</span><span class="p">);</span>
 
-<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"join-room"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">ack</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="nx">room</span><span class="p">);</span>
-<span class="w">    </span><span class="nx">io</span><span class="p">.</span><span class="nx">to</span><span class="p">(</span><span class="nx">room</span><span class="p">).</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"system-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">socket</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">userId</span><span class="si">}</span><span class="sb"> joined </span><span class="si">${</span><span class="nx">room</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">});</span>
-<span class="w">    </span><span class="nx">ack</span><span class="o">?</span><span class="p">.({</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
-<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span>
+<span class="w">    </span><span class="s2">"join-room"</span><span class="p">,</span>
+<span class="w">    </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">ack</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">socket</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="nx">room</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">io</span><span class="p">.</span><span class="nx">to</span><span class="p">(</span><span class="nx">room</span><span class="p">).</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"system-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">socket</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">userId</span><span class="si">}</span><span class="sb"> joined </span><span class="si">${</span><span class="nx">room</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">      </span><span class="p">});</span>
+<span class="w">      </span><span class="nx">ack</span><span class="o">?</span><span class="p">.({</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">);</span>
 
 <span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">room</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">io</span><span class="p">.</span><span class="nx">to</span><span class="p">(</span><span class="nx">room</span><span class="p">).</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">socket.data.userId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">});</span>
 <span class="w">  </span><span class="p">});</span>
 
 <span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">toUserId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">io</span><span class="p">.</span><span class="nx">to</span><span class="p">(</span><span class="sb">`user:</span><span class="si">${</span><span class="nx">toUserId</span><span class="si">}</span><span class="sb">`</span><span class="p">).</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">socket.data.userId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">io</span><span class="p">.</span><span class="nx">to</span><span class="p">(</span><span class="sb">`user:</span><span class="si">${</span><span class="nx">toUserId</span><span class="si">}</span><span class="sb">`</span><span class="p">).</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">socket.data.userId</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">text</span><span class="p">,</span>
+<span class="w">    </span><span class="p">});</span>
 <span class="w">  </span><span class="p">});</span>
 
-<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">reason</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="nx">socket</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
 <span class="p">});</span>
@@ -1209,12 +1251,12 @@
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">io</span><span class="p">(</span><span class="s2">"https://api.example.com"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">localStorage.getItem</span><span class="p">(</span><span class="s2">"access_token"</span><span class="p">)</span>
+<span class="w">    </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">localStorage.getItem</span><span class="p">(</span><span class="s2">"access_token"</span><span class="p">),</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">reconnection</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">reconnectionAttempts</span><span class="o">:</span><span class="w"> </span><span class="kt">Infinity</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">reconnectionDelay</span><span class="o">:</span><span class="w"> </span><span class="kt">1000</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">reconnectionDelayMax</span><span class="o">:</span><span class="w"> </span><span class="kt">10000</span>
+<span class="w">  </span><span class="nx">reconnectionDelayMax</span><span class="o">:</span><span class="w"> </span><span class="kt">10000</span><span class="p">,</span>
 <span class="p">});</span>
 
 <span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connect"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -1223,12 +1265,17 @@
 <span class="w">  </span><span class="p">});</span>
 <span class="p">});</span>
 
-<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">message</span><span class="p">));</span>
-<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">message</span><span class="p">));</span>
-<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="p">));</span>
-<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connect_error"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"connect_error"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">));</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">message</span><span class="p">));</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">message</span><span class="p">));</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">reason</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">warn</span><span class="p">(</span><span class="s2">"disconnect"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="p">));</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connect_error"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"connect_error"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">),</span>
+<span class="p">);</span>
 
-<span class="nx">socket</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"hello from client"</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">socket</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"hello from client"</span><span class="p">,</span>
+<span class="p">});</span>
 <span class="nx">socket</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">toUserId</span><span class="o">:</span><span class="w"> </span><span class="s2">"user-42"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"private ping"</span><span class="w"> </span><span class="p">});</span>
 </code></pre>
           </div>
@@ -1290,11 +1337,15 @@
 <span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">url</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"/"</span><span class="p">,</span><span class="w"> </span><span class="s2">"http://localhost"</span><span class="p">);</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">url</span><span class="p">.</span><span class="nx">searchParams</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"token"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">jwt</span><span class="p">.</span><span class="nx">verify</span><span class="p">(</span><span class="nx">token</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">JWT_SECRET</span><span class="o">!</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sub</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">jwt</span><span class="p">.</span><span class="nx">verify</span><span class="p">(</span>
+<span class="w">      </span><span class="nx">token</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">JWT_SECRET</span><span class="o">!</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sub</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
 
-<span class="w">    </span><span class="nx">wss</span><span class="p">.</span><span class="nx">handleUpgrade</span><span class="p">(</span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">socket</span><span class="p">,</span><span class="w"> </span><span class="nx">head</span><span class="p">,</span><span class="w"> </span><span class="nx">ws</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">wss</span><span class="p">.</span><span class="nx">handleUpgrade</span><span class="p">(</span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">socket</span><span class="p">,</span><span class="w"> </span><span class="nx">head</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">ws</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nx">userBySocket</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">ws</span><span class="p">,</span><span class="w"> </span><span class="nx">payload</span><span class="p">.</span><span class="nx">sub</span><span class="p">);</span>
-<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">userSockets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">socketsByUser</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">payload</span><span class="p">.</span><span class="nx">sub</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Set</span><span class="o">&lt;</span><span class="nx">WebSocket</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">userSockets</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="nx">socketsByUser</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">payload</span><span class="p">.</span><span class="nx">sub</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Set</span><span class="o">&lt;</span><span class="nx">WebSocket</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="w">      </span><span class="nx">userSockets</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="nx">ws</span><span class="p">);</span>
 <span class="w">      </span><span class="nx">socketsByUser</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">payload</span><span class="p">.</span><span class="nx">sub</span><span class="p">,</span><span class="w"> </span><span class="nx">userSockets</span><span class="p">);</span>
 <span class="w">      </span><span class="nx">wss</span><span class="p">.</span><span class="nx">emit</span><span class="p">(</span><span class="s2">"connection"</span><span class="p">,</span><span class="w"> </span><span class="nx">ws</span><span class="p">,</span><span class="w"> </span><span class="nx">request</span><span class="p">);</span>
@@ -1305,29 +1356,42 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
 
-<span class="nx">wss</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connection"</span><span class="p">,</span><span class="w"> </span><span class="nx">ws</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">wss</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"connection"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">ws</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">allSockets</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="nx">ws</span><span class="p">);</span>
 
-<span class="w">  </span><span class="nx">ws</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="nx">raw</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">ws</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">raw</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">raw</span><span class="p">.</span><span class="nx">toString</span><span class="p">())</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">MessageEnvelope</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">fromUserId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">userBySocket</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">ws</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"join-room"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">message</span><span class="p">.</span><span class="nx">room</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nx">addToRoom</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">room</span><span class="p">,</span><span class="w"> </span><span class="nx">ws</span><span class="p">);</span>
-<span class="w">      </span><span class="nx">sendJson</span><span class="p">(</span><span class="nx">ws</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join-room-ack"</span><span class="p">,</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="kt">message.room</span><span class="p">,</span><span class="w"> </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">message.requestId</span><span class="w"> </span><span class="p">});</span>
+<span class="w">      </span><span class="nx">sendJson</span><span class="p">(</span><span class="nx">ws</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join-room-ack"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="kt">message.room</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">message.requestId</span><span class="p">,</span>
+<span class="w">      </span><span class="p">});</span>
 <span class="w">      </span><span class="k">return</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"room-message"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">message</span><span class="p">.</span><span class="nx">room</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">member</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">rooms</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">room</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">sendJson</span><span class="p">(</span><span class="nx">member</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="kt">message.room</span><span class="p">,</span><span class="w"> </span><span class="nx">fromUserId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">message.text</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="nx">sendJson</span><span class="p">(</span><span class="nx">member</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"room-message"</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="kt">message.room</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">fromUserId</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">message.text</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">      </span><span class="k">return</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"private-message"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">message</span><span class="p">.</span><span class="nx">toUserId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">member</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">socketsByUser</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">toUserId</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">sendJson</span><span class="p">(</span><span class="nx">member</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="nx">fromUserId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">message.text</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="nx">sendJson</span><span class="p">(</span><span class="nx">member</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"private-message"</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">fromUserId</span><span class="p">,</span>
+<span class="w">          </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">message.text</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
 <span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">});</span>
@@ -1349,14 +1413,22 @@
 <span class="kd">let</span><span class="w"> </span><span class="nx">socket</span><span class="o">:</span><span class="w"> </span><span class="kt">WebSocket</span><span class="p">;</span>
 
 <span class="kd">function</span><span class="w"> </span><span class="nx">connect</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="sb">`wss://api.example.com/realtime?token=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">token</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span>
+<span class="w">    </span><span class="sb">`wss://api.example.com/realtime?token=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">token</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">  </span><span class="p">);</span>
 
 <span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"open"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
-<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join-room"</span><span class="p">,</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">,</span><span class="w"> </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">crypto.randomUUID</span><span class="p">()</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+<span class="w">      </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">        </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join-room"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">requestId</span><span class="o">:</span><span class="w"> </span><span class="kt">crypto.randomUUID</span><span class="p">(),</span>
+<span class="w">      </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
 
-<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">message</span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
@@ -1577,7 +1649,7 @@
 <span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join-room"</span><span class="p">,</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="w"> </span><span class="p">}));</span>
 <span class="w">  </span><span class="p">});</span>
 
-<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
 <span class="w">  </span><span class="p">});</span>
 
@@ -1688,11 +1760,23 @@
 <span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">onopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">attempt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
 <span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"join-room"</span><span class="p">,</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="w"> </span><span class="p">}));</span>
-<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"room-message"</span><span class="p">,</span><span class="w"> </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"hello room"</span><span class="w"> </span><span class="p">}));</span>
-<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"private-message"</span><span class="p">,</span><span class="w"> </span><span class="nx">to_user_id</span><span class="o">:</span><span class="w"> </span><span class="s2">"user-42"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"private ping"</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+<span class="w">      </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">        </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"room-message"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">room</span><span class="o">:</span><span class="w"> </span><span class="s2">"project:alpha"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"hello room"</span><span class="p">,</span>
+<span class="w">      </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span>
+<span class="w">      </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">        </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"private-message"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">to_user_id</span><span class="o">:</span><span class="w"> </span><span class="s2">"user-42"</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="s2">"private ping"</span><span class="p">,</span>
+<span class="w">      </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">);</span>
 <span class="w">  </span><span class="p">};</span>
 
-<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
 <span class="w">  </span><span class="nx">socket</span><span class="p">.</span><span class="nx">onclose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="mf">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="nx">attempt</span><span class="p">,</span><span class="w"> </span><span class="mf">10000</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">attempt</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>

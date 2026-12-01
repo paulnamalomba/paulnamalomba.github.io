@@ -122,7 +122,7 @@ def harden_html(content: str) -> str:
             (link.parent if link.parent.name == "li" else link).decompose()
 
     for link in soup.select('a[href="LICENSE"]'):
-        link["href"] = "https://github.com/paulnamalomba/system-management_scripts#license"
+        link["href"] = "https://github.com/paulnamalomba/system-management-scripts#license"
 
     if not soup.select_one('script[src="/scripts/interface.js"]'):
         script = soup.new_tag("script", src="/scripts/interface.js", defer="")

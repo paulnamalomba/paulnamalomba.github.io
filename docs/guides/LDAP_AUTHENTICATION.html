@@ -53,19 +53,19 @@
           </h1>
           <p>
             <br />
-            <strong>Last updated</strong>: February 26, 2026<br />
-            <strong>Author</strong>:
-            <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
+            Last updated: February 26, 2026<br />
+            Author: <a href="https://github.com/paulnamalomba">Paul Namalomba</a
+            ><br />
             - SESKA Computational Engineer<br />
             - SEAT Backend Developer<br />
             - Software Developer<br />
             - PhD Candidate (Civil Engineering Spec. Computational and Applied
             Mechanics)<br />
-            <strong>Contact</strong>:
+            Contact:
             <a href="mailto:kabwenzenamalomba@gmail.com"
               >kabwenzenamalomba@gmail.com</a
             ><br />
-            <strong>Website</strong>:
+            Website:
             <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
             ><br />
             <br />
@@ -97,68 +97,78 @@
               <a href="#ldap-ldaps-the-enterprise-authority-architecture"
                 >LDAP \&amp; LDAPS: the enterprise authority architecture</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#1-configuration-windows-linux"
-                >1. Configuration (Windows \&amp; Linux)</a
-              >
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
                 <li>
-                  <a href="#ports-and-security-posture"
-                    >Ports and security posture</a
+                  <a href="#1-configuration-windows-linux"
+                    >1. Configuration (Windows \&amp; Linux)</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#ports-and-security-posture"
+                        >Ports and security posture</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#linux-testing-utilities"
+                        >Linux testing utilities</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#2-writing-basic-codescripts-connecting-binding"
+                    >2. Writing basic Code/scripts (connecting \&amp;
+                    binding)</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#the-directory-structure"
+                        >The directory structure</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#python-integration-via-ldap3"
+                        >Python integration (via <code>ldap3</code>)</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#3-pre-execution-commands-certificate-verification"
+                    >3. Pre-execution commands (certificate verification)</a
                   >
                 </li>
                 <li>
-                  <a href="#linux-testing-utilities">Linux testing utilities</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#2-writing-basic-codescripts-connecting-binding"
-                >2. Writing basic Code/scripts (connecting \&amp; binding)</a
-              >
-              <ul>
-                <li>
-                  <a href="#the-directory-structure">The directory structure</a>
-                </li>
-                <li>
-                  <a href="#python-integration-via-ldap3"
-                    >Python integration (via <code>ldap3</code>)</a
+                  <a href="#4-runtime-commands-authentication-handshakes"
+                    >4. Runtime commands (authentication handshakes)</a
                   >
+                  <ul>
+                    <li>
+                      <a href="#the-standard-bind-test"
+                        >The standard bind test</a
+                      >
+                    </li>
+                  </ul>
                 </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#3-pre-execution-commands-certificate-verification"
-                >3. Pre-execution Commands (Certificate Verification)</a
-              >
-            </li>
-            <li>
-              <a href="#4-runtime-commands-authentication-handshakes"
-                >4. Runtime commands (authentication handshakes)</a
-              >
-              <ul>
                 <li>
-                  <a href="#the-standard-bind-test">The standard bind test</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#5-debugging-ssl-chain-failures-invalid-credentials"
-                >5. Debugging (SSL chain failures \&amp; invalid credentials)</a
-              >
-              <ul>
-                <li>
-                  <a href="#common-pitfalls-and-codes"
-                    >Common pitfalls and codes</a
+                  <a href="#5-debugging-ssl-chain-failures-invalid-credentials"
+                    >5. Debugging (SSL chain failures \&amp; invalid
+                    credentials)</a
                   >
-                </li>
-                <li>
-                  <a href="#wireshark-protocol-sniffing"
-                    >Wireshark protocol sniffing</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#common-pitfalls-and-codes"
+                        >Common pitfalls and codes</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#wireshark-protocol-sniffing"
+                        >Wireshark protocol sniffing</a
+                      >
+                    </li>
+                  </ul>
                 </li>
               </ul>
             </li>
@@ -211,10 +221,23 @@ cat<span class="w"> </span>/etc/ldap/ldap.conf
           <p>
             Entries are localized by navigating downward through a tree
             containing Domains (DC), Organizational Units (OU), and Common Names
-            (CN). * <strong>Distinguished Name (DN):</strong> The explicit
-            absolute path to an object inside the tree. * <em>Example:</em>
-            <code>CN=Paul Namalomba,OU=Engineering,DC=enterprise,DC=local</code>
+            (CN).
           </p>
+          <ul>
+            <li>
+              <strong>Distinguished Name (DN):</strong> The explicit absolute
+              path to an object inside the tree.
+              <ul>
+                <li>
+                  <em>Example:</em>
+                  <code
+                    >CN=Paul
+                    Namalomba,OU=Engineering,DC=enterprise,DC=local</code
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
           <h3 id="python-integration-via-ldap3">
             Python integration (via <code>ldap3</code>)
           </h3>
@@ -323,13 +346,20 @@ ldapsearch<span class="w"> </span>-H<span class="w"> </span>ldaps://dc01.enterpr
 <span class="w">           </span><span class="s2">"(sAMAccountName=kabwenze)"</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Common LDAP Filters:</strong> * All employees:
-            <code>(&amp;(objectClass=user)(objectCategory=person))</code> *
-            Specific email suffix: <code>(mail=*@enterprise.local)</code> *
-            Active users only (Windows AD specificity):
-            <code>(!(userAccountControl:1.2.840.113556.1.4.803:=2))</code>
-          </p>
+          <p><strong>Common LDAP Filters:</strong></p>
+          <ul>
+            <li>
+              All employees:
+              <code>(&amp;(objectClass=user)(objectCategory=person))</code>
+            </li>
+            <li>
+              Specific email suffix: <code>(mail=*@enterprise.local)</code>
+            </li>
+            <li>
+              Active users only (Windows AD specificity):
+              <code>(!(userAccountControl:1.2.840.113556.1.4.803:=2))</code>
+            </li>
+          </ul>
           <hr />
           <h2 id="5-debugging-ssl-chain-failures-invalid-credentials">
             5. Debugging (SSL chain failures &amp; invalid credentials)

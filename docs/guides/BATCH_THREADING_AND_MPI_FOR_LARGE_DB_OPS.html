@@ -57,19 +57,19 @@
           </h1>
           <p>
             <br />
-            <strong>Last updated</strong>: February 16, 2026<br />
-            <strong>Author</strong>:
-            <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
+            Last updated: February 16, 2026<br />
+            Author: <a href="https://github.com/paulnamalomba">Paul Namalomba</a
+            ><br />
             - SESKA Computational Engineer<br />
             - SEAT Backend Developer<br />
             - Software Developer<br />
             - PhD Candidate (Civil Engineering Spec. Computational and Applied
             Mechanics)<br />
-            <strong>Contact</strong>:
+            Contact:
             <a href="mailto:kabwenzenamalomba@gmail.com"
               >kabwenzenamalomba@gmail.com</a
             ><br />
-            <strong>Website</strong>:
+            Website:
             <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
             ><br />
             <br />
@@ -114,20 +114,14 @@
           <h2 id="foundational-assumptions">Foundational assumptions</h2>
           <p>
             The algorithm presented here is a self-tuning algorithm with respect
-            to the host machine characteristics: it reads total
-            <strong>available physical RAM</strong>, reserves a
-            <strong>10% safety overhead</strong>,
-            <strong
-              >partitions the remaining budget into lightweight thread
-              buffers</strong
-            >, and then
-            <strong
-              >distributes each buffer's workload across logical cores via MPI
-              scatter/gather</strong
-            >. We assume disk I/O throughput is that of a PCIe Gen 4 NVMe at
-            ~5.5 GB/s maximum. This is factored into the algorithm so that
-            neither the storage subsystem nor the memory subsystem becomes the
-            bottleneck.
+            to the host machine characteristics: it reads total available
+            physical RAM, reserves a 10% safety overhead, partitions the
+            remaining budget into lightweight thread buffers, and then
+            distributes each buffer's workload across logical cores via MPI
+            scatter/gather. We assume disk I/O throughput is that of a PCIe Gen
+            4 NVMe at ~5.5 GB/s maximum. This is factored into the algorithm so
+            that neither the storage subsystem nor the memory subsystem becomes
+            the bottleneck.
           </p>
           <p>Two real-world scenarios are analysed in detail:</p>
           <table>
@@ -166,81 +160,85 @@
                 >Memory-Aware batching, threading \&amp; MPI chunking for large
                 database operations</a
               >
-            </li>
-            <li><a href="#context">Context</a></li>
-            <li>
-              <a href="#foundational-assumptions">Foundational assumptions</a>
-            </li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#1-problem-statement-hardware-model"
-                >1) Problem statement \&amp; hardware model</a
-              >
-            </li>
-            <li>
-              <a href="#2-the-three-stage-pipeline"
-                >2) The Three-Stage Pipeline</a
-              >
-            </li>
-            <li>
-              <a href="#3-stage-1-memory-aware-batch-sizing-algorithm"
-                >3) Stage 1 — Memory-Aware Batch Sizing Algorithm</a
-              >
-            </li>
-            <li>
-              <a href="#4-stage-2-thread-level-buffer-partitioning"
-                >4) Stage 2 — Thread-Level Buffer Partitioning</a
-              >
-            </li>
-            <li>
-              <a href="#5-stage-3-mpi-core-level-chunking"
-                >5) Stage 3 — MPI Core-Level Chunking</a
-              >
-            </li>
-            <li>
-              <a href="#6-disk-io-constraint-nvme-throughput-gate"
-                >6) Disk I/O Constraint — NVMe Throughput Gate</a
-              >
-            </li>
-            <li>
-              <a href="#7-worked-scenarios-numerical-breakdown"
-                >7) Worked scenarios — numerical breakdown</a
-              >
               <ul>
+                <li><a href="#context">Context</a></li>
                 <li>
-                  <a
-                    href="#scenario-a-heavy-update-10-gb-5-kb-rows-2-097-152-rows"
-                    >Scenario A — heavy update (10 GB / 5 KB rows → 2 097 152
-                    rows)</a
+                  <a href="#foundational-assumptions"
+                    >Foundational assumptions</a
+                  >
+                </li>
+                <li><a href="#contents">Contents</a></li>
+                <li>
+                  <a href="#1-problem-statement-hardware-model"
+                    >1) Problem statement \&amp; hardware model</a
                   >
                 </li>
                 <li>
-                  <a
-                    href="#scenario-b-moderate-update-3-gb-20-kb-rows-157-286-rows"
-                    >Scenario B — moderate update (3 GB / 20 KB rows → 157 286
-                    rows)</a
+                  <a href="#2-the-three-stage-pipeline"
+                    >2) The Three-Stage pipeline</a
                   >
                 </li>
                 <li>
-                  <a
-                    href="#discussion-why-does-total-io-time-converge-across-all-ram-sizes"
-                    >Discussion — why does total I/O time converge across all
-                    RAM sizes?</a
+                  <a href="#3-stage-1-memory-aware-batch-sizing-algorithm"
+                    >3) Stage 1 — Memory-Aware batch sizing algorithm</a
                   >
                 </li>
+                <li>
+                  <a href="#4-stage-2-thread-level-buffer-partitioning"
+                    >4) Stage 2 — Thread-Level buffer partitioning</a
+                  >
+                </li>
+                <li>
+                  <a href="#5-stage-3-mpi-core-level-chunking"
+                    >5) Stage 3 — MPI Core-Level chunking</a
+                  >
+                </li>
+                <li>
+                  <a href="#6-disk-io-constraint-nvme-throughput-gate"
+                    >6) Disk I/O constraint — NVMe throughput gate</a
+                  >
+                </li>
+                <li>
+                  <a href="#7-worked-scenarios-numerical-breakdown"
+                    >7) Worked scenarios — numerical breakdown</a
+                  >
+                  <ul>
+                    <li>
+                      <a
+                        href="#scenario-a-heavy-update-10-gb-5-kb-rows-2-097-152-rows"
+                        >Scenario A — heavy update (10 GB / 5 KB rows → 2 097
+                        152 rows)</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#scenario-b-moderate-update-3-gb-20-kb-rows-157-286-rows"
+                        >Scenario B — moderate update (3 GB / 20 KB rows → 157
+                        286 rows)</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#discussion-why-does-total-io-time-converge-across-all-ram-sizes"
+                        >Discussion — why does total I/O time converge across
+                        all RAM sizes?</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#8-python-reference-implementation"
+                    >8) Python reference implementation</a
+                  >
+                </li>
+                <li>
+                  <a href="#9-performance-notes-pitfalls"
+                    >9) Performance notes \&amp; pitfalls</a
+                  >
+                </li>
+                <li><a href="#references">References</a></li>
               </ul>
             </li>
-            <li>
-              <a href="#8-python-reference-implementation"
-                >8) Python Reference Implementation</a
-              >
-            </li>
-            <li>
-              <a href="#9-performance-notes-pitfalls"
-                >9) Performance notes \&amp; pitfalls</a
-              >
-            </li>
-            <li><a href="#references">References</a></li>
           </ul>
           <hr />
           <h2 id="1-problem-statement-hardware-model">
@@ -303,38 +301,578 @@
           <p>This is the ceiling the algorithm must never exceed.</p>
           <hr />
           <h2 id="2-the-three-stage-pipeline">2) The Three-Stage pipeline</h2>
-          <div class="codehilite">
-            <pre><span></span><code>┌─────────────────────────────────────────────────────────────────────┐
-│                        DATA SOURCE  (D bytes)                       │
-└───────────────────────────────┬─────────────────────────────────────┘
-                                │
-                 ┌──────────────▼──────────────┐
-                 │      STAGE 1: BATCHER       │   ← RAM-aware
-                 │    Splits D into N_batch    │     batch_size ≤ RAM_usable
-                 │     sequential batches      │
-                 └──────────────┬──────────────┘
-                                │  one batch at a time
-                    ┌───────────▼───────────┐
-                    │   STAGE 2: THREADER   │   ← buffer partitioning
-                    │   Splits batch into   │     T lightweight threads
-                    │  thread_buf = batch/T │
-                    └───────────┬───────────┘
-                                │  T concurrent buffers (lightweight threads)
-              ┌─────────────────┼─────────────────┐
-              │                 │                 │
-    ┌─────────▼──────┐ ┌───────▼────────┐ ┌──────▼─────────┐
-    │  STAGE 3: MPI  │ │  STAGE 3: MPI  │ │  STAGE 3: MPI  │
-    │  chunk = buf/C │ │  chunk = buf/C │ │  chunk = buf/C │
-    │  → core 0..C-1 │ │  → core 1..C-1 │ │  → core 2..C-1 │
-    └────────────────┘ └────────────────┘ └────────────────┘
-              │                 │                 │
-              └─────────────────┼─────────────────┘
-                                │
-                    ┌───────────▼───────────┐
-                    │   COMMIT / WRITE-BACK │   ← disk I/O gated
-                    └───────────────────────┘
-</code></pre>
-          </div>
+          <figure aria-label="Diagram" class="docs-diagram" role="group">
+            <svg
+              height="728.3"
+              style="
+                --bg: #ffffff;
+                --fg: #152943;
+                --line: #425570;
+                --accent: #214dde;
+                --muted: #52637b;
+                --surface: #eaf0fa;
+                --border: #d5deed;
+              "
+              viewbox="0 0 656.8029999999999 728.3"
+              width="656.8029999999999"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <style>
+                text {
+                  font-family: "Sora", system-ui, sans-serif;
+                }
+                svg {
+                  /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+                  --_text: var(--fg);
+                  --_text-sec: var(
+                    --muted,
+                    color-mix(in srgb, var(--fg) 60%, var(--bg))
+                  );
+                  --_text-muted: var(
+                    --muted,
+                    color-mix(in srgb, var(--fg) 40%, var(--bg))
+                  );
+                  --_text-faint: color-mix(in srgb, var(--fg) 25%, var(--bg));
+                  --_line: var(
+                    --line,
+                    color-mix(in srgb, var(--fg) 50%, var(--bg))
+                  );
+                  --_arrow: var(
+                    --accent,
+                    color-mix(in srgb, var(--fg) 85%, var(--bg))
+                  );
+                  --_node-fill: var(
+                    --surface,
+                    color-mix(in srgb, var(--fg) 3%, var(--bg))
+                  );
+                  --_node-stroke: var(
+                    --border,
+                    color-mix(in srgb, var(--fg) 20%, var(--bg))
+                  );
+                  --_group-fill: var(--bg);
+                  --_group-hdr: color-mix(in srgb, var(--fg) 5%, var(--bg));
+                  --_inner-stroke: color-mix(in srgb, var(--fg) 12%, var(--bg));
+                  --_key-badge: color-mix(in srgb, var(--fg) 10%, var(--bg));
+                }
+              </style>
+              <defs>
+                <marker
+                  id="arrowhead"
+                  markerheight="5"
+                  markerwidth="8"
+                  orient="auto"
+                  refx="7"
+                  refy="2.5"
+                >
+                  <polygon
+                    fill="var(--_arrow)"
+                    points="0 0, 8 2.5, 0 5"
+                    stroke="var(--_arrow)"
+                    stroke-linejoin="round"
+                    stroke-width="0.75"
+                  ></polygon>
+                </marker>
+                <marker
+                  id="arrowhead-start"
+                  markerheight="5"
+                  markerwidth="8"
+                  orient="auto-start-reverse"
+                  refx="1"
+                  refy="2.5"
+                >
+                  <polygon
+                    fill="var(--_arrow)"
+                    points="8 0, 0 2.5, 8 5"
+                    stroke="var(--_arrow)"
+                    stroke-linejoin="round"
+                    stroke-width="0.75"
+                  ></polygon>
+                </marker>
+              </defs>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="D"
+                data-style="solid"
+                data-to="B"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="325.43749999999994,93.80000000000001 325.43749999999994,141.8"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="B"
+                data-label="one batch at a time"
+                data-style="solid"
+                data-to="T"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="325.43749999999994,212.5 325.4375,328.8"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="T"
+                data-label="thread 1"
+                data-style="solid"
+                data-to="M1"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="282.346,399.5 282.346,459.5 125.0715,459.5 125.07149999999999,527.8000000000001"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="T"
+                data-label="thread 2"
+                data-style="solid"
+                data-to="M2"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="325.4375,399.5 325.4375,527.8000000000001"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="T"
+                data-label="thread T"
+                data-style="solid"
+                data-to="M3"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="368.52899999999994,399.5 368.52899999999994,459.5 528.7674999999999,459.5 528.7674999999999,527.8000000000001"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="M1"
+                data-style="solid"
+                data-to="W"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="125.07149999999999,598.5000000000001 125.07149999999999,616.5 326.91949999999997,616.5 326.91949999999997,634.5"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="M2"
+                data-style="solid"
+                data-to="W"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="325.4375,598.5000000000001 325.4375,616.5 326.91949999999997,616.5 326.91949999999997,634.5"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="M3"
+                data-style="solid"
+                data-to="W"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="528.7674999999999,598.5000000000001 528.7674999999999,616.5 326.91949999999997,616.5 326.91949999999997,634.5"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <g
+                class="edge-label"
+                data-from="B"
+                data-label="one batch at a time"
+                data-to="T"
+              >
+                <rect
+                  fill="var(--bg)"
+                  height="30.3"
+                  rx="2"
+                  ry="2"
+                  stroke="var(--_inner-stroke)"
+                  stroke-width="1"
+                  width="100.81000000000003"
+                  x="274.93749999999994"
+                  y="255.49999999999997"
+                ></rect>
+                <text
+                  dy="3.8499999999999996"
+                  fill="var(--_text-sec)"
+                  font-size="11"
+                  font-weight="400"
+                  text-anchor="middle"
+                  x="325.3425"
+                  y="270.65"
+                >
+                  one batch at a time
+                </text>
+              </g>
+              <g
+                class="edge-label"
+                data-from="T"
+                data-label="thread 1"
+                data-to="M1"
+              >
+                <rect
+                  fill="var(--bg)"
+                  height="30.3"
+                  rx="2"
+                  ry="2"
+                  stroke="var(--_inner-stroke)"
+                  stroke-width="1"
+                  width="52.696000000000005"
+                  x="98.5715"
+                  y="466.5"
+                ></rect>
+                <text
+                  dy="3.8499999999999996"
+                  fill="var(--_text-sec)"
+                  font-size="11"
+                  font-weight="400"
+                  text-anchor="middle"
+                  x="124.9195"
+                  y="481.65"
+                >
+                  thread 1
+                </text>
+              </g>
+              <g
+                class="edge-label"
+                data-from="T"
+                data-label="thread 2"
+                data-to="M2"
+              >
+                <rect
+                  fill="var(--bg)"
+                  height="30.3"
+                  rx="2"
+                  ry="2"
+                  stroke="var(--_inner-stroke)"
+                  stroke-width="1"
+                  width="56.26"
+                  x="296.9375"
+                  y="442.5"
+                ></rect>
+                <text
+                  dy="3.8499999999999996"
+                  fill="var(--_text-sec)"
+                  font-size="11"
+                  font-weight="400"
+                  text-anchor="middle"
+                  x="325.0675"
+                  y="457.65"
+                >
+                  thread 2
+                </text>
+              </g>
+              <g
+                class="edge-label"
+                data-from="T"
+                data-label="thread T"
+                data-to="M3"
+              >
+                <rect
+                  fill="var(--bg)"
+                  height="30.3"
+                  rx="2"
+                  ry="2"
+                  stroke="var(--_inner-stroke)"
+                  stroke-width="1"
+                  width="57.448"
+                  x="499.7675"
+                  y="466.5"
+                ></rect>
+                <text
+                  dy="3.8499999999999996"
+                  fill="var(--_text-sec)"
+                  font-size="11"
+                  font-weight="400"
+                  text-anchor="middle"
+                  x="528.4915"
+                  y="481.65"
+                >
+                  thread T
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="D"
+                data-label="DATA SOURCE
+(D bytes)"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="53.800000000000004"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="133.09299999999996"
+                  x="258.89099999999996"
+                  y="40"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="325.43749999999994"
+                  y="66.9"
+                >
+                  <tspan dy="-3.9000000000000012" x="325.43749999999994">
+                    DATA SOURCE
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.43749999999994">
+                    (D bytes)
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="B"
+                data-label="STAGE 1: BATCHER
+Splits D into N_batch sequential batches
+RAM-aware: batch_size ≤ RAM_usable"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="70.7"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="272.40099999999995"
+                  x="189.23699999999997"
+                  y="141.8"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="325.43749999999994"
+                  y="177.15"
+                >
+                  <tspan dy="-12.350000000000001" x="325.43749999999994">
+                    STAGE 1: BATCHER
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.43749999999994">
+                    Splits D into N_batch sequential batches
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.43749999999994">
+                    RAM-aware: batch_size ≤ RAM_usable
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="T"
+                data-label="STAGE 2: THREADER
+thread_buf = batch / T
+T lightweight threads"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="70.7"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="172.36599999999993"
+                  x="239.2545"
+                  y="328.8"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="325.4375"
+                  y="364.15000000000003"
+                >
+                  <tspan dy="-12.350000000000001" x="325.4375">
+                    STAGE 2: THREADER
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.4375">
+                    thread_buf = batch / T
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.4375">
+                    T lightweight threads
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="M1"
+                data-label="STAGE 3: MPI
+buffer 1: chunk = buf / C
+scattered to C cores"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="70.7"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="170.14299999999997"
+                  x="40"
+                  y="527.8000000000001"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="125.07149999999999"
+                  y="563.1500000000001"
+                >
+                  <tspan dy="-12.350000000000001" x="125.07149999999999">
+                    STAGE 3: MPI
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="125.07149999999999">
+                    buffer 1: chunk = buf / C
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="125.07149999999999">
+                    scattered to C cores
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="M2"
+                data-label="STAGE 3: MPI
+buffer 2: chunk = buf / C
+scattered to C cores"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="70.7"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="174.589"
+                  x="238.14299999999997"
+                  y="527.8000000000001"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="325.4375"
+                  y="563.1500000000001"
+                >
+                  <tspan dy="-12.350000000000001" x="325.4375">
+                    STAGE 3: MPI
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.4375">
+                    buffer 2: chunk = buf / C
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="325.4375">
+                    scattered to C cores
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="M3"
+                data-label="STAGE 3: MPI
+buffer T: chunk = buf / C
+scattered to C cores"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="70.7"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="176.07099999999997"
+                  x="440.73199999999997"
+                  y="527.8000000000001"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="528.7674999999999"
+                  y="563.1500000000001"
+                >
+                  <tspan dy="-12.350000000000001" x="528.7674999999999">
+                    STAGE 3: MPI
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="528.7674999999999">
+                    buffer T: chunk = buf / C
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="528.7674999999999">
+                    scattered to C cores
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="W"
+                data-label="COMMIT / WRITE-BACK
+disk I/O gated"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="53.800000000000004"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="181.99899999999997"
+                  x="235.91999999999996"
+                  y="634.5"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="326.91949999999997"
+                  y="661.4"
+                >
+                  <tspan dy="-3.9000000000000012" x="326.91949999999997">
+                    COMMIT / WRITE-BACK
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="326.91949999999997">
+                    disk I/O gated
+                  </tspan>
+                </text>
+              </g>
+            </svg>
+          </figure>
           <p>Each stage enforces a different resource constraint:</p>
           <table>
             <thead>
@@ -391,14 +929,20 @@ OUTPUT: batch_size (bytes), rows_per_batch, num_batches
             (many iterations). The total work is identical; only the iteration
             count changes.
           </p>
-          <p>
-            Notes: - <code>RAM_os</code> should be measured, not assumed. On
-            Windows, use <code>GlobalMemoryStatusEx</code>; on Linux, read
-            <code>/proc/meminfo</code>. In Python,
-            <code>psutil.virtual_memory()</code> provides this portably. - The
-            10 % overhead (<code>α = 0.10</code>) absorbs transient allocations:
-            serialisation buffers, ORM object headers, GC pressure spikes.
-          </p>
+          <p>Notes:</p>
+          <ul>
+            <li>
+              <code>RAM_os</code> should be measured, not assumed. On Windows,
+              use <code>GlobalMemoryStatusEx</code>; on Linux, read
+              <code>/proc/meminfo</code>. In Python,
+              <code>psutil.virtual_memory()</code> provides this portably.
+            </li>
+            <li>
+              The 10 % overhead (<code>α = 0.10</code>) absorbs transient
+              allocations: serialisation buffers, ORM object headers, GC
+              pressure spikes.
+            </li>
+          </ul>
           <hr />
           <h2 id="4-stage-2-thread-level-buffer-partitioning">
             4) Stage 2 — Thread-Level buffer partitioning
@@ -444,20 +988,28 @@ OUTPUT: thread_buffer_size, rows_per_thread
             <code>T = floor(batch_size / thread_buffer_size)</code>, capping at
             <code>C</code>.
           </p>
-          <p>
-            Notes: - In <code>Python</code>, the GIL prevents true parallel CPU
-            execution across threads. Use <code>multiprocessing</code> or
-            <code>concurrent.futures.ProcessPoolExecutor</code> for CPU-bound
-            work. For I/O-bound database calls, <code>threading</code> /
-            <code>ThreadPoolExecutor</code> is effective because the GIL is
-            released during I/O waits. - In <code>C++</code>,
-            <code>std::thread</code> or OpenMP libraries give true shared-memory
-            parallelism without a GIL. - GIL: Global Interpreter Lock disallows
-            more than 1 thread to control the process
-            <a href="https://realpython.com/python-gil"
-              >read more @ https://realpython.com/python-gil/</a
-            >.
-          </p>
+          <p>Notes:</p>
+          <ul>
+            <li>
+              In <code>Python</code>, the GIL prevents true parallel CPU
+              execution across threads. Use <code>multiprocessing</code> or
+              <code>concurrent.futures.ProcessPoolExecutor</code> for CPU-bound
+              work. For I/O-bound database calls, <code>threading</code> /
+              <code>ThreadPoolExecutor</code> is effective because the GIL is
+              released during I/O waits.
+            </li>
+            <li>
+              In <code>C++</code>, <code>std::thread</code> or OpenMP libraries
+              give true shared-memory parallelism without a GIL.
+            </li>
+            <li>
+              GIL: Global Interpreter Lock disallows more than 1 thread to
+              control the process
+              <a href="https://realpython.com/python-gil"
+                >read more @ https://realpython.com/python-gil/</a
+              >.
+            </li>
+          </ul>
           <hr />
           <h2 id="5-stage-3-mpi-core-level-chunking">
             5) Stage 3 — MPI Core-Level chunking
@@ -495,15 +1047,23 @@ OUTPUT: thread_buffer_size, rows_per_thread
               thread's work drops to ≈ 1/10th of sequential.</strong
             >
           </p>
-          <p>
-            Notes: - MPI ranks can span multiple nodes (distributed memory) or
-            be confined to a single node (shared memory). For database batching
-            on a single server, <code>MPI_COMM_WORLD</code> maps to local cores.
-            - Prefer <code>MPI_Scatterv</code> / <code>MPI_Gatherv</code> when
-            chunk sizes are uneven (remainder rows). - In Python,
-            <code>mpi4py</code> provides full MPI bindings. In C++, use the
-            native MPI C API or Boost.MPI.
-          </p>
+          <p>Notes:</p>
+          <ul>
+            <li>
+              MPI ranks can span multiple nodes (distributed memory) or be
+              confined to a single node (shared memory). For database batching
+              on a single server, <code>MPI_COMM_WORLD</code> maps to local
+              cores.
+            </li>
+            <li>
+              Prefer <code>MPI_Scatterv</code> / <code>MPI_Gatherv</code> when
+              chunk sizes are uneven (remainder rows).
+            </li>
+            <li>
+              In Python, <code>mpi4py</code> provides full MPI bindings. In C++,
+              use the native MPI C API or Boost.MPI.
+            </li>
+          </ul>
           <hr />
           <h2 id="6-disk-io-constraint-nvme-throughput-gate">
             6) Disk I/O constraint — NVMe throughput gate
@@ -566,13 +1126,18 @@ if compute_time &lt; IO_time_estimate:
           <h2 id="7-worked-scenarios-numerical-breakdown">
             7) Worked scenarios — numerical breakdown
           </h2>
-          <p>
-            Assumptions for all scenarios: - <code>RAM_os</code> = 1.5 GB
-            (Windows with typical services) - <code>α</code> = 0.10 (10 % safety
-            overhead) - <code>C</code> = 8 logical cores - <code>T</code> = 8
-            threads (1 thread per core, CPU-bound model) -
-            <code>thread_buffer_size</code> = 50 MB
-          </p>
+          <p>Assumptions for all scenarios:</p>
+          <ul>
+            <li>
+              <code>RAM_os</code> = 1.5 GB (Windows with typical services)
+            </li>
+            <li><code>α</code> = 0.10 (10 % safety overhead)</li>
+            <li><code>C</code> = 8 logical cores</li>
+            <li>
+              <code>T</code> = 8 threads (1 thread per core, CPU-bound model)
+            </li>
+            <li><code>thread_buffer_size</code> = 50 MB</li>
+          </ul>
           <h3 id="scenario-a-heavy-update-10-gb-5-kb-rows-2-097-152-rows">
             Scenario A — heavy update (10 GB / 5 KB rows → 2 097 152 rows)
           </h3>
@@ -622,49 +1187,77 @@ if compute_time &lt; IO_time_estimate:
               </tr>
             </tbody>
           </table>
-          <p>
-            Observations (Different Buffer Sizes &amp; Iteration Counts): - The
-            24 GB machine loads the entire 10 GB dataset in a single batch with
-            ~10 GB headroom remaining. No iteration needed. - The 8 GB machine
-            runs 2 batches. Each batch fills ~5.7 GB, processes it across 8
-            cores, commits, then loads the next. - The 4 GB machine runs 5
-            batches of ~2.1 GB each. More iterations but each is fully
-            parallelised.
-          </p>
-          <p>
-            I/O check (worst case, random writes at ~2 GB/s): - 24 GB: 10 GB / 2
-            GB/s = <strong>5.0 s</strong> wall-clock per
-            <strong>write function call</strong>. - 8 GB: 5.7 GB / 2 GB/s =
-            <strong>2.85 s</strong> per batch × 2 = <strong>5.7 s</strong> total
-            per <strong>write function call</strong>. - 4 GB: 2.1 GB / 2 GB/s =
-            <strong>1.05 s</strong> per batch × 5 =
-            <strong>5.25 s</strong> total per
-            <strong>write function call</strong>.
-          </p>
+          <p>Observations (Different Buffer Sizes &amp; Iteration Counts):</p>
+          <ul>
+            <li>
+              The 24 GB machine loads the entire 10 GB dataset in a single batch
+              with ~10 GB headroom remaining. No iteration needed.
+            </li>
+            <li>
+              The 8 GB machine runs 2 batches. Each batch fills ~5.7 GB,
+              processes it across 8 cores, commits, then loads the next.
+            </li>
+            <li>
+              The 4 GB machine runs 5 batches of ~2.1 GB each. More iterations
+              but each is fully parallelised.
+            </li>
+          </ul>
+          <p>I/O check (worst case, random writes at ~2 GB/s):</p>
+          <ul>
+            <li>
+              24 GB: 10 GB / 2 GB/s = <strong>5.0 s</strong> wall-clock per
+              <strong>write function call</strong>.
+            </li>
+            <li>
+              8 GB: 5.7 GB / 2 GB/s = <strong>2.85 s</strong> per batch × 2 =
+              <strong>5.7 s</strong> total per
+              <strong>write function call</strong>.
+            </li>
+            <li>
+              4 GB: 2.1 GB / 2 GB/s = <strong>1.05 s</strong> per batch × 5 =
+              <strong>5.25 s</strong> total per
+              <strong>write function call</strong>.
+            </li>
+          </ul>
           <p>
             All converge to roughly the same total I/O time — the disk is the
             equaliser.
           </p>
-          <p>
-            Observations (Same Buffer Sizes): - The 24 GB machine loads the
-            entire 10 GB dataset in 25 batches (<code>8 x 50 MB = 400 MB</code>
-            each) with ~10 GB headroom remaining. No iteration needed. - The 8
-            GB machine runs 25 batches (<code>8 x 50 MB = 400 MB</code> each).
-            but can only load 14 batches at a time. Means 1 iterations of 14
-            batches then another of 11 batches. - The 4 GB machine runs 25
-            batches (<code>8 x 50 MB = 400 MB</code> each), but can only load 5
-            batches at a time. Means 5 iterations of 5 batches each.
-          </p>
-          <p>
-            I/O check (worst case, random writes at ~2 GB/s): - 24 GB: 10 GB / 2
-            GB/s = <strong>5.0 s</strong> wall-clock per
-            <strong>write function call</strong>. - 8 GB: 5.7 GB / 2 GB/s =
-            <strong>2.85 s</strong> per batch × 2 = <strong>5.7 s</strong> total
-            per <strong>write function call</strong>. - 4 GB: 2.1 GB / 2 GB/s =
-            <strong>1.05 s</strong> per batch × 5 =
-            <strong>5.25 s</strong> total per
-            <strong>write function call</strong>.
-          </p>
+          <p>Observations (Same Buffer Sizes):</p>
+          <ul>
+            <li>
+              The 24 GB machine loads the entire 10 GB dataset in 25 batches
+              (<code>8 x 50 MB = 400 MB</code> each) with ~10 GB headroom
+              remaining. No iteration needed.
+            </li>
+            <li>
+              The 8 GB machine runs 25 batches (<code>8 x 50 MB = 400 MB</code>
+              each). but can only load 14 batches at a time. Means 1 iterations
+              of 14 batches then another of 11 batches.
+            </li>
+            <li>
+              The 4 GB machine runs 25 batches (<code>8 x 50 MB = 400 MB</code>
+              each), but can only load 5 batches at a time. Means 5 iterations
+              of 5 batches each.
+            </li>
+          </ul>
+          <p>I/O check (worst case, random writes at ~2 GB/s):</p>
+          <ul>
+            <li>
+              24 GB: 10 GB / 2 GB/s = <strong>5.0 s</strong> wall-clock per
+              <strong>write function call</strong>.
+            </li>
+            <li>
+              8 GB: 5.7 GB / 2 GB/s = <strong>2.85 s</strong> per batch × 2 =
+              <strong>5.7 s</strong> total per
+              <strong>write function call</strong>.
+            </li>
+            <li>
+              4 GB: 2.1 GB / 2 GB/s = <strong>1.05 s</strong> per batch × 5 =
+              <strong>5.25 s</strong> total per
+              <strong>write function call</strong>.
+            </li>
+          </ul>
           <p>
             All converge to roughly the same total I/O time — the disk is the
             equaliser.
@@ -718,12 +1311,18 @@ if compute_time &lt; IO_time_estimate:
               </tr>
             </tbody>
           </table>
-          <p>
-            Observations: - Both the 24 GB and 8 GB machines fit the entire 3 GB
-            payload in one batch. - Only the 4 GB machine needs 2 batches. -
-            Larger row sizes (20 KB) mean fewer rows and lower ORM overhead per
-            row.
-          </p>
+          <p>Observations:</p>
+          <ul>
+            <li>
+              Both the 24 GB and 8 GB machines fit the entire 3 GB payload in
+              one batch.
+            </li>
+            <li>Only the 4 GB machine needs 2 batches.</li>
+            <li>
+              Larger row sizes (20 KB) mean fewer rows and lower ORM overhead
+              per row.
+            </li>
+          </ul>
           <h3
             id="discussion-why-does-total-io-time-converge-across-all-ram-sizes"
           >
@@ -767,23 +1366,284 @@ if compute_time &lt; IO_time_estimate:
             This holds no matter how you slice the data. Think of it as a
             funnel:
           </p>
-          <div class="codehilite">
-            <pre><span></span><code><span class="w">        </span><span class="err">┌──────────────────────┐</span>
-<span class="w">        </span><span class="err">│</span><span class="w">    </span><span class="n">RAM</span><span class="w"> </span><span class="p">(</span><span class="n">wide</span><span class="w"> </span><span class="n">top</span><span class="p">)</span><span class="w">    </span><span class="err">│</span><span class="w">   </span><span class="err">←</span><span class="w"> </span><span class="n">batching</span><span class="p">:</span><span class="w"> </span><span class="n">variable</span><span class="p">,</span><span class="w"> </span><span class="n">adapts</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">machine</span>
-<span class="w">        </span><span class="err">│</span><span class="w">  </span><span class="err">████████████████</span><span class="w">    </span><span class="err">│</span>
-<span class="w">        </span><span class="err">└──────────┬───────────┘</span>
-<span class="w">                   </span><span class="err">│</span>
-<span class="w">           </span><span class="err">┌───────▼───────┐</span>
-<span class="w">           </span><span class="err">│</span><span class="w">  </span><span class="n">CPU</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Cores</span><span class="w">  </span><span class="err">│</span><span class="w">       </span><span class="err">←</span><span class="w"> </span><span class="n">threading</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">MPI</span><span class="p">:</span><span class="w"> </span><span class="n">fast</span><span class="p">,</span><span class="w"> </span><span class="n">parallel</span>
-<span class="w">           </span><span class="err">│</span><span class="w">  </span><span class="err">████████████</span><span class="w"> </span><span class="err">│</span>
-<span class="w">           </span><span class="err">└───────┬───────┘</span>
-<span class="w">                   </span><span class="err">│</span>
-<span class="w">              </span><span class="err">┌────▼────┐</span>
-<span class="w">              </span><span class="err">│</span><span class="w">  </span><span class="n">DISK</span><span class="w">   </span><span class="err">│</span><span class="w">          </span><span class="err">←</span><span class="w"> </span><span class="n">fixed</span><span class="w"> </span><span class="n">throughput</span><span class="p">:</span><span class="w"> </span><span class="o">~</span><span class="mi">2</span><span class="w"> </span><span class="n">GB</span><span class="o">/</span><span class="n">s</span>
-<span class="w">              </span><span class="err">│</span><span class="w">  </span><span class="err">█████</span><span class="w">  </span><span class="err">│</span><span class="w">            </span><span class="n">this</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">narrow</span><span class="w"> </span><span class="n">spout</span>
-<span class="w">              </span><span class="err">└─────────┘</span>
-</code></pre>
-          </div>
+          <figure aria-label="Diagram" class="docs-diagram" role="group">
+            <svg
+              height="474.00000000000006"
+              style="
+                --bg: #ffffff;
+                --fg: #152943;
+                --line: #425570;
+                --accent: #214dde;
+                --muted: #52637b;
+                --surface: #eaf0fa;
+                --border: #d5deed;
+              "
+              viewbox="0 0 355.365 474.00000000000006"
+              width="355.365"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <style>
+                text {
+                  font-family: "Sora", system-ui, sans-serif;
+                }
+                svg {
+                  /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+                  --_text: var(--fg);
+                  --_text-sec: var(
+                    --muted,
+                    color-mix(in srgb, var(--fg) 60%, var(--bg))
+                  );
+                  --_text-muted: var(
+                    --muted,
+                    color-mix(in srgb, var(--fg) 40%, var(--bg))
+                  );
+                  --_text-faint: color-mix(in srgb, var(--fg) 25%, var(--bg));
+                  --_line: var(
+                    --line,
+                    color-mix(in srgb, var(--fg) 50%, var(--bg))
+                  );
+                  --_arrow: var(
+                    --accent,
+                    color-mix(in srgb, var(--fg) 85%, var(--bg))
+                  );
+                  --_node-fill: var(
+                    --surface,
+                    color-mix(in srgb, var(--fg) 3%, var(--bg))
+                  );
+                  --_node-stroke: var(
+                    --border,
+                    color-mix(in srgb, var(--fg) 20%, var(--bg))
+                  );
+                  --_group-fill: var(--bg);
+                  --_group-hdr: color-mix(in srgb, var(--fg) 5%, var(--bg));
+                  --_inner-stroke: color-mix(in srgb, var(--fg) 12%, var(--bg));
+                  --_key-badge: color-mix(in srgb, var(--fg) 10%, var(--bg));
+                }
+              </style>
+              <defs>
+                <marker
+                  id="arrowhead"
+                  markerheight="5"
+                  markerwidth="8"
+                  orient="auto"
+                  refx="7"
+                  refy="2.5"
+                >
+                  <polygon
+                    fill="var(--_arrow)"
+                    points="0 0, 8 2.5, 0 5"
+                    stroke="var(--_arrow)"
+                    stroke-linejoin="round"
+                    stroke-width="0.75"
+                  ></polygon>
+                </marker>
+                <marker
+                  id="arrowhead-start"
+                  markerheight="5"
+                  markerwidth="8"
+                  orient="auto-start-reverse"
+                  refx="1"
+                  refy="2.5"
+                >
+                  <polygon
+                    fill="var(--_arrow)"
+                    points="8 0, 0 2.5, 8 5"
+                    stroke="var(--_arrow)"
+                    stroke-linejoin="round"
+                    stroke-width="0.75"
+                  ></polygon>
+                </marker>
+              </defs>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="R"
+                data-label="prepared batches"
+                data-style="solid"
+                data-to="C"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="177.6825,93.80000000000001 177.6825,210.1"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <polyline
+                class="edge"
+                data-arrow-end="true"
+                data-arrow-start="false"
+                data-from="C"
+                data-label="rows to write"
+                data-style="solid"
+                data-to="K"
+                fill="none"
+                marker-end="url(#arrowhead)"
+                points="177.6825,263.90000000000003 177.6825,380.20000000000005"
+                stroke="var(--_line)"
+                stroke-width="1"
+              ></polyline>
+              <g
+                class="edge-label"
+                data-from="R"
+                data-label="prepared batches"
+                data-to="C"
+              >
+                <rect
+                  fill="var(--bg)"
+                  height="30.3"
+                  rx="2"
+                  ry="2"
+                  stroke="var(--_inner-stroke)"
+                  stroke-width="1"
+                  width="102.592"
+                  x="126.1825"
+                  y="136.8"
+                ></rect>
+                <text
+                  dy="3.8499999999999996"
+                  fill="var(--_text-sec)"
+                  font-size="11"
+                  font-weight="400"
+                  text-anchor="middle"
+                  x="177.4785"
+                  y="151.95000000000002"
+                >
+                  prepared batches
+                </text>
+              </g>
+              <g
+                class="edge-label"
+                data-from="C"
+                data-label="rows to write"
+                data-to="K"
+              >
+                <rect
+                  fill="var(--bg)"
+                  height="30.3"
+                  rx="2"
+                  ry="2"
+                  stroke="var(--_inner-stroke)"
+                  stroke-width="1"
+                  width="75.86200000000001"
+                  x="139.6825"
+                  y="306.90000000000003"
+                ></rect>
+                <text
+                  dy="3.8499999999999996"
+                  fill="var(--_text-sec)"
+                  font-size="11"
+                  font-weight="400"
+                  text-anchor="middle"
+                  x="177.61350000000002"
+                  y="322.05"
+                >
+                  rows to write
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="R"
+                data-label="RAM: the wide top
+batching: variable, adapts to the machine"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="53.800000000000004"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="275.365"
+                  x="40"
+                  y="40"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="177.6825"
+                  y="66.9"
+                >
+                  <tspan dy="-3.9000000000000012" x="177.6825">
+                    RAM: the wide top
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="177.6825">
+                    batching: variable, adapts to the machine
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="C"
+                data-label="CPU / cores
+threading + MPI: fast, parallel"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="53.800000000000004"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="208.67499999999998"
+                  x="73.34500000000001"
+                  y="210.1"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="177.6825"
+                  y="237"
+                >
+                  <tspan dy="-3.9000000000000012" x="177.6825">
+                    CPU / cores
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="177.6825">
+                    threading + MPI: fast, parallel
+                  </tspan>
+                </text>
+              </g>
+              <g
+                class="node"
+                data-id="K"
+                data-label="DISK: the narrow spout
+fixed throughput ≈ 2 GB/s"
+                data-shape="rectangle"
+              >
+                <rect
+                  fill="var(--_node-fill)"
+                  height="53.800000000000004"
+                  rx="0"
+                  ry="0"
+                  stroke="var(--_node-stroke)"
+                  stroke-width="0.75"
+                  width="186.44500000000002"
+                  x="84.46"
+                  y="380.20000000000005"
+                ></rect>
+                <text
+                  fill="var(--_text)"
+                  font-size="13"
+                  font-weight="500"
+                  text-anchor="middle"
+                  x="177.6825"
+                  y="407.1"
+                >
+                  <tspan dy="-3.9000000000000012" x="177.6825">
+                    DISK: the narrow spout
+                  </tspan>
+                  <tspan dy="16.900000000000002" x="177.6825">
+                    fixed throughput ≈ 2 GB/s
+                  </tspan>
+                </text>
+              </g>
+            </svg>
+          </figure>
           <p>
             RAM and cores control how fast you <em>prepare</em> data (compute
             phase: ORM serialisation, row transforms, query construction). But
@@ -1067,17 +1927,25 @@ if compute_time &lt; IO_time_estimate:
             <pre><span></span><code><span class="n">python</span> <span class="n">memory_aware_batcher</span><span class="p">.</span><span class="n">py</span>
 </code></pre>
           </div>
-          <p>
-            Notes: - <code>ProcessPoolExecutor</code> sidesteps the GIL for
-            CPU-bound chunk processing. - For true MPI across nodes, replace
-            <code>ProcessPoolExecutor</code> with
-            <code>mpi4py.MPI.COMM_WORLD.Scatter</code> / <code>Gather</code>. -
-            The <code>_process_chunk</code> worker is the integration point —
-            plug in your ORM / raw SQL update logic there.
-          </p>
+          <p>Notes:</p>
+          <ul>
+            <li>
+              <code>ProcessPoolExecutor</code> sidesteps the GIL for CPU-bound
+              chunk processing.
+            </li>
+            <li>
+              For true MPI across nodes, replace
+              <code>ProcessPoolExecutor</code> with
+              <code>mpi4py.MPI.COMM_WORLD.Scatter</code> / <code>Gather</code>.
+            </li>
+            <li>
+              The <code>_process_chunk</code> worker is the integration point —
+              plug in your ORM / raw SQL update logic there.
+            </li>
+          </ul>
           <!-- ---
 
-## 9) C++ Reference Implementation
+## 9) C++ reference implementation
 
 A minimal C++ implementation using MPI for core-level distribution. Compile with an MPI-aware compiler (`mpicxx`).
 
@@ -1125,7 +1993,7 @@ A minimal C++ implementation using MPI for core-level distribution. Compile with
 
 <span class="n">BatchParams</span><span class="w"> </span><span class="n">compute_batch_params</span><span class="p">(</span>
 <span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">total_data</span><span class="p">,</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">row_size</span><span class="p">,</span>
-<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ram_total</span><span class="p">,</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ram_os</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1&#39;500&#39;000&#39;000</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ram_total</span><span class="p">,</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ram_os</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1'500'000'000</span><span class="p">,</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.10</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ram_usable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ram_total</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ram_os</span>
@@ -1151,8 +2019,8 @@ A minimal C++ implementation using MPI for core-level distribution. Compile with
 <span class="w">    </span><span class="n">MPI_Comm_rank</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rank</span><span class="p">);</span>
 <span class="w">    </span><span class="n">MPI_Comm_size</span><span class="p">(</span><span class="n">MPI_COMM_WORLD</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">world_size</span><span class="p">);</span>
 
-<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">GB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1&#39;073&#39;741&#39;824L</span><span class="n">L</span><span class="p">;</span>
-<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">KB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1&#39;024L</span><span class="n">L</span><span class="p">;</span>
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">GB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1'073'741'824L</span><span class="n">L</span><span class="p">;</span>
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">KB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1'024L</span><span class="n">L</span><span class="p">;</span>
 
 <span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">total_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">GB</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">row_size</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">KB</span><span class="p">;</span>
@@ -1162,8 +2030,8 @@ A minimal C++ implementation using MPI for core-level distribution. Compile with
 <span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">total_rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total_data</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">row_size</span><span class="p">;</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;RAM: %.1f GB | batch: %.2f GB | &quot;</span>
-<span class="w">                    </span><span class="s">&quot;rows/batch: %lld | batches: %lld | ranks: %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"RAM: %.1f GB | batch: %.2f GB | "</span>
+<span class="w">                    </span><span class="s">"rows/batch: %lld | batches: %lld | ranks: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
 <span class="w">                    </span><span class="n">ram_total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e9</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="p">.</span><span class="n">batch_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e9</span><span class="p">,</span>
 <span class="w">                    </span><span class="n">bp</span><span class="p">.</span><span class="n">rows_per_batch</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="p">.</span><span class="n">num_batches</span><span class="p">,</span><span class="w"> </span><span class="n">world_size</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
@@ -1190,7 +2058,7 @@ A minimal C++ implementation using MPI for core-level distribution. Compile with
 <span class="w">                   </span><span class="n">MPI_INT64_T</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_SUM</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_COMM_WORLD</span><span class="p">);</span>
 
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  Batch %lld/%lld done — %lld rows</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"  Batch %lld/%lld done — %lld rows</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
 <span class="w">                        </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">bp</span><span class="p">.</span><span class="n">num_batches</span><span class="p">,</span><span class="w"> </span><span class="n">global_result</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
@@ -1208,7 +2076,7 @@ A minimal C++ implementation using MPI for core-level distribution. Compile with
 <span class="n">mpirun</span><span class="w"> </span><span class="o">-</span><span class="n">np</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">.</span><span class="o">/</span><span class="n">batcher</span>
 
 <span class="cp"># Windows with MS-MPI</span>
-<span class="n">cl</span><span class="w"> </span><span class="o">/</span><span class="n">EHsc</span><span class="w"> </span><span class="o">/</span><span class="n">O2</span><span class="w"> </span><span class="n">memory_aware_batcher</span><span class="p">.</span><span class="n">cpp</span><span class="w"> </span><span class="o">/</span><span class="n">I</span><span class="s">&quot;%MSMPI_INC%&quot;</span><span class="w"> </span><span class="o">/</span><span class="n">link</span><span class="w"> </span><span class="n">msmpi</span><span class="p">.</span><span class="n">lib</span>
+<span class="n">cl</span><span class="w"> </span><span class="o">/</span><span class="n">EHsc</span><span class="w"> </span><span class="o">/</span><span class="n">O2</span><span class="w"> </span><span class="n">memory_aware_batcher</span><span class="p">.</span><span class="n">cpp</span><span class="w"> </span><span class="o">/</span><span class="n">I</span><span class="s">"%MSMPI_INC%"</span><span class="w"> </span><span class="o">/</span><span class="n">link</span><span class="w"> </span><span class="n">msmpi</span><span class="p">.</span><span class="n">lib</span>
 <span class="n">mpiexec</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="n">batcher</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>
 
@@ -1222,20 +2090,31 @@ Notes:
           <h2 id="9-performance-notes-pitfalls">
             9) Performance notes &amp; pitfalls
           </h2>
-          <p>
-            <strong>RAM management:</strong> - Always measure, never assume.
-            <code>import psutil; psutil.virtual_memory()</code> (Python) give
-            live values. - The 10 % overhead (<code>α</code>) is a conservative
-            default. In garbage-in-garbage-out style runtimes like Python,
-            consider 25–30 %. - Monitor RSS (Resident Set Size) at runtime. If
-            it approaches <code>RAM_usable</code>, reduce
-            <code>batch_size</code> dynamically.
-          </p>
-          <p>
-            <strong>Threading:</strong> - CPython's GIL prevents parallel
-            CPU-bound threads. Use <code>multiprocessing</code> or
-            <code>ProcessPoolExecutor</code>.
-          </p>
+          <p><strong>RAM management:</strong></p>
+          <ul>
+            <li>
+              Always measure, never assume.
+              <code>import psutil; psutil.virtual_memory()</code> (Python) give
+              live values.
+            </li>
+            <li>
+              The 10 % overhead (<code>α</code>) is a conservative default. In
+              garbage-in-garbage-out style runtimes like Python, consider 25–30
+              %.
+            </li>
+            <li>
+              Monitor RSS (Resident Set Size) at runtime. If it approaches
+              <code>RAM_usable</code>, reduce
+              <code>batch_size</code> dynamically.
+            </li>
+          </ul>
+          <p><strong>Threading:</strong></p>
+          <ul>
+            <li>
+              CPython's GIL prevents parallel CPU-bound threads. Use
+              <code>multiprocessing</code> or <code>ProcessPoolExecutor</code>.
+            </li>
+          </ul>
           <!-- - In C++, `std::thread` or OpenMP provide true parallelism. Avoid false sharing on cache lines (64-byte alignment). -->
           <ul>
             <li>
@@ -1243,40 +2122,67 @@ Notes:
               workloads.
             </li>
           </ul>
-          <p>
-            <strong>MPI considerations:</strong> - <code>MPI_Init</code> /
-            <code>MPI_Finalize</code> must bracket all MPI calls. - Prefer
-            non-blocking collectives (<code>MPI_Iscatter</code>,
-            <code>MPI_Igather</code>) for overlapping computation and
-            communication. - On a single node, MPI over shared memory (<code
-              >--mca btl sm,self</code
-            >
-            in OpenMPI) avoids network stack overhead.
-          </p>
-          <p>
-            <strong>Disk I/O:</strong> - NVMe sequential throughput (5.5 GB/s)
-            applies only to large contiguous reads/writes. Database row updates
-            are random-access. - Effective random write throughput on NVMe is
-            typically 1.5–2.5 GB/s depending on block size and queue depth. -
-            Batch commits should align with database page sizes (typically 8 KB
-            for PostgreSQL, 16 KB for InnoDB) to minimise write amplification. -
-            Disk WAL (Write-Ahead Log) flushes are the true bottleneck for
-            transactional databases. Tuning
-            <code>wal_buffers</code> (PostgreSQL) or
-            <code>innodb_log_buffer_size</code> (MySQL) can help --- logs are
-            huge-space eaters, to keep it stupid and simple.
-          </p>
-          <p>
-            <strong>Database-specific tips:</strong> - Use
-            <code>COPY</code> (PostgreSQL) or
-            <code>LOAD DATA INFILE</code> (MySQL) for bulk inserts — orders of
-            magnitude faster than row-by-row <code>INSERT</code>. - Wrap each
-            batch in a single transaction. Committing each row adds transaction
-            overhead. - Disable indexes and constraints during bulk loads,
-            rebuild afterwards. - Use <code>UNLOGGED</code> tables (PostgreSQL)
-            for intermediate staging if crash-safety is not required during the
-            load.
-          </p>
+          <p><strong>MPI considerations:</strong></p>
+          <ul>
+            <li>
+              <code>MPI_Init</code> / <code>MPI_Finalize</code> must bracket all
+              MPI calls.
+            </li>
+            <li>
+              Prefer non-blocking collectives (<code>MPI_Iscatter</code>,
+              <code>MPI_Igather</code>) for overlapping computation and
+              communication.
+            </li>
+            <li>
+              On a single node, MPI over shared memory (<code
+                >--mca btl sm,self</code
+              >
+              in OpenMPI) avoids network stack overhead.
+            </li>
+          </ul>
+          <p><strong>Disk I/O:</strong></p>
+          <ul>
+            <li>
+              NVMe sequential throughput (5.5 GB/s) applies only to large
+              contiguous reads/writes. Database row updates are random-access.
+            </li>
+            <li>
+              Effective random write throughput on NVMe is typically 1.5–2.5
+              GB/s depending on block size and queue depth.
+            </li>
+            <li>
+              Batch commits should align with database page sizes (typically 8
+              KB for PostgreSQL, 16 KB for InnoDB) to minimise write
+              amplification.
+            </li>
+            <li>
+              Disk WAL (Write-Ahead Log) flushes are the true bottleneck for
+              transactional databases. Tuning
+              <code>wal_buffers</code> (PostgreSQL) or
+              <code>innodb_log_buffer_size</code> (MySQL) can help --- logs are
+              huge-space eaters, to keep it stupid and simple.
+            </li>
+          </ul>
+          <p><strong>Database-specific tips:</strong></p>
+          <ul>
+            <li>
+              Use <code>COPY</code> (PostgreSQL) or
+              <code>LOAD DATA INFILE</code> (MySQL) for bulk inserts — orders of
+              magnitude faster than row-by-row <code>INSERT</code>.
+            </li>
+            <li>
+              Wrap each batch in a single transaction. Committing each row adds
+              transaction overhead.
+            </li>
+            <li>
+              Disable indexes and constraints during bulk loads, rebuild
+              afterwards.
+            </li>
+            <li>
+              Use <code>UNLOGGED</code> tables (PostgreSQL) for intermediate
+              staging if crash-safety is not required during the load.
+            </li>
+          </ul>
           <hr />
           <h2 id="references">References</h2>
           <ul>

@@ -11,9 +11,11 @@ Requires: pip install -r requirements-docs.txt
 
 import argparse
 import html
+import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 import markdown
@@ -30,16 +32,22 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 
 
+SUBMODULE_DIR = os.path.join(REPO_ROOT, "external", "system-management-scripts")
+
+
 def resolve_system_mgmt_repo(cli_arg: str | None) -> str:
-    """Return the absolute path to the system-management_scripts repo."""
-    if cli_arg:
-        p = os.path.abspath(cli_arg)
-    else:
-        # Default: sibling directory two levels up from scripts/
-        p = os.path.join(REPO_ROOT, "..", "system-management_scripts")
-        p = os.path.abspath(p)
-    if not os.path.isdir(p):
-        sys.exit(f"ERROR: system-management_scripts repo not found at {p}")
+    """Return the absolute path to the system-management-scripts repo.
+
+    Default: the git submodule at external/system-management-scripts.
+    Run `git submodule update --init` first if it is empty.
+    """
+    p = os.path.abspath(cli_arg) if cli_arg else SUBMODULE_DIR
+    if not os.path.isdir(os.path.join(p, "guides")):
+        sys.exit(
+            f"ERROR: system-management-scripts not found at {p}\n"
+            "Run `git submodule update --init external/system-management-scripts`, "
+            "or pass --system-management-scripts <path>."
+        )
     return p
 
 
@@ -154,11 +162,42 @@ def guide_metadata(filename: str, content: str) -> dict[str, str]:
     }
 
 
+MERMAID_BLOCK = re.compile(r"^```mermaid[ \t]*\n(.*?)\n```[ \t]*$", re.MULTILINE | re.DOTALL)
+
+
+def render_mermaid(sources: list[str]) -> list[str]:
+    """Render Mermaid sources to inline SVG with scripts/render-mermaid.mjs (beautiful-mermaid)."""
+    result = subprocess.run(
+        ["node", os.path.join(SCRIPT_DIR, "render-mermaid.mjs")],
+        input=json.dumps(sources),
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    if result.returncode != 0:
+        sys.exit(f"ERROR: Mermaid rendering failed. Run `npm ci` first.\n{result.stderr.strip()}")
+    return json.loads(result.stdout)
+
+
 def md_to_html(md_text: str) -> str:
+    # Mermaid blocks become inline SVG figures. Swap each for a placeholder so
+    # Markdown leaves the SVG markup alone, then put the figures back.
+    sources = MERMAID_BLOCK.findall(md_text)
+    if sources:
+        counter = iter(range(len(sources)))
+        md_text = MERMAID_BLOCK.sub(lambda _: f"\n\nMERMAIDFIGURE{next(counter)}\n\n", md_text)
+
     rendered = markdown.markdown(
         md_text,
-        extensions=["fenced_code", "codehilite", "tables", "toc"],
+        # Prettier formats the guides with 2-space nested lists; Python-Markdown
+        # needs mdx_truly_sane_lists to nest them.
+        extensions=["fenced_code", "codehilite", "tables", "toc", "mdx_truly_sane_lists"],
+        extension_configs={"mdx_truly_sane_lists": {"nested_indent": 2, "truly_sane": True}},
     )
+
+    for index, svg in enumerate(render_mermaid(sources) if sources else []):
+        figure = f'<figure class="docs-diagram" role="group" aria-label="Diagram">{svg}</figure>'
+        rendered = rendered.replace(f"<p>MERMAIDFIGURE{index}</p>", figure)
 
     # A few source guides contain additional level-one headings inside the
     # document body. Keep the first as the page title and demote later H1s so
@@ -202,7 +241,7 @@ def write_generated_html(path: str, content: str) -> None:
 
 
 # ──────────────────────────────────────────────
-# Step 1 — Sync guides from system-management_scripts
+# Step 1 — Sync guides from system-management-scripts
 # ──────────────────────────────────────────────
 
 def sync_files(src_dir: str, dst_dir: str, ext: str) -> None:
@@ -377,10 +416,10 @@ def build_docs_index(docs_dir: str) -> None:
 # ──────────────────────────────────────────────
 
 def build_guide_home(docs_dir: str, sys_mgmt_repo: str) -> None:
-    """Build guide-home/index.html from system-management_scripts README."""
+    """Build guide-home/index.html from system-management-scripts README."""
     readme_path = os.path.join(sys_mgmt_repo, "README.md")
     if not os.path.exists(readme_path):
-        print("  Skipping guide-home — README.md not found in system-management_scripts")
+        print("  Skipping guide-home — README.md not found in system-management-scripts")
         return
 
     with open(readme_path, "r", encoding="utf-8") as f:
@@ -541,7 +580,7 @@ def main() -> None:
         "--system-management-scripts",
         dest="sys_mgmt",
         default=None,
-        help="Path to system-management_scripts repo (default: sibling dir)",
+        help="Path to system-management-scripts repo (default: the external/ submodule)",
     )
     parser.add_argument(
         "--no-sync",
@@ -560,7 +599,7 @@ def main() -> None:
     print("=" * 60)
 
     if sys_mgmt_repo:
-        print("\n[1/5] Syncing guides from system-management_scripts …")
+        print("\n[1/5] Syncing guides from system-management-scripts …")
         sync_files(os.path.join(sys_mgmt_repo, "guides"), guides_dir, ".md")
 
         print("\n[2/5] Syncing PowerShell scripts …")

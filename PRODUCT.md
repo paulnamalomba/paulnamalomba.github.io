@@ -55,7 +55,7 @@ these disciplines as unrelated skills.
   `scripts/build-docs.py` and `scripts/build-learning.py`. Future changes to
   generated pages must account for regeneration and their source material.
 - `.github/workflows/deploy-docs.yml` includes a manually triggered Pages workflow
-  that imports guides and scripts from `paulnamalomba/system-management_scripts`.
+  that imports guides and scripts from `paulnamalomba/system-management-scripts`.
   Preserve this source relationship when changing documentation workflows.
 - The user confirmed the product summary and stated no additional requirements
   during initialization on 2026-10-13. No specific accessibility standard was set.

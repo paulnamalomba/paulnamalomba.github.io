@@ -115,300 +115,329 @@
                 >Ubuntu server 24.04 LTS on bare metal: SSD-Only install,
                 networking, and SSH</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#quickstart">Quickstart</a>
               <ul>
-                <li><a href="#prerequisites">Prerequisites</a></li>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
                 <li>
-                  <a href="#recommended-deployment-order"
-                    >Recommended deployment order</a
+                  <a href="#quickstart">Quickstart</a>
+                  <ul>
+                    <li><a href="#prerequisites">Prerequisites</a></li>
+                    <li>
+                      <a href="#recommended-deployment-order"
+                        >Recommended deployment order</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#key-concepts">Key concepts</a>
+                  <ul>
+                    <li>
+                      <a href="#storage-strategy-for-this-machine"
+                        >Storage strategy for this machine</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#uefi-gpt-and-bootloader-placement"
+                        >UEFI, GPT, and bootloader placement</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#networking-model-on-ubuntu-server-2404"
+                        >Networking model on Ubuntu server 24.04</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#ssh-reception-vs-ssh-emission"
+                        >SSH reception vs SSH emission</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#nvidia-considerations-on-a-headless-server"
+                        >NVIDIA considerations on a headless server</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#configuration-and-best-practices"
+                    >Configuration and best practices</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#1-pre-install-safety-and-data-preservation"
+                        >1. Pre-Install safety and data preservation</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#2-biosuefi-firmware-preparation"
+                        >2. BIOS/UEFI firmware preparation</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#3-build-the-ubuntu-server-installer-usb"
+                        >3. Build the Ubuntu server installer USB</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#4-identify-the-correct-ssd-and-protect-the-hdd"
+                        >4. Identify the correct SSD and protect the HDD</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#5-install-ubuntu-server-onto-the-ssd-only"
+                        >5. Install Ubuntu server onto the SSD only</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#6-first-boot-os-baseline"
+                        >6. First Boot OS baseline</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#7-networking-setup-with-netplan"
+                        >7. Networking setup with Netplan</a
+                      >
+                      <ul>
+                        <li>
+                          <a href="#dhcp-with-router-reservation"
+                            >DHCP with router reservation</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#static-address-in-netplan"
+                            >Static address in Netplan</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#8-ssh-server-setup-and-hardening"
+                        >8. SSH server setup and hardening</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#9-ssh-client-setup-for-outbound-connections"
+                        >9. SSH client setup for outbound connections</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#10-access-the-preserved-hdd-safely-after-install"
+                        >10. Access the preserved HDD safely after install</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#11-optional-nvidia-driver-and-cuda-preparation"
+                        >11. Optional NVIDIA driver and CUDA preparation</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#security-considerations">Security considerations</a>
+                  <ul>
+                    <li>
+                      <a href="#physical-and-firmware-security"
+                        >Physical and firmware security</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#os-and-service-hardening"
+                        >OS and service hardening</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#network-exposure-strategy"
+                        >Network exposure strategy</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#examples">Examples</a>
+                  <ul>
+                    <li>
+                      <a href="#example-1-disk-inventory-before-installation"
+                        >Example 1: disk inventory before installation</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#example-2-static-netplan-configuration"
+                        >Example 2: static Netplan configuration</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#example-3-ssh-hardening-drop-in"
+                        >Example 3: SSH hardening Drop-In</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#example-4-mount-the-preserved-hdd-read-only-first"
+                        >Example 4: mount the preserved HDD Read-Only first</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#example-5-install-nvidia-drivers-on-a-headless-server"
+                        >Example 5: install NVIDIA drivers on a headless
+                        server</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#troubleshooting">Troubleshooting</a>
+                  <ul>
+                    <li>
+                      <a href="#installer-and-boot-problems"
+                        >Installer and Boot problems</a
+                      >
+                      <ul>
+                        <li>
+                          <a
+                            href="#problem-the-installer-sees-both-disks-and-you-are-not-sure-which-one-is-the-ssd"
+                            >Problem: the installer sees both disks and you are
+                            not sure which one is the SSD</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#problem-ubuntu-installs-but-the-system-only-boots-when-the-hdd-is-attached"
+                            >Problem: Ubuntu installs, but the system only boots
+                            when the HDD is attached</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#problem-firmware-says-no-bootable-device-after-installation"
+                            >Problem: firmware says no bootable device after
+                            installation</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#networking-problems">Networking problems</a>
+                      <ul>
+                        <li>
+                          <a
+                            href="#problem-network-is-down-after-editing-netplan"
+                            >Problem: network is down after editing Netplan</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#problem-the-host-can-ping-ips-but-not-domain-names"
+                            >Problem: the host can ping IPs but not domain
+                            names</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#problem-link-is-unstable-or-slow"
+                            >Problem: link is unstable or slow</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#ssh-problems">SSH problems</a>
+                      <ul>
+                        <li>
+                          <a href="#problem-connection-refused-on-port-22"
+                            >Problem: connection refused on port 22</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#problem-permission-denied-publickey"
+                            >Problem: permission denied (publickey)</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#problem-you-locked-yourself-out-after-hardening-ssh"
+                            >Problem: you locked yourself out after hardening
+                            SSH</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#disk-and-filesystem-problems"
+                        >Disk and filesystem problems</a
+                      >
+                      <ul>
+                        <li>
+                          <a
+                            href="#problem-preserved-ntfs-partition-will-not-mount-read-write"
+                            >Problem: preserved NTFS partition will not mount
+                            read-write</a
+                          >
+                        </li>
+                        <li>
+                          <a href="#problem-hdd-auto-mount-breaks-boot"
+                            >Problem: HDD auto-mount breaks boot</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#problem-root-filesystem-is-unexpectedly-full-on-a-128-gb-ssd"
+                            >Problem: root filesystem is unexpectedly full on a
+                            128 GB SSD</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#nvidia-and-secure-boot-problems"
+                        >NVIDIA and secure Boot problems</a
+                      >
+                      <ul>
+                        <li>
+                          <a
+                            href="#problem-driver-installed-but-nvidia-smi-fails"
+                            >Problem: driver installed but
+                            <code>nvidia-smi</code> fails</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="#problem-black-screen-or-unstable-console-after-gpu-driver-changes"
+                            >Problem: black screen or unstable console after GPU
+                            driver changes</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#performance-and-tuning">Performance and tuning</a>
+                  <ul>
+                    <li>
+                      <a href="#storage-and-ssd-hygiene"
+                        >Storage and SSD hygiene</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#memory-swap-and-logging"
+                        >Memory, swap, and logging</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#network-stability-and-throughput"
+                        >Network stability and throughput</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#references-and-further-reading"
+                    >References and further reading</a
                   >
                 </li>
               </ul>
-            </li>
-            <li>
-              <a href="#key-concepts">Key concepts</a>
-              <ul>
-                <li>
-                  <a href="#storage-strategy-for-this-machine"
-                    >Storage strategy for this machine</a
-                  >
-                </li>
-                <li>
-                  <a href="#uefi-gpt-and-bootloader-placement"
-                    >UEFI, GPT, and bootloader placement</a
-                  >
-                </li>
-                <li>
-                  <a href="#networking-model-on-ubuntu-server-2404"
-                    >Networking model on Ubuntu server 24.04</a
-                  >
-                </li>
-                <li>
-                  <a href="#ssh-reception-vs-ssh-emission"
-                    >SSH reception vs SSH emission</a
-                  >
-                </li>
-                <li>
-                  <a href="#nvidia-considerations-on-a-headless-server"
-                    >NVIDIA considerations on a headless server</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#configuration-and-best-practices"
-                >Configuration and best practices</a
-              >
-              <ul>
-                <li>
-                  <a href="#1-pre-install-safety-and-data-preservation"
-                    >1. Pre-Install safety and data preservation</a
-                  >
-                </li>
-                <li>
-                  <a href="#2-biosuefi-firmware-preparation"
-                    >2. BIOS/UEFI firmware preparation</a
-                  >
-                </li>
-                <li>
-                  <a href="#3-build-the-ubuntu-server-installer-usb"
-                    >3. Build the Ubuntu server installer USB</a
-                  >
-                </li>
-                <li>
-                  <a href="#4-identify-the-correct-ssd-and-protect-the-hdd"
-                    >4. Identify the correct SSD and protect the HDD</a
-                  >
-                </li>
-                <li>
-                  <a href="#5-install-ubuntu-server-onto-the-ssd-only"
-                    >5. Install Ubuntu server onto the SSD only</a
-                  >
-                </li>
-                <li>
-                  <a href="#6-first-boot-os-baseline"
-                    >6. First Boot OS baseline</a
-                  >
-                </li>
-                <li>
-                  <a href="#7-networking-setup-with-netplan"
-                    >7. Networking setup with Netplan</a
-                  >
-                </li>
-                <li>
-                  <a href="#dhcp-with-router-reservation"
-                    >DHCP with router reservation</a
-                  >
-                </li>
-                <li>
-                  <a href="#static-address-in-netplan"
-                    >Static address in Netplan</a
-                  >
-                </li>
-                <li>
-                  <a href="#8-ssh-server-setup-and-hardening"
-                    >8. SSH server setup and hardening</a
-                  >
-                </li>
-                <li>
-                  <a href="#9-ssh-client-setup-for-outbound-connections"
-                    >9. SSH client setup for outbound connections</a
-                  >
-                </li>
-                <li>
-                  <a href="#10-access-the-preserved-hdd-safely-after-install"
-                    >10. Access the preserved HDD safely after install</a
-                  >
-                </li>
-                <li>
-                  <a href="#11-optional-nvidia-driver-and-cuda-preparation"
-                    >11. Optional NVIDIA driver and CUDA preparation</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#security-considerations">Security considerations</a>
-              <ul>
-                <li>
-                  <a href="#physical-and-firmware-security"
-                    >Physical and firmware security</a
-                  >
-                </li>
-                <li>
-                  <a href="#os-and-service-hardening"
-                    >OS and service hardening</a
-                  >
-                </li>
-                <li>
-                  <a href="#network-exposure-strategy"
-                    >Network exposure strategy</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#examples">Examples</a>
-              <ul>
-                <li>
-                  <a href="#example-1-disk-inventory-before-installation"
-                    >Example 1: disk inventory before installation</a
-                  >
-                </li>
-                <li>
-                  <a href="#example-2-static-netplan-configuration"
-                    >Example 2: static Netplan configuration</a
-                  >
-                </li>
-                <li>
-                  <a href="#example-3-ssh-hardening-drop-in"
-                    >Example 3: SSH hardening Drop-In</a
-                  >
-                </li>
-                <li>
-                  <a href="#example-4-mount-the-preserved-hdd-read-only-first"
-                    >Example 4: mount the preserved HDD Read-Only first</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#example-5-install-nvidia-drivers-on-a-headless-server"
-                    >Example 5: install NVIDIA drivers on a headless server</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#troubleshooting">Troubleshooting</a>
-              <ul>
-                <li>
-                  <a href="#installer-and-boot-problems"
-                    >Installer and Boot problems</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#problem-the-installer-sees-both-disks-and-you-are-not-sure-which-one-is-the-ssd"
-                    >Problem: the installer sees both disks and you are not sure
-                    which one is the SSD</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#problem-ubuntu-installs-but-the-system-only-boots-when-the-hdd-is-attached"
-                    >Problem: Ubuntu installs, but the system only boots when
-                    the HDD is attached</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#problem-firmware-says-no-bootable-device-after-installation"
-                    >Problem: firmware says no bootable device after
-                    installation</a
-                  >
-                </li>
-                <li><a href="#networking-problems">Networking problems</a></li>
-                <li>
-                  <a href="#problem-network-is-down-after-editing-netplan"
-                    >Problem: network is down after editing Netplan</a
-                  >
-                </li>
-                <li>
-                  <a href="#problem-the-host-can-ping-ips-but-not-domain-names"
-                    >Problem: the host can ping IPs but not domain names</a
-                  >
-                </li>
-                <li>
-                  <a href="#problem-link-is-unstable-or-slow"
-                    >Problem: link is unstable or slow</a
-                  >
-                </li>
-                <li><a href="#ssh-problems">SSH problems</a></li>
-                <li>
-                  <a href="#problem-connection-refused-on-port-22"
-                    >Problem: connection refused on port 22</a
-                  >
-                </li>
-                <li>
-                  <a href="#problem-permission-denied-publickey"
-                    >Problem: permission denied (publickey)</a
-                  >
-                </li>
-                <li>
-                  <a href="#problem-you-locked-yourself-out-after-hardening-ssh"
-                    >Problem: you locked yourself out after hardening SSH</a
-                  >
-                </li>
-                <li>
-                  <a href="#disk-and-filesystem-problems"
-                    >Disk and filesystem problems</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#problem-preserved-ntfs-partition-will-not-mount-read-write"
-                    >Problem: preserved NTFS partition will not mount
-                    read-write</a
-                  >
-                </li>
-                <li>
-                  <a href="#problem-hdd-auto-mount-breaks-boot"
-                    >Problem: HDD auto-mount breaks boot</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#problem-root-filesystem-is-unexpectedly-full-on-a-128-gb-ssd"
-                    >Problem: root filesystem is unexpectedly full on a 128 GB
-                    SSD</a
-                  >
-                </li>
-                <li>
-                  <a href="#nvidia-and-secure-boot-problems"
-                    >NVIDIA and secure Boot problems</a
-                  >
-                </li>
-                <li>
-                  <a href="#problem-driver-installed-but-nvidia-smi-fails"
-                    >Problem: driver installed but
-                    <code>nvidia-smi</code> fails</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="#problem-black-screen-or-unstable-console-after-gpu-driver-changes"
-                    >Problem: black screen or unstable console after GPU driver
-                    changes</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#performance-and-tuning">Performance and tuning</a>
-              <ul>
-                <li>
-                  <a href="#storage-and-ssd-hygiene">Storage and SSD hygiene</a>
-                </li>
-                <li>
-                  <a href="#memory-swap-and-logging"
-                    >Memory, swap, and logging</a
-                  >
-                </li>
-                <li>
-                  <a href="#network-stability-and-throughput"
-                    >Network stability and throughput</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#references-and-further-reading"
-                >References and Further Reading</a
-              >
             </li>
           </ul>
           <hr />

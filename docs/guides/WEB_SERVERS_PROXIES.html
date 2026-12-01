@@ -95,81 +95,87 @@
               <a href="#web-servers-proxies-apache2-nginx-and-ngrok"
                 >Web servers \&amp; proxies: apache2, Nginx, and ngrok</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#1-configuration-windows-linux"
-                >1. Configuration (Windows \&amp; Linux)</a
-              >
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
                 <li>
-                  <a href="#linux-environment-architecture"
-                    >Linux environment architecture</a
+                  <a href="#1-configuration-windows-linux"
+                    >1. Configuration (Windows \&amp; Linux)</a
                   >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#2-writing-basic-codescripts-virtual-hosts-proxies"
-                >2. Writing basic Code/scripts (virtual hosts \&amp; proxies)</a
-              >
-              <ul>
-                <li>
-                  <a href="#nginx-the-reverse-proxy"
-                    >Nginx: the reverse proxy</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#linux-environment-architecture"
+                        >Linux environment architecture</a
+                      >
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#apache2-directory-virtual-hosting"
-                    >Apache2: directory virtual hosting</a
+                  <a href="#2-writing-basic-codescripts-virtual-hosts-proxies"
+                    >2. Writing basic Code/scripts (virtual hosts \&amp;
+                    proxies)</a
                   >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#3-compile-time-commands-syntax-verification"
-                >3. Compile-time commands (syntax verification)</a
-              >
-              <ul>
-                <li><a href="#nginx-syntax-tester">Nginx syntax tester</a></li>
-                <li>
-                  <a href="#apache2-syntax-tester">Apache2 syntax tester</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#4-runtime-commands-daemonization-ngrok"
-                >4. Runtime commands (daemonization \&amp; ngrok)</a
-              >
-              <ul>
-                <li>
-                  <a href="#service-management-nginx-apache"
-                    >Service management (Nginx / Apache)</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#nginx-the-reverse-proxy"
+                        >Nginx: the reverse proxy</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#apache2-directory-virtual-hosting"
+                        >Apache2: directory virtual hosting</a
+                      >
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a
-                    href="#ngrok-tunneling-local-environments-to-the-public-web"
-                    >Ngrok: tunneling local environments to the public web</a
+                  <a href="#3-compile-time-commands-syntax-verification"
+                    >3. Compile-time commands (syntax verification)</a
                   >
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#5-debugging-502-bad-gateway-port-conflicts"
-                >5. Debugging (502 bad gateway \&amp; port conflicts)</a
-              >
-              <ul>
-                <li>
-                  <a href="#the-infamous-502-bad-gateway"
-                    >The infamous 502 bad gateway</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#nginx-syntax-tester">Nginx syntax tester</a>
+                    </li>
+                    <li>
+                      <a href="#apache2-syntax-tester">Apache2 syntax tester</a>
+                    </li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#binding-tcp-port-conflicts"
-                    >Binding TCP port conflicts</a
+                  <a href="#4-runtime-commands-daemonization-ngrok"
+                    >4. Runtime commands (daemonization \&amp; ngrok)</a
                   >
+                  <ul>
+                    <li>
+                      <a href="#service-management-nginx-apache"
+                        >Service management (Nginx / Apache)</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#ngrok-tunneling-local-environments-to-the-public-web"
+                        >Ngrok: tunneling local environments to the public
+                        web</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#5-debugging-502-bad-gateway-port-conflicts"
+                    >5. Debugging (502 bad gateway \&amp; port conflicts)</a
+                  >
+                  <ul>
+                    <li>
+                      <a href="#the-infamous-502-bad-gateway"
+                        >The infamous 502 bad gateway</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#binding-tcp-port-conflicts"
+                        >Binding TCP port conflicts</a
+                      >
+                    </li>
+                  </ul>
                 </li>
               </ul>
             </li>
@@ -195,7 +201,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nginx<span class="w"> </span>apache2
 
 <span class="c1"># Ngrok Installation via Snap</span>
-sudo<span class="w"> </span>snap<span class="w"> </span>install<span class="w"> </span>ngrok<span class="w"> </span>
+sudo<span class="w"> </span>snap<span class="w"> </span>install<span class="w"> </span>ngrok
 ngrok<span class="w"> </span>config<span class="w"> </span>add-authtoken<span class="w"> </span>&lt;your-auth-token&gt;
 </code></pre>
           </div>
@@ -203,11 +209,18 @@ ngrok<span class="w"> </span>config<span class="w"> </span>add-authtoken<span cl
             <strong>Directory Structure (The Debian Standard):</strong>
             Configurations are explicitly delineated between
             <code>sites-available</code> (staging) and
-            <code>sites-enabled</code> (active via symbolic links). *
-            <code>/etc/nginx/sites-available/</code> -&gt; Source of truth
-            <code>.conf</code> files. *
-            <code>/etc/nginx/sites-enabled/</code> -&gt; Active configurations.
+            <code>sites-enabled</code> (active via symbolic links).
           </p>
+          <ul>
+            <li>
+              <code>/etc/nginx/sites-available/</code> -&gt; Source of truth
+              <code>.conf</code> files.
+            </li>
+            <li>
+              <code>/etc/nginx/sites-enabled/</code> -&gt; Active
+              configurations.
+            </li>
+          </ul>
           <hr />
           <h2 id="2-writing-basic-codescripts-virtual-hosts-proxies">
             2. Writing basic Code/scripts (virtual hosts &amp; proxies)
@@ -386,29 +399,39 @@ ngrok<span class="w"> </span>http<span class="w"> </span><span class="m">5000</s
             If Nginx returns a <code>502</code>, the Nginx daemon correctly
             caught the public internet request, attempted to
             <code>proxy_pass</code> it to your internal application at
-            <code>localhost:5000</code>, and hit a literal wall. *
-            <strong>The Fix:</strong> The internal application is dead. Nginx is
-            completely innocent. Ensure the backend (Node, .NET, Python) is
-            actually running and listening on port <code>5000</code>. *
-            <strong>The Log Investigation:</strong>
-            <code
-              >bash sudo tail -f /var/log/nginx/error.log # Expected trace:
-              "connect() failed (111: Connection refused) while connecting to
-              upstream"</code
-            >
+            <code>localhost:5000</code>, and hit a literal wall.
           </p>
+          <ul>
+            <li>
+              <strong>The Fix:</strong> The internal application is dead. Nginx
+              is completely innocent. Ensure the backend (Node, .NET, Python) is
+              actually running and listening on port <code>5000</code>.
+            </li>
+            <li>
+              <strong>The Log Investigation:</strong>
+              <code
+                >bash sudo tail -f /var/log/nginx/error.log # Expected trace:
+                "connect() failed (111: Connection refused) while connecting to
+                upstream"</code
+              >
+            </li>
+          </ul>
           <h3 id="binding-tcp-port-conflicts">Binding TCP port conflicts</h3>
           <p>
             You cannot run Apache2 and Nginx concurrently on port 80 or 443
             without nested reverse proxying. Attempting to start the second
-            service triggers a port binding failure. *
-            <strong>The Fix:</strong> Identify which daemon stole your ports
-            natively via the kernel networking tables.
-            <code
-              >bash sudo netstat -tulpn | grep :80 # Output specifically tags
-              the PID and process name holding the port HOSTAGE.</code
-            >
+            service triggers a port binding failure.
           </p>
+          <ul>
+            <li>
+              <strong>The Fix:</strong> Identify which daemon stole your ports
+              natively via the kernel networking tables.
+              <code
+                >bash sudo netstat -tulpn | grep :80 # Output specifically tags
+                the PID and process name holding the port HOSTAGE.</code
+              >
+            </li>
+          </ul>
         </article>
       </div>
     </main>

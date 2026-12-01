@@ -98,64 +98,68 @@
                 >IoT sensors deep dive: Analog-to-Digital, protocols, and
                 backhaul</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li>
-              <a href="#1-configuration-windows-linux"
-                >1. Configuration (Windows \&amp; Linux)</a
-              >
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
                 <li>
-                  <a href="#linux-debianubuntu-strategy"
-                    >Linux (Debian/Ubuntu) strategy</a
+                  <a href="#1-configuration-windows-linux"
+                    >1. Configuration (Windows \&amp; Linux)</a
                   >
-                </li>
-                <li><a href="#windows-strategy">Windows strategy</a></li>
-              </ul>
-            </li>
-            <li>
-              <a href="#2-writing-basic-codescripts-adc-telemetry"
-                >2. Writing basic Code/scripts (ADC \&amp; telemetry)</a
-              >
-              <ul>
-                <li>
-                  <a href="#analog-to-digital-conversion-adc"
-                    >Analog-to-Digital conversion (ADC)</a
-                  >
+                  <ul>
+                    <li>
+                      <a href="#linux-debianubuntu-strategy"
+                        >Linux (Debian/Ubuntu) strategy</a
+                      >
+                    </li>
+                    <li><a href="#windows-strategy">Windows strategy</a></li>
+                  </ul>
                 </li>
                 <li>
-                  <a href="#network-protocols-mqtt-vs-http"
-                    >Network protocols: MQTT vs. HTTP</a
+                  <a href="#2-writing-basic-codescripts-adc-telemetry"
+                    >2. Writing basic Code/scripts (ADC \&amp; telemetry)</a
                   >
+                  <ul>
+                    <li>
+                      <a href="#analog-to-digital-conversion-adc"
+                        >Analog-to-Digital conversion (ADC)</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#network-protocols-mqtt-vs-http"
+                        >Network protocols: MQTT vs. HTTP</a
+                      >
+                    </li>
+                  </ul>
                 </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#3-compile-time-commands-firmware-generation"
-                >3. Compile-time Commands (Firmware Generation)</a
-              >
-            </li>
-            <li>
-              <a href="#4-runtime-commands-daemonization-etl-backhaul"
-                >4. Runtime commands (daemonization \&amp; ETL backhaul)</a
-              >
-              <ul>
-                <li><a href="#internet-backhaul">Internet backhaul</a></li>
                 <li>
-                  <a href="#tunneling-data-streams-into-etl-pipelines"
-                    >Tunneling data streams into ETL pipelines</a
+                  <a href="#3-compile-time-commands-firmware-generation"
+                    >3. Compile-time commands (firmware generation)</a
                   >
                 </li>
-              </ul>
-            </li>
-            <li>
-              <a href="#5-debugging-radio-silence-data-loss"
-                >5. Debugging (radio silence \&amp; data loss)</a
-              >
-              <ul>
-                <li><a href="#edge-debugging">Edge debugging</a></li>
-                <li><a href="#backhaul-debugging">Backhaul debugging</a></li>
+                <li>
+                  <a href="#4-runtime-commands-daemonization-etl-backhaul"
+                    >4. Runtime commands (daemonization \&amp; ETL backhaul)</a
+                  >
+                  <ul>
+                    <li><a href="#internet-backhaul">Internet backhaul</a></li>
+                    <li>
+                      <a href="#tunneling-data-streams-into-etl-pipelines"
+                        >Tunneling data streams into ETL pipelines</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#5-debugging-radio-silence-data-loss"
+                    >5. Debugging (radio silence \&amp; data loss)</a
+                  >
+                  <ul>
+                    <li><a href="#edge-debugging">Edge debugging</a></li>
+                    <li>
+                      <a href="#backhaul-debugging">Backhaul debugging</a>
+                    </li>
+                  </ul>
+                </li>
               </ul>
             </li>
           </ul>
@@ -193,15 +197,19 @@ pip3<span class="w"> </span>install<span class="w"> </span>pyserial<span class="
             Toolchains are best managed via PlatformIO within VS Code to bypass
             native environment pathing nightmares.
           </p>
-          <p>
-            <strong>Key Config Files:</strong> *
-            <code>/etc/udev/rules.d/</code>: On Linux, defining udev rules
-            ensures predictable mounting of serial devices (e.g., mapping a
-            specific sensor to <code>/dev/ttySensor</code>). *
-            <code>platformio.ini</code>: The central configuration file for
-            modern embedded projects, specifying the target board, framework
-            (Arduino vs. ESP-IDF), upload ports, and baud rates.
-          </p>
+          <p><strong>Key Config Files:</strong></p>
+          <ul>
+            <li>
+              <code>/etc/udev/rules.d/</code>: On Linux, defining udev rules
+              ensures predictable mounting of serial devices (e.g., mapping a
+              specific sensor to <code>/dev/ttySensor</code>).
+            </li>
+            <li>
+              <code>platformio.ini</code>: The central configuration file for
+              modern embedded projects, specifying the target board, framework
+              (Arduino vs. ESP-IDF), upload ports, and baud rates.
+            </li>
+          </ul>
           <hr />
           <h2 id="2-writing-basic-codescripts-adc-telemetry">
             2. Writing basic Code/scripts (ADC &amp; telemetry)
@@ -238,7 +246,7 @@ pip3<span class="w"> </span>install<span class="w"> </span>pyserial<span class="
 <span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">voltage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">rawValue</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ADC_RESOLUTION</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">V_REF</span><span class="p">;</span>
 
 <span class="w">    </span><span class="c1">// Derived physical metric calculation (e.g., Temperature mapping)</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">temperatureC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">voltage</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span><span class="w"> </span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">temperatureC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">voltage</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
 
 <span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">printf</span><span class="p">(</span><span class="s">"Raw: %d, Volts: %.2fV, Temp: %.2f°C</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">rawValue</span><span class="p">,</span><span class="w"> </span><span class="n">voltage</span><span class="p">,</span><span class="w"> </span><span class="n">temperatureC</span><span class="p">);</span>
 <span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span>

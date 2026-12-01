@@ -53,20 +53,25 @@
             <strong>Last updated</strong>: December 05, 2025<br />
             <strong>Author</strong>:
             <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
-            - SESKA Computational Engineer<br />
-            - SEAT Backend Developer<br />
-            - Software Developer<br />
-            - PhD Candidate (Civil Engineering Spec. Computational and Applied
-            Mechanics)<br />
-            <strong>Contact</strong>:
-            <a href="mailto:kabwenzenamalomba@gmail.com"
-              >kabwenzenamalomba@gmail.com</a
-            ><br />
-            <strong>Website</strong>:
-            <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
-            ><br />
-            <br />
           </p>
+          <ul>
+            <li>SESKA Computational Engineer<br /></li>
+            <li>SEAT Backend Developer<br /></li>
+            <li>Software Developer<br /></li>
+            <li>
+              PhD Candidate (Civil Engineering Spec. Computational and Applied
+              Mechanics)<br />
+              <strong>Contact</strong>:
+              <a href="mailto:kabwenzenamalomba@gmail.com"
+                >kabwenzenamalomba@gmail.com</a
+              ><br />
+              <strong>Website</strong>:
+              <a href="https://paulnamalomba.github.io"
+                >paulnamalomba.github.io</a
+              ><br />
+              <br />
+            </li>
+          </ul>
           <p>
             <a href="https://github.com/BcryptNet/bcrypt.net"
               ><img
@@ -95,52 +100,54 @@
               <a href="#dotnet-bcrypt-poweruser-guide-c"
                 >DOTNET BCrypt PowerUser guide (C#)</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li><a href="#quickstart">Quickstart</a></li>
-            <li><a href="#key-concepts">Key Concepts</a></li>
-            <li>
-              <a href="#configuration-and-best-practices"
-                >Configuration and Best Practices</a
-              >
-            </li>
-            <li>
-              <a href="#security-considerations">Security Considerations</a>
-            </li>
-            <li>
-              <a href="#examples">Examples</a>
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
+                <li><a href="#quickstart">Quickstart</a></li>
+                <li><a href="#key-concepts">Key concepts</a></li>
                 <li>
-                  <a href="#basic-password-hashing-and-verification"
-                    >Basic password hashing and verification</a
+                  <a href="#configuration-and-best-practices"
+                    >Configuration and best practices</a
                   >
                 </li>
                 <li>
-                  <a href="#custom-work-factor-and-enhanced-entropy"
-                    >Custom work factor and enhanced entropy</a
-                  >
+                  <a href="#security-considerations">Security considerations</a>
                 </li>
                 <li>
-                  <a href="#aspnet-core-authentication-implementation"
-                    >ASP.NET Core authentication implementation</a
-                  >
+                  <a href="#examples">Examples</a>
+                  <ul>
+                    <li>
+                      <a href="#basic-password-hashing-and-verification"
+                        >Basic password hashing and verification</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#custom-work-factor-and-enhanced-entropy"
+                        >Custom work factor and enhanced entropy</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#aspnet-core-authentication-implementation"
+                        >ASP.NET Core authentication implementation</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#password-migration-and-rehashing-strategy"
+                        >Password migration and rehashing strategy</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li>
+                  <a href="#performance-and-tuning">Performance and tuning</a>
                 </li>
                 <li>
-                  <a href="#password-migration-and-rehashing-strategy"
-                    >Password migration and rehashing strategy</a
+                  <a href="#references-and-further-reading"
+                    >References and further reading</a
                   >
                 </li>
               </ul>
-            </li>
-            <li><a href="#troubleshooting">Troubleshooting</a></li>
-            <li>
-              <a href="#performance-and-tuning">Performance and Tuning</a>
-            </li>
-            <li>
-              <a href="#references-and-further-reading"
-                >References and Further Reading</a
-              >
             </li>
           </ul>
           <hr />
@@ -233,16 +240,31 @@
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Best Practices</strong>: - Use work factor 11-12 for web
-            applications; 13-14 for high-security systems - Never store
-            plaintext passwords or use reversible encryption - Hash passwords on
-            server-side only; never send hashes from client - Implement rate
-            limiting on login endpoints to prevent brute-force attacks - Use
-            <code>EnhancedEntropy</code> for passwords that may exceed 72 bytes
-            - Store hashes in NVARCHAR(60) or VARCHAR(60) database columns -
-            Implement password complexity requirements before hashing
-          </p>
+          <p><strong>Best Practices</strong>:</p>
+          <ul>
+            <li>
+              Use work factor 11-12 for web applications; 13-14 for
+              high-security systems
+            </li>
+            <li>
+              Never store plaintext passwords or use reversible encryption
+            </li>
+            <li>
+              Hash passwords on server-side only; never send hashes from client
+            </li>
+            <li>
+              Implement rate limiting on login endpoints to prevent brute-force
+              attacks
+            </li>
+            <li>
+              Use <code>EnhancedEntropy</code> for passwords that may exceed 72
+              bytes
+            </li>
+            <li>
+              Store hashes in NVARCHAR(60) or VARCHAR(60) database columns
+            </li>
+            <li>Implement password complexity requirements before hashing</li>
+          </ul>
           <h2 id="security-considerations">Security considerations</h2>
           <ol>
             <li>
@@ -309,9 +331,9 @@
 <span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="n">passwordHash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_passwordHasher</span><span class="p">.</span><span class="n">HashPassword</span><span class="p">(</span><span class="n">password</span><span class="p">);</span>
 
 <span class="w">        </span><span class="c1">// Store user with hash</span>
-<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">User</span><span class="w"> </span>
-<span class="w">        </span><span class="p">{</span><span class="w"> </span>
-<span class="w">            </span><span class="n">Email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">email</span><span class="p">,</span><span class="w"> </span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">User</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">email</span><span class="p">,</span>
 <span class="w">            </span><span class="n">PasswordHash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">passwordHash</span><span class="p">,</span>
 <span class="w">            </span><span class="n">CreatedAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTime</span><span class="p">.</span><span class="n">UtcNow</span>
 <span class="w">        </span><span class="p">};</span>
@@ -413,7 +435,7 @@
 </code></pre>
           </div>
           <h3 id="aspnet-core-authentication-implementation">
-            ASP.NET Core authentication implementation
+            ASP.NET core authentication implementation
           </h3>
           <p>
             Implement complete user authentication with registration, login, and
@@ -663,38 +685,76 @@
 </code></pre>
           </div>
           <h2 id="troubleshooting">Troubleshooting</h2>
-          <p>
-            <strong>Hash Verification Fails</strong>: - <strong>Error</strong>:
-            <code>Verify()</code> returns false for correct password -
-            <strong>Check encoding</strong>: Ensure consistent UTF-8 encoding
-            for password strings - <strong>Verify hash format</strong>: Hash
-            must start with <code>$2a$</code>, <code>$2b$</code>, or
-            <code>$2y$</code> - <strong>Check truncation</strong>: Verify hash
-            string is not truncated in database (should be 60 characters) -
-            <strong>Test hash generation</strong>: Generate new hash and verify
-            immediately to isolate issue
-          </p>
-          <p>
-            <strong>Performance Issues</strong>: - <strong>Error</strong>:
-            Hashing takes too long (&gt;500ms) -
-            <strong>Reduce work factor</strong>: Lower from 12 to 11 or 10 based
-            on requirements - <strong>Benchmark hardware</strong>: Test on
-            production-equivalent hardware before deployment -
-            <strong>Use async operations</strong>: Implement async hashing for
-            web applications to avoid blocking -
-            <strong>Monitor CPU usage</strong>: High work factors increase CPU
-            load; consider load balancing
-          </p>
-          <p>
-            <strong>Enhanced Entropy Errors</strong>: - <strong>Error</strong>:
-            <code>EnhancedVerify()</code> fails for passwords hashed with
-            <code>EnhancedHashPassword()</code> -
-            <strong>Consistency required</strong>: Must use Enhanced methods for
-            both hashing and verification - <strong>Password length</strong>:
-            Enhanced mode is for passwords &gt;72 bytes; unnecessary for shorter
-            passwords - <strong>Migration</strong>: Cannot mix standard and
-            enhanced hashes without tracking mode per user
-          </p>
+          <p><strong>Hash Verification Fails</strong>:</p>
+          <ul>
+            <li>
+              <strong>Error</strong>: <code>Verify()</code> returns false for
+              correct password
+              <ul>
+                <li>
+                  <strong>Check encoding</strong>: Ensure consistent UTF-8
+                  encoding for password strings
+                </li>
+                <li>
+                  <strong>Verify hash format</strong>: Hash must start with
+                  <code>$2a$</code>, <code>$2b$</code>, or <code>$2y$</code>
+                </li>
+                <li>
+                  <strong>Check truncation</strong>: Verify hash string is not
+                  truncated in database (should be 60 characters)
+                </li>
+                <li>
+                  <strong>Test hash generation</strong>: Generate new hash and
+                  verify immediately to isolate issue
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p><strong>Performance Issues</strong>:</p>
+          <ul>
+            <li>
+              <strong>Error</strong>: Hashing takes too long (&gt;500ms)
+              <ul>
+                <li>
+                  <strong>Reduce work factor</strong>: Lower from 12 to 11 or 10
+                  based on requirements
+                </li>
+                <li>
+                  <strong>Benchmark hardware</strong>: Test on
+                  production-equivalent hardware before deployment
+                </li>
+                <li>
+                  <strong>Use async operations</strong>: Implement async hashing
+                  for web applications to avoid blocking
+                </li>
+                <li>
+                  <strong>Monitor CPU usage</strong>: High work factors increase
+                  CPU load; consider load balancing
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p><strong>Enhanced Entropy Errors</strong>:</p>
+          <ul>
+            <li>
+              <strong>Error</strong>: <code>EnhancedVerify()</code> fails for
+              passwords hashed with <code>EnhancedHashPassword()</code>
+              <ul>
+                <li>
+                  <strong>Consistency required</strong>: Must use Enhanced
+                  methods for both hashing and verification
+                </li>
+                <li>
+                  <strong>Password length</strong>: Enhanced mode is for
+                  passwords &gt;72 bytes; unnecessary for shorter passwords
+                </li>
+                <li>
+                  <strong>Migration</strong>: Cannot mix standard and enhanced
+                  hashes without tracking mode per user
+                </li>
+              </ul>
+            </li>
+          </ul>
           <p><strong>Database Storage Issues</strong>:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="c1">// Common database column configurations</span>
@@ -829,14 +889,18 @@
 <span class="p">}</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Recommended Work Factors by Use Case</strong>: -
-            <strong>Development/Testing</strong>: 4-6 (fast feedback) -
-            <strong>Low-security applications</strong>: 10 (~60ms) -
-            <strong>Standard web applications</strong>: 11-12 (~120-220ms) -
-            <strong>High-security systems</strong>: 13-14 (~440-880ms) -
-            <strong>Offline/batch processing</strong>: 15+ (multiple seconds)
-          </p>
+          <p><strong>Recommended Work Factors by Use Case</strong>:</p>
+          <ul>
+            <li><strong>Development/Testing</strong>: 4-6 (fast feedback)</li>
+            <li><strong>Low-security applications</strong>: 10 (~60ms)</li>
+            <li>
+              <strong>Standard web applications</strong>: 11-12 (~120-220ms)
+            </li>
+            <li><strong>High-security systems</strong>: 13-14 (~440-880ms)</li>
+            <li>
+              <strong>Offline/batch processing</strong>: 15+ (multiple seconds)
+            </li>
+          </ul>
           <h2 id="references-and-further-reading">
             References and further reading
           </h2>

@@ -83,36 +83,23 @@ This is the ceiling the algorithm must never exceed.
 
 ## 2) The Three-Stage pipeline
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        DATA SOURCE  (D bytes)                       │
-└───────────────────────────────┬─────────────────────────────────────┘
-                                │
-                 ┌──────────────▼──────────────┐
-                 │      STAGE 1: BATCHER       │   ← RAM-aware
-                 │    Splits D into N_batch    │     batch_size ≤ RAM_usable
-                 │     sequential batches      │
-                 └──────────────┬──────────────┘
-                                │  one batch at a time
-                    ┌───────────▼───────────┐
-                    │   STAGE 2: THREADER   │   ← buffer partitioning
-                    │   Splits batch into   │     T lightweight threads
-                    │  thread_buf = batch/T │
-                    └───────────┬───────────┘
-                                │  T concurrent buffers (lightweight threads)
-              ┌─────────────────┼─────────────────┐
-              │                 │                 │
-    ┌─────────▼──────┐ ┌───────▼────────┐ ┌──────▼─────────┐
-    │  STAGE 3: MPI  │ │  STAGE 3: MPI  │ │  STAGE 3: MPI  │
-    │  chunk = buf/C │ │  chunk = buf/C │ │  chunk = buf/C │
-    │  → core 0..C-1 │ │  → core 1..C-1 │ │  → core 2..C-1 │
-    └────────────────┘ └────────────────┘ └────────────────┘
-              │                 │                 │
-              └─────────────────┼─────────────────┘
-                                │
-                    ┌───────────▼───────────┐
-                    │   COMMIT / WRITE-BACK │   ← disk I/O gated
-                    └───────────────────────┘
+```mermaid
+flowchart TB
+  D["DATA SOURCE<br/>(D bytes)"]
+  B["STAGE 1: BATCHER<br/>Splits D into N_batch sequential batches<br/>RAM-aware: batch_size ≤ RAM_usable"]
+  T["STAGE 2: THREADER<br/>thread_buf = batch / T<br/>T lightweight threads"]
+  M1["STAGE 3: MPI<br/>buffer 1: chunk = buf / C<br/>scattered to C cores"]
+  M2["STAGE 3: MPI<br/>buffer 2: chunk = buf / C<br/>scattered to C cores"]
+  M3["STAGE 3: MPI<br/>buffer T: chunk = buf / C<br/>scattered to C cores"]
+  W["COMMIT / WRITE-BACK<br/>disk I/O gated"]
+  D --> B
+  B -->|"one batch at a time"| T
+  T -->|"thread 1"| M1
+  T -->|"thread 2"| M2
+  T -->|"thread T"| M3
+  M1 --> W
+  M2 --> W
+  M3 --> W
 ```
 
 Each stage enforces a different resource constraint:
@@ -325,21 +312,13 @@ Total I/O time  =  Total data  ÷  Disk throughput
 
 This holds no matter how you slice the data. Think of it as a funnel:
 
-```
-        ┌──────────────────────┐
-        │    RAM (wide top)    │   ← batching: variable, adapts to machine
-        │  ████████████████    │
-        └──────────┬───────────┘
-                   │
-           ┌───────▼───────┐
-           │  CPU / Cores  │       ← threading + MPI: fast, parallel
-           │  ████████████ │
-           └───────┬───────┘
-                   │
-              ┌────▼────┐
-              │  DISK   │          ← fixed throughput: ~2 GB/s
-              │  █████  │            this is the narrow spout
-              └─────────┘
+```mermaid
+flowchart TB
+  R["RAM: the wide top<br/>batching: variable, adapts to the machine"]
+  C["CPU / cores<br/>threading + MPI: fast, parallel"]
+  K["DISK: the narrow spout<br/>fixed throughput ≈ 2 GB/s"]
+  R -->|"prepared batches"| C
+  C -->|"rows to write"| K
 ```
 
 RAM and cores control how fast you _prepare_ data (compute phase: ORM serialisation, row transforms, query construction). But for database bulk writes, compute cost is microseconds-per-row while disk I/O is the dominant wall-clock cost by orders of magnitude. The compute phase is effectively instantaneous relative to the I/O phase.

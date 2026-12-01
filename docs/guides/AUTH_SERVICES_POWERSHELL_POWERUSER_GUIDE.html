@@ -53,19 +53,26 @@
             <strong>Last updated</strong>: December 05, 2025<br />
             <strong>Author</strong>:
             <a href="https://github.com/paulnamalomba">Paul Namalomba</a><br />
-            - SESKA Computational Engineer<br />
-            - SEAT Backend Developer<br />
-            - Software Developer<br />
-            - PhD Candidate (Civil Engineering Spec. Computational and Applied
-            Mechanics)<br />
-            <strong>Contact</strong>:
-            <a href="mailto:kabwenzenamalomba@gmail.com"
-              >kabwenzenamalomba@gmail.com</a
-            ><br />
-            <strong>Website</strong>:
-            <a href="https://paulnamalomba.github.io">paulnamalomba.github.io</a
-            ><br />
-            <br />
+          </p>
+          <ul>
+            <li>SESKA Computational Engineer<br /></li>
+            <li>SEAT Backend Developer<br /></li>
+            <li>Software Developer<br /></li>
+            <li>
+              PhD Candidate (Civil Engineering Spec. Computational and Applied
+              Mechanics)<br />
+              <strong>Contact</strong>:
+              <a href="mailto:kabwenzenamalomba@gmail.com"
+                >kabwenzenamalomba@gmail.com</a
+              ><br />
+              <strong>Website</strong>:
+              <a href="https://paulnamalomba.github.io"
+                >paulnamalomba.github.io</a
+              ><br />
+              <br />
+            </li>
+          </ul>
+          <p>
             <a href="https://learn.microsoft.com/en-us/azure/active-directory/"
               ><img
                 alt="Framework"
@@ -97,56 +104,59 @@
               <a href="#auth_services-poweruser-guide-powershell"
                 >AUTH_SERVICES PowerUser Guide (PowerShell)</a
               >
-            </li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#contents">Contents</a></li>
-            <li><a href="#quickstart">Quickstart</a></li>
-            <li><a href="#key-concepts">Key Concepts</a></li>
-            <li>
-              <a href="#configuration-and-best-practices"
-                >Configuration and Best Practices</a
-              >
-            </li>
-            <li>
-              <a href="#security-considerations">Security Considerations</a>
-            </li>
-            <li>
-              <a href="#examples">Examples</a>
               <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#contents">Contents</a></li>
+                <li><a href="#quickstart">Quickstart</a></li>
+                <li><a href="#key-concepts">Key concepts</a></li>
                 <li>
-                  <a
-                    href="#example-1-automated-user-provisioning-with-microsoft-graph-api"
-                    >Example 1: automated user provisioning with Microsoft Graph
-                    API</a
+                  <a href="#configuration-and-best-practices"
+                    >Configuration and best practices</a
                   >
                 </li>
                 <li>
-                  <a
-                    href="#example-2-service-principal-creation-and-permission-management"
-                    >Example 2: service principal creation and permission
-                    management</a
-                  >
+                  <a href="#security-considerations">Security considerations</a>
                 </li>
                 <li>
-                  <a href="#example-3-certificate-management-and-rotation"
-                    >Example 3: certificate management and rotation</a
-                  >
+                  <a href="#examples">Examples</a>
+                  <ul>
+                    <li>
+                      <a
+                        href="#example-1-automated-user-provisioning-with-microsoft-graph-api"
+                        >Example 1: automated user provisioning with Microsoft
+                        Graph API</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#example-2-service-principal-creation-and-permission-management"
+                        >Example 2: service principal creation and permission
+                        management</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#example-3-certificate-management-and-rotation"
+                        >Example 3: certificate management and rotation</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="#example-4-group-based-license-assignment-automation"
+                        >Example 4: Group-Based license assignment automation</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li>
+                  <a href="#performance-and-tuning">Performance and tuning</a>
                 </li>
                 <li>
-                  <a href="#example-4-group-based-license-assignment-automation"
-                    >Example 4: Group-Based license assignment automation</a
+                  <a href="#references-and-further-reading"
+                    >References and further reading</a
                   >
                 </li>
               </ul>
-            </li>
-            <li><a href="#troubleshooting">Troubleshooting</a></li>
-            <li>
-              <a href="#performance-and-tuning">Performance and Tuning</a>
-            </li>
-            <li>
-              <a href="#references-and-further-reading"
-                >References and Further Reading</a
-              >
             </li>
           </ul>
           <hr />
@@ -271,23 +281,49 @@
 <span class="nb">Get-MgContext</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Scopes</span><span class="p">,</span> <span class="n">Account</span><span class="p">,</span> <span class="n">TenantId</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Best Practices</strong>: - Use managed identities for Azure
-            resources instead of storing credentials - Store client secrets in
-            Azure Key Vault; retrieve via PowerShell with
-            <code>Get-AzKeyVaultSecret</code> - Use certificate-based
-            authentication for service principals in production (more secure
-            than secrets) - Implement least privilege principle; grant only
-            required Graph API permissions - Enable MFA for all admin accounts;
-            exclude only emergency access accounts - Set conditional access
-            policies to require compliant devices for sensitive operations -
-            Implement automated certificate rotation before expiration (90 days
-            notice) - Use separate service principals per
-            application/environment (dev, staging, production) - Enable audit
-            logging for all authentication events; export logs to SIEM/Log
-            Analytics - Implement monitoring and alerts for failed sign-ins,
-            suspicious activities, and certificate expiration
-          </p>
+          <p><strong>Best Practices</strong>:</p>
+          <ul>
+            <li>
+              Use managed identities for Azure resources instead of storing
+              credentials
+            </li>
+            <li>
+              Store client secrets in Azure Key Vault; retrieve via PowerShell
+              with <code>Get-AzKeyVaultSecret</code>
+            </li>
+            <li>
+              Use certificate-based authentication for service principals in
+              production (more secure than secrets)
+            </li>
+            <li>
+              Implement least privilege principle; grant only required Graph API
+              permissions
+            </li>
+            <li>
+              Enable MFA for all admin accounts; exclude only emergency access
+              accounts
+            </li>
+            <li>
+              Set conditional access policies to require compliant devices for
+              sensitive operations
+            </li>
+            <li>
+              Implement automated certificate rotation before expiration (90
+              days notice)
+            </li>
+            <li>
+              Use separate service principals per application/environment (dev,
+              staging, production)
+            </li>
+            <li>
+              Enable audit logging for all authentication events; export logs to
+              SIEM/Log Analytics
+            </li>
+            <li>
+              Implement monitoring and alerts for failed sign-ins, suspicious
+              activities, and certificate expiration
+            </li>
+          </ul>
           <h2 id="security-considerations">Security considerations</h2>
           <p>
             <strong>Certificate-Based Service Principal Authentication</strong>:
@@ -396,22 +432,49 @@
 <span class="nv">$auditLogs</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Key Security Measures</strong>: - Rotate service principal
-            secrets/certificates every 90 days; automate with Azure Automation -
-            Use Azure Key Vault for storing and managing certificates, secrets,
-            and keys - Enable Azure AD Identity Protection for risk-based
-            conditional access policies - Implement just-in-time admin access
-            with Privileged Identity Management (PIM) - Configure Azure AD
-            Connect Health for monitoring on-premises AD FS infrastructure -
-            Enable security defaults for new tenants (enforces MFA, blocks
-            legacy authentication) - Implement named locations for trusted IP
-            ranges to reduce MFA prompts - Use application consent policies to
-            prevent users from granting excessive permissions - Enable
-            continuous access evaluation (CAE) for real-time token revocation -
-            Configure token lifetime policies to balance security (shorter) and
-            usability (longer)
-          </p>
+          <p><strong>Key Security Measures</strong>:</p>
+          <ul>
+            <li>
+              Rotate service principal secrets/certificates every 90 days;
+              automate with Azure Automation
+            </li>
+            <li>
+              Use Azure Key Vault for storing and managing certificates,
+              secrets, and keys
+            </li>
+            <li>
+              Enable Azure AD Identity Protection for risk-based conditional
+              access policies
+            </li>
+            <li>
+              Implement just-in-time admin access with Privileged Identity
+              Management (PIM)
+            </li>
+            <li>
+              Configure Azure AD Connect Health for monitoring on-premises AD FS
+              infrastructure
+            </li>
+            <li>
+              Enable security defaults for new tenants (enforces MFA, blocks
+              legacy authentication)
+            </li>
+            <li>
+              Implement named locations for trusted IP ranges to reduce MFA
+              prompts
+            </li>
+            <li>
+              Use application consent policies to prevent users from granting
+              excessive permissions
+            </li>
+            <li>
+              Enable continuous access evaluation (CAE) for real-time token
+              revocation
+            </li>
+            <li>
+              Configure token lifetime policies to balance security (shorter)
+              and usability (longer)
+            </li>
+          </ul>
           <h2 id="examples">Examples</h2>
           <h3
             id="example-1-automated-user-provisioning-with-microsoft-graph-api"
@@ -829,25 +892,40 @@
 <span class="nb">Connect-MgGraph</span> <span class="n">-Scopes</span> <span class="s2">"User.Read.All"</span> <span class="n">-ForceRefresh</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Common Issues</strong>: -
-            <strong>Insufficient privileges</strong>: Verify required Graph API
-            permissions granted with admin consent -
-            <strong>Token expired</strong>: Reconnect with
-            <code>Connect-MgGraph</code> to refresh access token -
-            <strong>403 Forbidden</strong>: Check conditional access policies
-            blocking automation accounts; add service principal to exclusion
-            list - <strong>Certificate not found</strong>: Ensure certificate
-            exists in specified store with
-            <code>Get-ChildItem Cert:\CurrentUser\My</code> -
-            <strong>App registration missing</strong>: Verify app exists with
-            <code>Get-MgApplication -Filter "appId eq '&lt;app-id&gt;'"</code> -
-            <strong>Quota exceeded</strong>: Check API rate limits; implement
-            exponential backoff and retry logic -
-            <strong>Group not found</strong>: Ensure group type is correct
-            (Security vs Microsoft 365); use
-            <code>Get-MgGroup -Filter "displayName eq '&lt;name&gt;'"</code>
-          </p>
+          <p><strong>Common Issues</strong>:</p>
+          <ul>
+            <li>
+              <strong>Insufficient privileges</strong>: Verify required Graph
+              API permissions granted with admin consent
+            </li>
+            <li>
+              <strong>Token expired</strong>: Reconnect with
+              <code>Connect-MgGraph</code> to refresh access token
+            </li>
+            <li>
+              <strong>403 Forbidden</strong>: Check conditional access policies
+              blocking automation accounts; add service principal to exclusion
+              list
+            </li>
+            <li>
+              <strong>Certificate not found</strong>: Ensure certificate exists
+              in specified store with
+              <code>Get-ChildItem Cert:\CurrentUser\My</code>
+            </li>
+            <li>
+              <strong>App registration missing</strong>: Verify app exists with
+              <code>Get-MgApplication -Filter "appId eq '&lt;app-id&gt;'"</code>
+            </li>
+            <li>
+              <strong>Quota exceeded</strong>: Check API rate limits; implement
+              exponential backoff and retry logic
+            </li>
+            <li>
+              <strong>Group not found</strong>: Ensure group type is correct
+              (Security vs Microsoft 365); use
+              <code>Get-MgGroup -Filter "displayName eq '&lt;name&gt;'"</code>
+            </li>
+          </ul>
           <p><strong>Diagnostic Commands</strong>:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="c"># Check installed module versions</span>
@@ -978,23 +1056,49 @@
 <span class="nb">Write-Host</span> <span class="s2">"✓ Updated $successCount users successfully"</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
 </code></pre>
           </div>
-          <p>
-            <strong>Performance Optimizations</strong>: - Use
-            <code>-Select</code> parameter to retrieve only required properties;
-            reduces response size - Implement pagination with
-            <code>-Top</code> and <code>-Skip</code> for large datasets (default
-            page size: 100) - Use <code>-Filter</code> for server-side filtering
-            instead of client-side <code>Where-Object</code> - Cache frequently
-            accessed data (users, groups, apps) in memory or Redis with TTL -
-            Use batch requests for multiple operations; reduces HTTP round-trips
-            (Graph API supports batching) - Implement exponential backoff with
-            jitter for rate limit (429) errors - Run operations in parallel with
-            <code>ForEach-Object -Parallel</code> (PowerShell 7+) - Use
-            <code>-ConsistencyLevel eventual</code> for faster queries on large
-            datasets - Store credentials in Azure Key Vault; retrieve once at
-            script start - Use delta queries to retrieve only changed entities
-            since last query
-          </p>
+          <p><strong>Performance Optimizations</strong>:</p>
+          <ul>
+            <li>
+              Use <code>-Select</code> parameter to retrieve only required
+              properties; reduces response size
+            </li>
+            <li>
+              Implement pagination with <code>-Top</code> and
+              <code>-Skip</code> for large datasets (default page size: 100)
+            </li>
+            <li>
+              Use <code>-Filter</code> for server-side filtering instead of
+              client-side <code>Where-Object</code>
+            </li>
+            <li>
+              Cache frequently accessed data (users, groups, apps) in memory or
+              Redis with TTL
+            </li>
+            <li>
+              Use batch requests for multiple operations; reduces HTTP
+              round-trips (Graph API supports batching)
+            </li>
+            <li>
+              Implement exponential backoff with jitter for rate limit (429)
+              errors
+            </li>
+            <li>
+              Run operations in parallel with
+              <code>ForEach-Object -Parallel</code> (PowerShell 7+)
+            </li>
+            <li>
+              Use <code>-ConsistencyLevel eventual</code> for faster queries on
+              large datasets
+            </li>
+            <li>
+              Store credentials in Azure Key Vault; retrieve once at script
+              start
+            </li>
+            <li>
+              Use delta queries to retrieve only changed entities since last
+              query
+            </li>
+          </ul>
           <p><strong>Monitoring and Alerting</strong>:</p>
           <div class="codehilite">
             <pre><span></span><code><span class="c"># Monitor service principal certificate expiration</span>
@@ -1035,88 +1139,110 @@
           <h2 id="references-and-further-reading">
             References and further reading
           </h2>
-          <p>
-            <strong>Official Documentation</strong>: -
-            <a
-              href="https://learn.microsoft.com/en-us/powershell/microsoftgraph/"
-              >Microsoft Graph PowerShell SDK</a
-            >
-            -
-            <a
-              href="https://learn.microsoft.com/en-us/powershell/module/azuread/"
-              >Azure AD PowerShell Reference</a
-            >
-            -
-            <a href="https://learn.microsoft.com/en-us/graph/api/overview"
-              >Microsoft Graph API Reference</a
-            >
-            -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/develop/"
-              >Azure AD Authentication Documentation</a
-            >
-            -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/"
-              >Conditional Access Documentation</a
-            >
-            -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/authentication/certificate-based-authentication"
-              >Certificate-Based Authentication</a
-            >
-          </p>
-          <p>
-            <strong>PowerShell Resources</strong>: -
-            <a
-              href="https://github.com/microsoftgraph/msgraph-sdk-powershell/tree/dev/samples"
-              >Microsoft Graph PowerShell Samples</a
-            >
-            -
-            <a href="https://github.com/microsoft/AzureAD-Scripts"
-              >Azure AD Scripts Gallery</a
-            >
-            -
-            <a href="https://www.powershellgallery.com/packages/Microsoft.Graph"
-              >PowerShell Gallery - Microsoft.Graph</a
-            >
-          </p>
-          <p>
-            <strong>Security Best Practices</strong>: -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/security-operations-introduction"
-              >Azure AD Security Operations Guide</a
-            >
-            -
-            <a
-              href="https://learn.microsoft.com/en-us/azure/active-directory/develop/identity-platform-integration-checklist"
-              >Microsoft Identity Platform Best Practices</a
-            >
-            -
-            <a href="https://pages.nist.gov/800-63-3/"
-              >NIST Digital Identity Guidelines</a
-            >
-            -
-            <a
-              href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
-              >OWASP Authentication Cheat Sheet</a
-            >
-          </p>
-          <p>
-            <strong>Community Resources</strong>: -
-            <a href="https://docs.microsoft.com/en-us/microsoft-365/community/"
-              >Microsoft 365 Community</a
-            >
-            -
-            <a
-              href="https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/discussions"
-              >Azure AD GitHub Discussions</a
-            >
-            -
-            <a href="https://devblogs.microsoft.com/powershell/"
-              >PowerShell Community Blog</a
-            >
-          </p>
+          <p><strong>Official Documentation</strong>:</p>
+          <ul>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/powershell/microsoftgraph/"
+                >Microsoft Graph PowerShell SDK</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/powershell/module/azuread/"
+                >Azure AD PowerShell Reference</a
+              >
+            </li>
+            <li>
+              <a href="https://learn.microsoft.com/en-us/graph/api/overview"
+                >Microsoft Graph API Reference</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/develop/"
+                >Azure AD Authentication Documentation</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/"
+                >Conditional Access Documentation</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/authentication/certificate-based-authentication"
+                >Certificate-Based Authentication</a
+              >
+            </li>
+          </ul>
+          <p><strong>PowerShell Resources</strong>:</p>
+          <ul>
+            <li>
+              <a
+                href="https://github.com/microsoftgraph/msgraph-sdk-powershell/tree/dev/samples"
+                >Microsoft Graph PowerShell Samples</a
+              >
+            </li>
+            <li>
+              <a href="https://github.com/microsoft/AzureAD-Scripts"
+                >Azure AD Scripts Gallery</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.powershellgallery.com/packages/Microsoft.Graph"
+                >PowerShell Gallery - Microsoft.Graph</a
+              >
+            </li>
+          </ul>
+          <p><strong>Security Best Practices</strong>:</p>
+          <ul>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/security-operations-introduction"
+                >Azure AD Security Operations Guide</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://learn.microsoft.com/en-us/azure/active-directory/develop/identity-platform-integration-checklist"
+                >Microsoft Identity Platform Best Practices</a
+              >
+            </li>
+            <li>
+              <a href="https://pages.nist.gov/800-63-3/"
+                >NIST Digital Identity Guidelines</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+                >OWASP Authentication Cheat Sheet</a
+              >
+            </li>
+          </ul>
+          <p><strong>Community Resources</strong>:</p>
+          <ul>
+            <li>
+              <a
+                href="https://docs.microsoft.com/en-us/microsoft-365/community/"
+                >Microsoft 365 Community</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/discussions"
+                >Azure AD GitHub Discussions</a
+              >
+            </li>
+            <li>
+              <a href="https://devblogs.microsoft.com/powershell/"
+                >PowerShell Community Blog</a
+              >
+            </li>
+          </ul>
         </article>
       </div>
     </main>

@@ -20,6 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: main-repo
+          submodules: true
 
       - name: Set up Pages
         uses: actions/configure-pages@v4
@@ -29,19 +30,27 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Install documentation dependencies
-        run: python -m pip install -r main-repo/requirements-docs.txt
+        run: |
+          python -m pip install -r main-repo/requirements-docs.txt
+          npm ci --prefix main-repo
 
       - name: Build documentation with shared templates
         working-directory: main-repo
         run: |
-          python scripts/build-docs.py --no-sync
+          python scripts/build-docs.py
           touch .nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: main-repo
+          submodules: true
 
   deploy:
     environment:
