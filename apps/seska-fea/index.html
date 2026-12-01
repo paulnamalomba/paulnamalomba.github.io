@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SESKA FEA · Workbench captures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A14; --panel:#14141c; --filler:#0e0e17; --line:#3a3a48; --ink:#f2f2f0; --muted:#9a9aa6;
+  --orange:#E8833A; --cyan:#4FC3C8; --purple:#A97CF0; --yellow:#FDE725; --blue:#3B7DD8;
+  --viridis:linear-gradient(120deg,#440154 0%,#3b528b 28%,#21918c 55%,#5ec962 78%,#fde725 100%);
+  --cols:8; --row:150px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:var(--row);grid-auto-flow:row dense;
+  border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tile{position:relative;overflow:hidden;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);
+  margin:0;padding:0;cursor:zoom-in;outline:none}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.045);filter:saturate(1.15) brightness(1.06)}
+.tile:focus-visible{box-shadow:inset 0 0 0 2px var(--yellow)}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 var(--accent,transparent);transition:box-shadow .3s}
+.tile:hover::after{box-shadow:inset 0 0 0 2px var(--accent,var(--yellow))}
+.filler{background:var(--filler);border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:default}
+.head{cursor:default;display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px;color:#0A0A14}
+.head .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.head .n{font-size:calc(var(--row)*.34);font-weight:800;line-height:.95;letter-spacing:-.02em}
+.head .c{font-size:calc(var(--row)*.62);font-weight:800;line-height:.8;letter-spacing:-.04em;align-self:flex-end}
+.head.viridis{color:#fff}
+.hero .tag{position:absolute;left:32px;bottom:28px;right:32px;font-weight:500;font-size:clamp(34px,4.6vw,84px);line-height:.98;letter-spacing:-.02em;
+  text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,20,0) 30%,rgba(10,10,20,.92) 100%),linear-gradient(90deg,rgba(10,10,20,.55) 0%,rgba(10,10,20,0) 55%)}
+.hero .tag,.hero .pill{z-index:2}
+.pill{position:absolute;top:22px;right:22px;padding:7px 14px;border:1px solid rgba(255,255,255,.7);font-size:13px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;background:rgba(10,10,20,.45);backdrop-filter:blur(6px)}
+.metric{cursor:default;background:var(--yellow);color:#0A0A14;display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px}
+.metric .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.metric .v{font-size:calc(var(--row)*.58);font-weight:800;line-height:.8;letter-spacing:-.05em}
+.index{cursor:default;background:#111119;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+@media (max-width:759px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}.index a{border-bottom:1px solid var(--line)}.pill{font-size:11px;padding:5px 10px;top:14px;right:14px}.hero .tag{left:18px;bottom:16px}.head,.metric{padding:18px 20px}}
+.index a{display:flex;align-items:flex-end;padding:16px 18px;color:#0A0A14;text-decoration:none;font-weight:800;font-size:clamp(14px,1.3vw,22px);
+  letter-spacing:-.01em;border-right:1px solid var(--line);transition:filter .25s}
+.index a:last-child{border-right:0}
+.index a:hover{filter:brightness(1.12)}
+.index a span{display:block;font-size:.62em;font-weight:700;opacity:.7;letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.tile img{transition:none}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,6,12,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 96px);border:1px solid var(--line);background:#000}
+.lb .cap{margin-top:14px;font-size:13px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;text-align:center;word-break:break-all}
+.lb button{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border:1px solid var(--line);background:rgba(20,20,28,.8);
+  color:var(--ink);font-size:24px;cursor:pointer}
+.lb .prev{left:16px}.lb .next{right:16px}
+.lb .close{top:16px;right:16px;transform:none}
+/* Sign-in and app chrome */
+[hidden]{display:none!important}
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.card{width:100%;max-width:420px;border:1px solid var(--line);background:var(--panel);padding:32px 28px}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.card h1{margin:10px 0 6px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.card p{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.5}
+.card label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.card input{width:100%;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#0b0b13;border:1px solid var(--line);outline:none}
+.card input:focus{border-color:var(--yellow)}
+.card button{margin-top:14px;width:100%;padding:12px 14px;font:inherit;font-weight:800;font-size:15px;color:#0A0A14;background:var(--yellow);border:0;cursor:pointer}
+.card button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:700}
+.card button:disabled{opacity:.55;cursor:progress}
+.card .msg{min-height:22px;margin-top:14px;font-size:14px;line-height:1.45;color:var(--muted)}
+.card .msg.err{color:#ff8a7a}
+.card .code{letter-spacing:.4em;text-align:center;font-weight:700}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px 16px;background:rgba(10,10,20,.88);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px}
+.bar b{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.bar .who{margin-left:auto;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.bar button:hover{border-color:var(--yellow)}
+.loading{min-height:60vh;display:grid;place-items:center;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<section class="gate" id="gate" hidden>
+  <div class="card">
+    <div class="k">SESKA FEA · Private</div>
+    <h1>Workbench captures</h1>
+    <form id="emailForm" novalidate>
+      <p>Sign in with your approved email. We send a sign-in link and a 6-digit code.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" inputmode="email" required>
+      <button id="sendBtn" type="submit">Send sign-in email</button>
+    </form>
+    <form id="codeForm" hidden novalidate>
+      <p id="codeHint">Open the link in the email, or type the 6-digit code here.</p>
+      <label for="code">Code</label>
+      <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+      <button id="verifyBtn" type="submit">Verify code</button>
+      <button id="backBtn" class="ghost" type="button">Use another email</button>
+    </form>
+    <div class="msg" id="gateMsg" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="gate" id="denied" hidden>
+  <div class="card">
+    <div class="k">SESKA FEA · Private</div>
+    <h1>No access</h1>
+    <p id="deniedText">This account is not on the access list.</p>
+    <button id="deniedOut" class="ghost" type="button">Sign out</button>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="bar">
+    <b>SESKA FEA</b><span>Workbench captures</span>
+    <span class="who" id="who"></span>
+    <button id="signOut" type="button">Sign out</button>
+  </header>
+  <div class="loading" id="loading">Loading captures…</div>
+  <main id="board" aria-label="SESKA FEA workbench screenshot board"></main>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="close" id="lbClose" aria-label="Close">&#x2715;</button>
+    <button class="prev" id="lbPrev" aria-label="Previous">&#x2039;</button>
+    <img id="lbImg" alt="">
+    <div class="cap" id="lbCap"></div>
+    <button class="next" id="lbNext" aria-label="Next">&#x203A;</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="./config.js"></script>
+<script>
+"use strict";
+const CFG = window.SESKA_FEA_CONFIG;
+const sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
+  auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
+});
+const $ = (id) => document.getElementById(id);
+const views = { gate: $("gate"), denied: $("denied"), app: $("app") };
+function View(name) { for (const [k, el] of Object.entries(views)) el.hidden = k !== name; }
+function Msg(text, err) { $("gateMsg").textContent = text || ""; $("gateMsg").classList.toggle("err", !!err); }
+let entered = false, pendingEmail = "";
+
+// ---- Sign-in: email OTP. The link and the 6-digit code are the same credential.
+$("emailForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return Msg("Enter a valid email address.", true);
+  $("sendBtn").disabled = true; Msg("Sending…");
+  const { error } = await sb.auth.signInWithOtp({
+    email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname },
+  });
+  $("sendBtn").disabled = false;
+  if (error) {
+    const denied = /signup|not allowed|not found/i.test(error.message);
+    return Msg(denied ? "That email is not on the access list." : "Could not send the email: " + error.message, true);
+  }
+  pendingEmail = email;
+  $("emailForm").hidden = true; $("codeForm").hidden = false;
+  $("codeHint").textContent = "We sent an email to " + email + ". Open its link, or type the code here.";
+  Msg(""); $("code").focus();
+});
+$("codeForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const token = $("code").value.replace(/\s+/g, "");
+  if (!/^\d{6,10}$/.test(token)) return Msg("Enter the code from the email.", true);
+  $("verifyBtn").disabled = true; Msg("Checking…");
+  const { error } = await sb.auth.verifyOtp({ email: pendingEmail, token, type: "email" });
+  $("verifyBtn").disabled = false;
+  if (error) Msg("That code did not work. It may have expired; request a new one.", true);
+});
+$("backBtn").addEventListener("click", () => { $("codeForm").hidden = true; $("emailForm").hidden = false; Msg(""); });
+async function SignOut() { await sb.auth.signOut(); location.replace(location.pathname); }
+$("signOut").addEventListener("click", SignOut);
+$("deniedOut").addEventListener("click", SignOut);
+
+// ---- Session -> allowlist check -> signed URLs -> board.
+async function Enter(session) {
+  if (entered) return; entered = true;
+  if (location.hash.includes("access_token")) history.replaceState(null, "", location.pathname);
+  const { data: allowed, error } = await sb.rpc("seska_fea_allowed");
+  if (error || !allowed) {
+    $("deniedText").textContent = (session.user.email || "This account") + " is not on the access list.";
+    return View("denied");
+  }
+  $("who").textContent = session.user.email; View("app");
+  try {
+    const store = sb.storage.from(CFG.bucket);
+    const { data: blob, error: e1 } = await store.download("data.json");
+    if (e1) throw e1;
+    const DATA = JSON.parse(await blob.text());
+    const items = [DATA.hero, DATA.wide, ...Object.values(DATA.tiles).flat()];
+    const paths = [...new Set(items.flatMap((it) => [it.t, it.f]))];
+    const URLS = {};
+    for (let i = 0; i < paths.length; i += 100) {
+      const { data, error: e2 } = await store.createSignedUrls(paths.slice(i, i + 100), CFG.signedUrlSeconds);
+      if (e2) throw e2;
+      for (const row of data) if (row.signedUrl) URLS[row.path] = row.signedUrl;
+    }
+    $("loading").remove();
+    $("board").setAttribute("aria-label", "SESKA FEA workbench screenshot board, " + DATA.total + " captures");
+    Render(DATA, URLS, store);
+  } catch (err) {
+    $("loading").textContent = "Could not load the captures: " + (err.message || err);
+  }
+}
+sb.auth.onAuthStateChange((event, session) => {
+  if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) setTimeout(() => Enter(session), 0);
+  else if (!session) { entered = false; View("gate"); }
+});
+
+// ---- Board (from the kbpower-uct gallery, with signed URLs in place of local paths).
+function Render(DATA, URLS, store) {
+  const EAGER = new URLSearchParams(location.search).has('eager');
+  const board = document.getElementById('board');
+  const order = [];            // every image in board order, for the viewer
+  const sized = [];            // [element, columns, rows]
+  const grids = [];            // one grid per band, for filler cells
+
+  function Grid(){ const g=document.createElement('section'); g.className='board'; board.appendChild(g); grids.push(g); return g; }
+  function Place(el,w,h){ sized.push([el,w,h]); return el; }
+  function ImageTile(item,w,h,accent,extra){
+    const fig=document.createElement('figure'); fig.className='tile reveal'+(extra?' '+extra:''); fig.tabIndex=0;
+    fig.title=item.n; if(accent) fig.style.setProperty('--accent',accent);
+    const img=document.createElement('img'); img.loading=EAGER?'eager':'lazy'; img.decoding=EAGER?'sync':'async'; img.src=URLS[item.t]||''; img.alt=item.n;
+    fig.appendChild(img); const i=order.length; order.push(item);
+    fig.addEventListener('click',()=>Open(i)); fig.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();Open(i);} });
+    return Place(fig,w,h);
+  }
+
+  // Masthead band.
+  const mast=Grid();
+  const hero=ImageTile(DATA.hero,5,3,'var(--yellow)','hero'); hero.querySelector('img').loading='eager';
+  hero.insertAdjacentHTML('beforeend','<div class="pill">UI verification</div><div class="tag">SESKA FEA<br>workbench</div>');
+  mast.appendChild(hero);
+  const metric=document.createElement('div'); metric.className='metric reveal';
+  metric.innerHTML='<div class="k">Actual editor captures</div><div class="v">'+DATA.total+'</div>';
+  mast.appendChild(Place(metric,3,1));
+  const index=document.createElement('nav'); index.className='index reveal'; index.setAttribute('aria-label','Galleries');
+  for(const s of DATA.sections){
+    const a=document.createElement('a'); a.href='#'+s.key; a.style.background=s.fill;
+    if(s.key==='analyse') a.style.color='#fff';
+    a.innerHTML='<div>'+s.name+'<span>'+s.count+'</span></div>'; index.appendChild(a);
+  }
+  mast.appendChild(Place(index,3,1));
+  mast.appendChild(ImageTile(DATA.wide,3,1,'var(--cyan)'));
+
+  // One band per gallery: an accent head tile, then the captures.
+  for(const s of DATA.sections){
+    const g=Grid(); g.id=s.key;
+    const head=document.createElement('div'); head.className='head reveal'+(s.key==='analyse'?' viridis':''); head.style.background=s.fill;
+    head.innerHTML='<div class="k">'+s.sub+'</div><div class="n">'+s.name+'</div><div class="c">'+s.count+'</div>';
+    g.appendChild(Place(head,2,2));
+    for(const t of DATA.tiles[s.key]) g.appendChild(ImageTile(t,t.w,t.h,s.fill.startsWith('var(--viridis')?'var(--yellow)':s.fill));
+  }
+
+  function Spans(el){ return [parseInt(el.style.gridColumn.split(' ')[1]||1), parseInt(el.style.gridRow.split(' ')[1]||1)]; }
+  function Rows(g){ return getComputedStyle(g).gridTemplateRows.split(' ').filter(Boolean).length; }
+  function Need(g,cols){ let area=0; for(const el of g.children){ const [c,r]=Spans(el); area+=c*r; } return Rows(g)*cols-area; }
+  function Layout(){
+    const width=board.clientWidth;
+    const cols=width>=1600?8:width>=1200?6:width>=760?4:2;
+    document.documentElement.style.setProperty('--cols',cols);
+    document.documentElement.style.setProperty('--row',(width/cols/1.6176).toFixed(2)+'px');
+    for(const [el,w,h] of sized){
+      const cw=Math.min(w,cols); el.style.gridColumn='span '+cw;
+      el.style.gridRow='span '+(cols<=2&&w>2?Math.max(1,Math.round(h*cw/w)+1):h);
+    }
+    for(const g of grids){
+      g.querySelectorAll('.filler').forEach(f=>f.remove());
+      // Close the band's last row by widening or lengthening single tiles from the end; filler cells only if that fails.
+      const singles=[...g.querySelectorAll('figure.tile')].filter(el=>{ const [c,r]=Spans(el); return c===1&&r===1; }).reverse();
+      let need=Need(g,cols), rows=Rows(g);
+      for(const el of singles){
+        if(need<=0) break;
+        for(const [prop,value] of [['gridColumn','span 2'],['gridRow','span 2']]){
+          if(prop==='gridColumn'&&cols<2) continue;
+          const before=el.style[prop]; el.style[prop]=value;
+          const r=Rows(g), n=Need(g,cols);
+          if(r>rows||n<0||n>=need){ el.style[prop]=before; continue; }
+          need=n; break;
+        }
+      }
+      for(let i=0;i<need;i++){ const f=document.createElement('div'); f.className='filler'; f.setAttribute('aria-hidden','true'); g.appendChild(f); }
+    }
+  }
+  let timer; addEventListener('resize',()=>{ clearTimeout(timer); timer=setTimeout(Layout,120); });
+  Layout();
+
+  const io=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} },{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(Math.min(i%12,11)*35)+'ms'; io.observe(el); });
+  setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{ el.style.transitionDelay='0ms'; el.classList.add('in'); }), EAGER?0:1500);
+
+  // Viewer.
+  const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  let current=0, opener=null;
+  function Show(i){ current=(i+order.length)%order.length; const it=order[current]; lbImg.src=URLS[it.f]||''; lbImg.alt=it.n; lbCap.textContent=(current+1)+' / '+order.length+'   '+it.n; }
+  function Open(i){ opener=document.activeElement; Show(i); lb.classList.add('open'); document.getElementById('lbClose').focus(); }
+  function Close(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); if(opener) opener.focus(); }
+  document.getElementById('lbClose').onclick=Close;
+  document.getElementById('lbPrev').onclick=()=>Show(current-1);
+  document.getElementById('lbNext').onclick=()=>Show(current+1);
+  lb.addEventListener('click',e=>{ if(e.target===lb) Close(); });
+  addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') Close(); else if(e.key==='ArrowLeft') Show(current-1); else if(e.key==='ArrowRight') Show(current+1); });
+  lbImg.addEventListener('error',async()=>{ const it=order[current]; if(!it||lbImg.dataset.retry===it.f) return; lbImg.dataset.retry=it.f;
+    const { data } = await store.createSignedUrl(it.f, CFG.signedUrlSeconds); if(data&&data.signedUrl){ URLS[it.f]=data.signedUrl; lbImg.src=data.signedUrl; } });
+}
+</script>
+</body>
+</html>
